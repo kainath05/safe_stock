@@ -1,0 +1,23 @@
+ Smart Warehouse & Inventory Management 📦
+Need Addressed: Automate inventory tracking and warehouse conditions.
+User Profiles:
+
+Warehouse Manager: Monitors inventory levels and environmental conditions.
+Security Officer: Detects unauthorized access.
+Subsystems:
+Inventory Tracking & Security
+
+Sensors: Magnetic Door Sensor, reTerminal Accelerometer
+Actuators: Buzzer, RGB LED Stick (Alerts)
+Functionality: Alerts when inventory doors are opened without authorization.
+Climate Control & Storage Conditions
+
+Sensors: AHT20 (Temp & Humidity), Noise Detector
+Actuators: Cooling Fan, Smart Air Purifier (Optional)
+Functionality: Monitors warehouse conditions and triggers climate control.
+Asset Tracking & Geofencing
+
+Sensors: GPS Module (Air530), reTerminal Accelerometer
+Actuators: Buzzer for misplaced asset alerts
+Functionality: Tracks high-value assets and alerts if moved beyond designated zones.
+Mobile App Features: Live inventory monitoring, alerts, and location tracking.
