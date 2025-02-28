@@ -28,12 +28,12 @@ Ensures inventory security and prevent unauthorized access using buzzers and mag
 #### Devices
 
 Sensors: 
-- Magnetic door sensor reed switch: Digital, [Link](https://www.electroniclinic.com/reed-switch-with-raspberry-pi-interfacing-and-python-programming/)
-- PIR Motion Sensor: Digital, [Link](https://wiki.seeedstudio.com/Grove-Adjustable_PIR_Motion_Sensor/#play-with-arduino)
+- Magnetic door sensor reed switch: Digital, [Material](https://abra-electronics.com/electromechanical/switches/magnetic-reed-switches/sec-100-magnetic-door-sensor-no.html), [Example](https://www.electroniclinic.com/reed-switch-with-raspberry-pi-interfacing-and-python-programming/)
+- PIR Motion Sensor: Digital, [Material](https://wiki.seeedstudio.com/Grove-Adjustable_PIR_Motion_Sensor/), [Example](https://wiki.seeedstudio.com/Grove-Adjustable_PIR_Motion_Sensor/#play-with-arduino)
   
 Actuators: 
-- reTerminal’s built-in buzzer: I2C (I/O expander), [Link](https://github.com/Seeed-Studio/Seeed_Python_RPi#buzzer-test)
-- RGB LED Stick (Alerts): PWM, [Link](https://learn.adafruit.com/neopixels-on-raspberry-pi/overview)
+- reTerminal’s built-in buzzer: I2C (I/O expander), [Material](https://wiki.seeedstudio.com/reTerminal-hardware-interfaces-usage/#buzzer), [Example](https://github.com/Seeed-Studio/Seeed_Python_RPi#buzzer-test)
+- RGB LED Stick (Alerts): PWM, [Material](https://wiki.seeedstudio.com/Grove-RGB_LED_Stick-10-WS2813_Mini/#docusaurus_skipToContent_fallback), [Example](https://learn.adafruit.com/neopixels-on-raspberry-pi/overview)
 
 ### Subsystem 2
 
@@ -50,11 +50,11 @@ Monitors warehouse conditions and triggers climate control.
 #### Devices
 
 Sensors: 
-- AHT20 (Temp & Humidity): I2C, [Link](https://docs.google.com/document/d/1M3LKarz0A299S5vM3ysqtHiEnGWiEEBzVWy4iCj3lYc/edit?usp=sharing)
-- Noise Detector: Analog, [Link](https://docs.google.com/document/d/1-H11p5e-HsdLQ4isPcim3jEzQ005bsckOcPwPpzzdTI/edit?usp=sharing)
+- AHT20 (Temp & Humidity): I2C, [Material](https://wiki.seeedstudio.com/Grove-AHT20-I2C-Industrial-Grade-Temperature%26Humidity-Sensor/), [Example](https://docs.google.com/document/d/1M3LKarz0A299S5vM3ysqtHiEnGWiEEBzVWy4iCj3lYc/edit?usp=sharing)
+- Noise Detector: Analog, [Material](https://wiki.seeedstudio.com/Grove-Loudness_Sensor/), [Example](https://docs.google.com/document/d/1-H11p5e-HsdLQ4isPcim3jEzQ005bsckOcPwPpzzdTI/edit?usp=sharing)
 
 Actuators: 
-- Cooling Fan: Digital, [Link](https://docs.google.com/document/d/1M3LKarz0A299S5vM3ysqtHiEnGWiEEBzVWy4iCj3lYc/edit?usp=sharing)
+- Cooling Fan: Digital, [Material](https://abra-electronics.com/thermal-management/fans/dc-fans-5v/5v-cooling-fan-40mm-x-10mm.html), [Example](https://docs.google.com/document/d/1M3LKarz0A299S5vM3ysqtHiEnGWiEEBzVWy4iCj3lYc/edit?usp=sharing)
 
 ### Subsystem 3
 
@@ -70,10 +70,8 @@ Track valuable assets and prevent unauthorized movement.
 #### Devices
 
 Sensors: 
-- GPS Module (Air530): Serial, [Link](https://github.com/microsoft/IoT-For-Beginners/tree/main/3-transport/lessons/1-location-tracking)
-- reTerminal Accelerometer: I2C, [Link](https://github.com/Seeed-Studio/Seeed_Python_ReTerminal#accelerometer-test)
+- GPS Module (Air530): Serial, [Material](https://wiki.seeedstudio.com/Grove-GPS-Air530/), [Example](https://github.com/microsoft/IoT-For-Beginners/tree/main/3-transport/lessons/1-location-tracking)
+- reTerminal Accelerometer: I2C, [Material](https://wiki.seeedstudio.com/reTerminal-hardware-interfaces-usage/#accelerometer), [Example](https://github.com/Seeed-Studio/Seeed_Python_ReTerminal#accelerometer-test)
   
 Actuators: 
-- Buzzer for misplaced asset alerts: I2C (I/O expander), [Link](https://github.com/Seeed-Studio/Seeed_Python_ReTerminal#buzzer-test)
-
-For each device, include the Component name, Interface type, and link to any documentation you can find about that device.
+- Buzzer for misplaced asset alerts: I2C (I/O expander), [Material](https://wiki.seeedstudio.com/reTerminal-hardware-interfaces-usage/#buzzer), [Example](https://github.com/Seeed-Studio/Seeed_Python_ReTerminal#buzzer-test)
