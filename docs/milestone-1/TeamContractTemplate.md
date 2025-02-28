@@ -12,7 +12,7 @@ This is an informal contract to ensure that all team members have a common under
 
 *Within the context of this project, what are the strengths and weaknesses that each member brings to the team?*
 
-- A: Strengths: Leadership, creativity. Weaknesses: Stress management.
+- A: Strengths: Leadership, creativity, problem solving and time managementWeaknesses: Stress management.
 - B: Strengths: Problem solving, collaboration and time management. Weaknesses: Overcomplication.
 - C: Strengths: Innovative, creative and flexible. Weaknesses: Time management.
 
@@ -45,8 +45,6 @@ Weekdays: 4 hours, Weekends: Within the day.
 ## Receiving feedback
 
 *How do you prefer to receive feedback? Each member must provide a sample sentence for how they would like to receive constructive feedback from their peers.*
-
-*(If unsure, assume a hypothetical situation such as you have not completed your work in time or you have not replied to a message in a timely manner).*
 
 - A: Direct and honest feedback, highlighting areas of improvement in a constructive manner.
 - B: Direct and honest feedback, highlighting areas of improvement in a constructive manner.
