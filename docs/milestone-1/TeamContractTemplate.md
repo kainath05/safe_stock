@@ -12,7 +12,7 @@ This is an informal contract to ensure that all team members have a common under
 
 *Within the context of this project, what are the strengths and weaknesses that each member brings to the team?*
 
-- A: Leadership, 
+- A: Strengths: Leadership, creativity. Weaknesses: Stress management.
 - B: Strengths: Problem solving, collaboration and time management. Weaknesses: Overcomplication.
 - C: Strengths: Innovative, creative and flexible. Weaknesses: Time management.
 
