@@ -4,15 +4,15 @@ This is an informal contract to ensure that all team members have a common under
 
 ## Team Members
 
-- Kainath Ahmed
-- Amaan Afzal
-- Brayden Fournier
+- A: Kainath Ahmed
+- B: Amaan Afzal
+- C: Brayden Fournier
 
 ## Strength & Weaknesses
 
 *Within the context of this project, what are the strengths and weaknesses that each member brings to the team?*
 
-- A:
+- A: Leadership, 
 - B:
 - C:
 
