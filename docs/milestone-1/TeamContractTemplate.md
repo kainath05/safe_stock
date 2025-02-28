@@ -14,7 +14,7 @@ This is an informal contract to ensure that all team members have a common under
 
 - A: Leadership, 
 - B:
-- C:
+- C: Strengths: Innovative, creative and flexible. Weaknesses: Time management.
 
 ## Definition of “good enough” for this project
 
