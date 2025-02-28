@@ -1,9 +1,5 @@
 # Project Brainstorming
 
-Once you are finished brainstorming your project ideas, fill in each of the sections below. You can continually update this project up to the morning of March 10th (the deadline).
-
-**NOTE:** you should delete the initial sentences provided for each section (only include your own writing).
-
 ## Purpose
 
 **Smart Warehouse & Inventory Management System**
