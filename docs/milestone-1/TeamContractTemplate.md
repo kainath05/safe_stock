@@ -13,34 +13,34 @@ This is an informal contract to ensure that all team members have a common under
 *Within the context of this project, what are the strengths and weaknesses that each member brings to the team?*
 
 - A: Leadership, 
-- B:
+- B: Strengths: Problem solving, collaboration and time management. Weaknesses: Overcomplication.
 - C: Strengths: Innovative, creative and flexible. Weaknesses: Time management.
 
 ## Definition of “good enough” for this project
 
 *What would the team collectively consider “good enough” of an achievement for the project?*
 
-*(One response for the whole team)*
+Our team defines "good enough" as Functionality, reliability and user experience. All three subsystems should operate as intended, the hardware should provide accurate readings without major crashes or failure. Finally the app should be user friendly, focusing on simplicity, aswell as following OOP practices.
 
 ## Division of work
 
 *How will each member contribute to the project?*
 
-- A:
-- B:
-- C:
+- A: Inventory tracking & Security subsystem.
+- B: Climate control & storage subsystem.
+- C: Asset tracking & geofencing subsystem.
 
 ## Frequency of communication
 
 *How often will the team be in touch and what tools will be used to communicate?*
 
-*(One response per team)*
+Our team will be in communcation almost everyday using Imessages/Discord/Teams.
 
 ## Response delays
 
 *What is a reasonable delay to reply to messages? Is it the same for weekdays and weekends?*
 
-*(One response per team)*
+Weekdays: 4 hours, Weekends: Within the day.
 
 ## Receiving feedback
 
@@ -48,12 +48,12 @@ This is an informal contract to ensure that all team members have a common under
 
 *(If unsure, assume a hypothetical situation such as you have not completed your work in time or you have not replied to a message in a timely manner).*
 
-- A:
-- B:
-- C:
+- A: Direct and honest feedback, highlighting areas of improvement in a constructive manner.
+- B: Direct and honest feedback, highlighting areas of improvement in a constructive manner.
+- C: Direct and honest feedback, highlighting areas of improvement in a constructive manner.
 
 ## In case of conflict
 
 *If a team member fails to communicate as described in this contract or does not respond to constructive feedback, what measures should the other teammate take?*
 
-*(One response for the whole team)*
+Should a team member fail to comply with the team-contract, A group meeting held will be required to mitigate conflict. If the conflict remains unsolved, teacher intervention may be required.
