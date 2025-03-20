@@ -112,9 +112,3 @@ The app will have multiple screens to provide real-time insights and control opt
 Each of these user stories will be documented as GitHub Issues within the project repository.
 
 ---
-TrackHub – Emphasizes asset tracking and warehouse management.
-OptiWare – Short for "Optimized Warehouse Management."
-GuardianWare – A security-focused name for warehouse protection.
-IoTventory – A play on "IoT" and "Inventory" for a high-tech feel.
-LogiTrack – Combines "Logistics" and "Tracking" for efficiency.
-SafeStock – Highlights security and inventory management.
