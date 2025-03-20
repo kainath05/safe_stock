@@ -1,6 +1,6 @@
 # Milestone 2: Project Proposal
 
-## **Project Title:**
+## **SafeStock:**
 
 **Smart Warehouse & Inventory Management System**
 
@@ -14,7 +14,6 @@ Warehouses face significant challenges in tracking inventory, maintaining optima
 
 - **Warehouse Manager:** Requires real-time monitoring of inventory levels, environmental conditions, and asset tracking.
 - **Security Officer:** Needs alerts on unauthorized access or movement within restricted areas.
-- **Maintenance Staff:** Requires notifications on temperature, humidity, and noise levels to maintain storage conditions.
 
 ## **Proposed Solution**
 
@@ -101,36 +100,18 @@ The app will have multiple screens to provide real-time insights and control opt
 3. **Climate Control:** Shows temperature/humidity levels with fan control.
 4. **Asset Tracking:** Displays asset locations and geofencing alerts.
 5. **Settings & Notifications:** Allows customization of alerts and security preferences.
-
-**Wireframe Tools:**
-
-- Figma
-- Justinmind
-- Balsamiq
-
-Navigation will be facilitated using a bottom navigation bar, with arrows and notes explaining transitions between screens.
-
 ---
 
 ## **Epic User Stories**
 
-1. **As a warehouse manager, I want to monitor the inventory status in real-time so that I can prevent stock misplacement and theft.**
+1. **As a warehouse manager, I want to track asset movements so that I can prevent losses and unauthorized movement of high-value items.**
 2. **As a security officer, I want to receive alerts when unauthorized access occurs so that I can take immediate action.**
-3. **As a maintenance staff member, I want to monitor temperature and humidity levels so that I can ensure proper storage conditions.**
-4. **As an operations manager, I want to track asset movements so that I can prevent losses and unauthorized movement of high-value items.**
+3. **As a warehouse manager, I want to monitor temperature and humidity levels so that I can ensure proper storage conditions.**
+4. **As a security officer, i want to be alerted if there are unusual sounds happening in the warehouse.**
 
 Each of these user stories will be documented as GitHub Issues within the project repository.
 
 ---
-
-## **Conclusion**
-
-This IoT-powered Smart Warehouse & Inventory Management System will provide an efficient and automated solution for inventory tracking, security, and climate control. Using **Maui C#**, the mobile app will offer a seamless interface for real-time monitoring, alerting, and control. By implementing this solution, warehouses can significantly improve their operational efficiency and security.
-
-WareGuard – Combines "Warehouse" and "Guard" for security and monitoring.
-InvenSync – A smart name emphasizing synchronized inventory tracking.
-StockSentinel – Highlights real-time inventory and security monitoring.
-SmartVault – Suggests a secure, tech-powered warehouse system.
 TrackHub – Emphasizes asset tracking and warehouse management.
 OptiWare – Short for "Optimized Warehouse Management."
 GuardianWare – A security-focused name for warehouse protection.
