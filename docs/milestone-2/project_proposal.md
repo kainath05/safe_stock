@@ -108,7 +108,3 @@ The app will have multiple screens to provide real-time insights and control opt
 2. **As a security officer, I want to receive alerts when unauthorized access occurs so that I can take immediate action.**
 3. **As a warehouse manager, I want to monitor temperature and humidity levels so that I can ensure proper storage conditions.**
 4. **As a security officer, i want to be alerted if there are unusual sounds happening in the warehouse.**
-
-Each of these user stories will be documented as GitHub Issues within the project repository.
-
----
