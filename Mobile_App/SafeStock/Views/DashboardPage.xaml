@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SafeStock.Views.DashboardPage"
+             Title="Dashboard">
+    <StackLayout>
+        <Label Text="Warehouse Status" FontSize="24" HorizontalOptions="Center" />
+        <ListView x:Name="statusList" ItemsSource="{Binding StatusItems}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Status}" Detail="{Binding Time}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+</ContentPage>

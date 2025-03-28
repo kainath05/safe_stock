@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SafeStock.Views.ClimatePage"
+             Title="Climate Control">
+    <StackLayout>
+        <Label Text="Temperature & Humidity" FontSize="24" HorizontalOptions="Center" />
+        <Label Text="Temperature: {Binding Temperature}" FontSize="20" />
+        <Label Text="Humidity: {Binding Humidity}" FontSize="20" />
+        <Switch IsToggled="{Binding FanStatus}" />
+        <Label Text="Fan Control" HorizontalOptions="Center" />
+    </StackLayout>
+</ContentPage>
