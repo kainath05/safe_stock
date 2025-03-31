@@ -13,8 +13,8 @@ namespace SafeStock.Repos
         {
             return new List<InventoryItem>
         {
-            new InventoryItem { ItemId = 1, Name = "Item A", IsSecured = true, MotionDetected = false, LastUpdated = DateTime.Now },
-            new InventoryItem { ItemId = 2, Name = "Item B", IsSecured = false, MotionDetected = true, LastUpdated = DateTime.Now }
+            new InventoryItem { ItemId = 1, Name = "Item A", IsSecured = true, MotionDetected = false, LastUpdated = DateTime.Now, ClimateDataId = 1 },
+            new InventoryItem { ItemId = 2, Name = "Item B", IsSecured = false, MotionDetected = true, LastUpdated = DateTime.Now, ClimateDataId = 1}
         };
         }
     }

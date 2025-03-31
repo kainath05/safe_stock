@@ -18,6 +18,11 @@ namespace SafeStock.Models
         public bool FanStatus { get; set; }
         public bool NoiseDetected { get; set; }
         public DateTime RecordedAt { get; set; }
+        public double TemperatureThreshold { get; set; } = 25.0; // Default threshold
+
+        //foreign key 
+        public int WarehouseId { get; set; }
+
 
         /// <summary>
         /// 
@@ -30,7 +35,7 @@ namespace SafeStock.Models
             Temperature = temperature;
             Humidity = humidity;
             NoiseDetected = noiseDetected;
-            FanStatus = Temperature > 25.0; // Example threshold for fan activation
+            FanStatus = Temperature > TemperatureThreshold;
             RecordedAt = DateTime.Now;
         }
     }

@@ -13,7 +13,7 @@ namespace SafeStock.Repos
         {
             return new List<ClimateData>
         {
-            new ClimateData { DataId = 1, Temperature = 22.5, Humidity = 60, FanStatus = false, NoiseDetected = false, RecordedAt = DateTime.Now },
+            new ClimateData { DataId = 1, Temperature = 22.5, Humidity = 60, FanStatus = false, NoiseDetected = true, RecordedAt = DateTime.Now, WarehouseId = 1 },
         };
         }
     }
