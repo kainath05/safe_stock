@@ -34,6 +34,12 @@ namespace SafeStock.Models
         /// <param name="isWithinGeofence"></param>
         public void UpdateLocation(double latitude, double longitude, bool movementDetected, bool isWithinGeofence)
         {
+
+            if(latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
+            {
+                throw new ArgumentException("Invalid GPS coordinates.");
+            }
+
             Latitude = latitude;
             Longitude = longitude;
             MovementDetected = movementDetected;
