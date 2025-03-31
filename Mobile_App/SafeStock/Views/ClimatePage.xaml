@@ -1,13 +1,27 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SafeStock.ViewModels"
              x:Class="SafeStock.Views.ClimatePage"
              Title="Climate Control">
-    <StackLayout>
-        <!--<Label Text="Temperature & Humidity" FontSize="24" HorizontalOptions="Center" />
-        <Label Text="Temperature: {Binding Temperature}" FontSize="20" />
-        <Label Text="Humidity: {Binding Humidity}" FontSize="20" />
-        <Switch IsToggled="{Binding FanStatus}" />
-        <Label Text="Fan Control" HorizontalOptions="Center" />-->
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Climate Control" FontSize="32" HorizontalOptions="Center" />
+
+        <Label Text="Temperature:" FontSize="20" />
+        <Label Text="{Binding Temperature}" FontSize="18" />
+
+        <Label Text="Humidity:" FontSize="20" />
+        <Label Text="{Binding Humidity}" FontSize="18" />
+
+        <Label Text="Fan Status:" FontSize="20" />
+        <Switch IsToggled="{Binding FanStatus}"/>
+
+        <Label Text="{Binding NoiseDetected, StringFormat='Noise Detected: {0}'}" FontSize="20" />
+
+        <Label Text="Temperature Threshold (°C):" FontSize="20" />
+        <Slider Minimum="15" Maximum="35" Value="{Binding TemperatureThreshold}" />
+        <Label Text="{Binding TemperatureThreshold, StringFormat='{0:F2}'}" FontSize="18" HorizontalOptions="Center" />
     </StackLayout>
+
 </ContentPage>

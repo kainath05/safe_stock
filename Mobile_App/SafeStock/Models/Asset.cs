@@ -21,6 +21,10 @@ namespace SafeStock.Models
         public bool MovementDetected { get; set; }
         public DateTime LastTracked { get; set; }
 
+        //foreign key 
+        public int WarehouseId { get; set; }
+        //public ClimateData ClimateData { get; set; }
+
         /// <summary>
         /// 
         /// </summary>

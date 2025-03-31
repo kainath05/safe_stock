@@ -12,6 +12,10 @@
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
+    <ShellContent Title="Climate"
+                  ContentTemplate="{DataTemplate views:ClimatePage}"/>
+
+
 
     <!--<ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
     <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" />
