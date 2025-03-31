@@ -4,13 +4,13 @@
              x:Class="SafeStock.Views.InventoryPage"
              Title="Inventory Monitoring">
     <StackLayout>
-        <Label Text="Inventory Items" FontSize="24" HorizontalOptions="Center" />
+        <!--<Label Text="Inventory Items" FontSize="24" HorizontalOptions="Center" />
         <ListView x:Name="inventoryList" ItemsSource="{Binding InventoryItems}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <TextCell Text="{Binding Name}" Detail="{Binding SecurityStatus}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
-        </ListView>
+        </ListView>-->
     </StackLayout>
 </ContentPage>

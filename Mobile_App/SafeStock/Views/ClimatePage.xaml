@@ -4,10 +4,10 @@
              x:Class="SafeStock.Views.ClimatePage"
              Title="Climate Control">
     <StackLayout>
-        <Label Text="Temperature & Humidity" FontSize="24" HorizontalOptions="Center" />
+        <!--<Label Text="Temperature & Humidity" FontSize="24" HorizontalOptions="Center" />
         <Label Text="Temperature: {Binding Temperature}" FontSize="20" />
         <Label Text="Humidity: {Binding Humidity}" FontSize="20" />
         <Switch IsToggled="{Binding FanStatus}" />
-        <Label Text="Fan Control" HorizontalOptions="Center" />
+        <Label Text="Fan Control" HorizontalOptions="Center" />-->
     </StackLayout>
 </ContentPage>

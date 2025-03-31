@@ -4,13 +4,13 @@
              x:Class="SafeStock.Views.DashboardPage"
              Title="Dashboard">
     <StackLayout>
-        <Label Text="Warehouse Status" FontSize="24" HorizontalOptions="Center" />
+        <!--<Label Text="Warehouse Status" FontSize="24" HorizontalOptions="Center" />
         <ListView x:Name="statusList" ItemsSource="{Binding StatusItems}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <TextCell Text="{Binding Status}" Detail="{Binding Time}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
-        </ListView>
+        </ListView>-->
     </StackLayout>
 </ContentPage>

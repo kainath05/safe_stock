@@ -4,13 +4,13 @@
              x:Class="SafeStock.Views.AssetPage"
              Title="Asset Tracking">
     <StackLayout>
-        <Label Text="Assets Location" FontSize="24" HorizontalOptions="Center" />
+        <!--<Label Text="Assets Location" FontSize="24" HorizontalOptions="Center" />
         <ListView x:Name="assetList" ItemsSource="{Binding Assets}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <TextCell Text="{Binding AssetName}" Detail="{Binding Location}" />
                 </DataTemplate>
             </ListView.ItemTemplate>
-        </ListView>
+        </ListView>-->
     </StackLayout>
 </ContentPage>

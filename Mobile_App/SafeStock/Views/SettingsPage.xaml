@@ -4,8 +4,8 @@
              x:Class="SafeStock.Views.SettingsPage"
              Title="Settings">
     <StackLayout>
-        <Label Text="Settings & Preferences" FontSize="24" HorizontalOptions="Center" />
-        <!-- Placeholder for future settings controls -->
-        <Label Text="(To be implemented)" HorizontalOptions="Center" />
+        <!--<Label Text="Settings & Preferences" FontSize="24" HorizontalOptions="Center" />
+        --><!-- Placeholder for future settings controls --><!--
+        <Label Text="(To be implemented)" HorizontalOptions="Center" />-->
     </StackLayout>
 </ContentPage>
