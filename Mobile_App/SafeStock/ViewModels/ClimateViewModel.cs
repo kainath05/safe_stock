@@ -42,28 +42,19 @@ namespace SafeStock.ViewModels
                     OnPropertyChanged();
                     if (_noiseDetected)
                     {
-                        NoiseDetectedCommand.Execute(null); // Execute the command
+                        OnNoiseDetected?.Invoke(this, new EventArgs());
                     }
                 }
             }
         }
-        public ICommand NoiseDetectedCommand { get; }
+
+        public event EventHandler OnNoiseDetected;
 
         public ClimateViewModel(ClimateData climateData)
         {
             _climateData = climateData;
             _temperatureThreshold = climateData.TemperatureThreshold;
             _noiseDetected = climateData.NoiseDetected;
-
-            NoiseDetectedCommand = new Command(DisplayNoiseAlert);
-        }
-
-        private async void DisplayNoiseAlert()
-        {
-            // You would call a method in the code-behind to show the alert
-            // Example:
-            // await Application.Current.MainPage.DisplayAlert("Alert", "Noise detected!", "OK");
-            await Application.Current.MainPage.DisplayAlert("Alert", "Noise detected!", "OK");
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

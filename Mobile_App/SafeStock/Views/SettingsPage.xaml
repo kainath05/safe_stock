@@ -1,11 +1,40 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SafeStock.ViewModels"
              x:Class="SafeStock.Views.SettingsPage"
-             Title="Settings">
-    <StackLayout>
-        <!--<Label Text="Settings & Preferences" FontSize="24" HorizontalOptions="Center" />
-        --><!-- Placeholder for future settings controls --><!--
-        <Label Text="(To be implemented)" HorizontalOptions="Center" />-->
-    </StackLayout>
+             Title="Settings"
+             BackgroundColor="#343330">
+
+    <ScrollView Padding="20">
+        <StackLayout Spacing="20">
+
+            <Frame BackgroundColor="#45462A" Padding="20" CornerRadius="15">
+                <Label Text="Choose Your Role" FontSize="24" HorizontalOptions="Center" TextColor="#FFA737" FontAttributes="Bold" />
+            </Frame>
+
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
+                <StackLayout Spacing="10">
+                    <Label Text="Select Role:" FontSize="20" TextColor="#DC851F" />
+                    <Picker SelectedItem="{Binding UserRole}" ItemsSource="{Binding Roles}" TextColor="#FFA737" BackgroundColor="#343330" />
+                </StackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
+                <StackLayout Spacing="10">
+                    <Label Text="Dark Mode:" FontSize="20" TextColor="#DC851F" />
+                    <Switch IsToggled="{Binding IsDarkMode}" ThumbColor="#7E5920" OnColor="#FFA737" />
+                </StackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
+                <StackLayout Spacing="10">
+                    <Label Text="Push Notifications:" FontSize="20" TextColor="#DC851F" />
+                    <Switch IsToggled="{Binding PushNotifications}" ThumbColor="#7E5920" OnColor="#FFA737" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
 </ContentPage>

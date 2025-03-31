@@ -14,11 +14,11 @@
 
     <ShellContent Title="Climate"
                   ContentTemplate="{DataTemplate views:ClimatePage}"/>
-
+    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" />
 
 
     <!--<ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
     <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" />
     <ShellContent Title="Assets" ContentTemplate="{DataTemplate views:AssetPage}" />
-    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" />-->
+-->
 </Shell>
