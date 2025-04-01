@@ -13,8 +13,8 @@ namespace SafeStock.Repos
         {
             return new List<Warehouse>
         {
-            new Warehouse { WarehouseId = 1, DoorSensorStatus = false, MotionSensorStatus = true, SecurityAlert = false, SecurityStatus = "Secure", LastUpdated = DateTime.Now, },
-            new Warehouse { WarehouseId = 2, DoorSensorStatus = true, MotionSensorStatus = false, SecurityAlert = true, SecurityStatus = "Secure", LastUpdated = DateTime.Today }
+            new Warehouse { WarehouseId = 1, DoorSensorStatus = false, MotionSensorStatus = true, SecurityAlert = false, LastUpdated = DateTime.Now, },
+            new Warehouse { WarehouseId = 2, DoorSensorStatus = true, MotionSensorStatus = true, SecurityAlert = true, LastUpdated = DateTime.Now, },
         };
         }
     }

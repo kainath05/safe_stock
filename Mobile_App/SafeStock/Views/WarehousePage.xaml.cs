@@ -5,10 +5,11 @@ namespace SafeStock.Views;
 
 public partial class WarehousePage : ContentPage
 {
-	public WarehousePage()
-	{
-		InitializeComponent();
-        var warehouse = WarehouseRepository.GetInventoryItems().FirstOrDefault();
-        BindingContext = new WarehouseViewModel();
+    public WarehousePage()
+    {
+        InitializeComponent();
+
+        var warehouses = WarehouseRepository.GetInventoryItems();
+        BindingContext = new WarehouseViewModel(warehouses);
     }
 }

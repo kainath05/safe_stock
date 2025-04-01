@@ -1,72 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:SafeStock.Models"
              xmlns:viewmodels="clr-namespace:SafeStock.ViewModels"
+             xmlns:converters="clr-namespace:SafeStock.Converters"
              x:Class="SafeStock.Views.WarehousePage"
-             Title="Warehouse Security Monitor">
+             Title="Warehouse Security Monitor"
+             BackgroundColor="#343330">
 
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="HeaderStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="FontSize" Value="20"/>
                 <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="#FFA737"/>
                 <Setter Property="Margin" Value="0,10"/>
             </Style>
+            <converters:AlertToColorConverter x:Key="AlertToColorConverter"/>
+            <converters:AlertToStatusConverter x:Key="AlertToStatusConverter"/>
         </ResourceDictionary>
     </ContentPage.Resources>
 
     <ScrollView>
-        <StackLayout BindableLayout.ItemsSource="{Binding Warehouses}">
+        <StackLayout Padding="20" Spacing="20">
 
-            <!-- Warehouse List Header -->
+            <Label Text="Warehouse Security"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FFA737"/>
+
             <Label Text="Active Warehouses" Style="{StaticResource HeaderStyle}"/>
 
-            <BindableLayout.ItemTemplate>
-                <DataTemplate x:DataType="models:Warehouse">
-                    <VerticalStackLayout Padding="10" Spacing="8">
+            <CollectionView ItemsSource="{Binding Warehouses}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Warehouse">
+                        <Frame Padding="15"
+                               CornerRadius="12"
+                               BackgroundColor="#45462A">
 
-                        <!-- Core Security Status -->
-                        <Grid ColumnDefinitions="Auto,*">
-                            <Label Text="🚨" IsVisible="{Binding SecurityAlert}"/>
-                            <Label Text="{Binding SecurityStatus}" 
-                                   Grid.Column="1"
-                                   FontAttributes="Bold"/>
-                        </Grid>
+                            <VerticalStackLayout Spacing="12">
 
-                        <!-- Sensor Status Grid -->
-                        <Grid ColumnDefinitions="*,*">
-                            <Label Text="{Binding DoorSensorStatus, 
-                                        StringFormat='Door: {0}'}"/>
-                            <Label Text="{Binding MotionSensorStatus, 
-                                        StringFormat='Motion: {0}'}"
-                                   Grid.Column="1"/>
-                        </Grid>
+                                <Frame Padding="10"
+                                       BackgroundColor="{Binding SecurityAlert, Converter={StaticResource AlertToColorConverter}}"
+                                       CornerRadius="8">
+                                    <Grid ColumnDefinitions="Auto, *">
+                                        <Label Text="🚨" IsVisible="{Binding SecurityAlert}"/>
+                                        <Label Text="{Binding SecurityAlert, Converter={StaticResource AlertToStatusConverter}}"
+                                               Grid.Column="1"
+                                               FontSize="18"
+                                               FontAttributes="Bold"
+                                               TextColor="White"/>
+                                    </Grid>
+                                </Frame>
 
-                        <!-- Asset Monitoring Section -->
-                        <Frame Padding="10">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="Tracked Assets" 
-                                       Style="{StaticResource HeaderStyle}"/>
+                                <Grid ColumnDefinitions="1*, 1*" Padding="5">
+                                    <Label Text="{Binding DoorSensorStatus, StringFormat='Door: {0}'}"
+                                           FontSize="16"
+                                           TextColor="#FFA737"
+                                           HorizontalOptions="Start"/>
+                                    <Label Text="{Binding MotionSensorStatus, StringFormat='Motion: {0}'}"
+                                           FontSize="16"
+                                           TextColor="#FFA737"
+                                           HorizontalOptions="End"/>
+                                </Grid>
 
-                                <CollectionView ItemsSource="{Binding Assets}">
-                                    <CollectionView.ItemTemplate>
-                                        <DataTemplate x:DataType="models:Asset">
-                                            <Grid ColumnDefinitions="*,Auto"
-                                                  Padding="5">
-                                                <Label Text="{Binding AssetName}"/>
-                                                <Label Text="{Binding LastTracked, 
-                                                     StringFormat='{0:hh:mm tt}'}"
-                                                     Grid.Column="1"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </CollectionView.ItemTemplate>
-                                </CollectionView>
+                                <Label Text="{Binding LastUpdated, StringFormat='Last Updated: {0:MMM dd, hh:mm tt}'}"
+                                       FontSize="14"
+                                       TextColor="#7E5920"
+                                       HorizontalOptions="Center"/>
+
+                                <Frame Padding="10"
+                                       BackgroundColor="#7E5920" 
+                                       CornerRadius="8">
+                                    <VerticalStackLayout>
+                                        <!--<Button Text="Tracked Assets"
+        Command="{Binding Source={x:Reference WarehousePage}, Path=BindingContext.NavigateToAssetsCommand}"
+        CommandParameter="{Binding}" 
+        FontAttributes="Bold"
+        BackgroundColor="#FFA737"
+        TextColor="Black"
+        CornerRadius="8"
+        Padding="10"/>-->
+
+                                    </VerticalStackLayout>
+                                </Frame>
+
                             </VerticalStackLayout>
                         </Frame>
-
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </BindableLayout.ItemTemplate>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
         </StackLayout>
     </ScrollView>
