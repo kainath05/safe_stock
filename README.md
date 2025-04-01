@@ -1,22 +1,24 @@
-<!-- README HEADER -->
+# SafeStock: Smart Warehouse & Inventory Management System
 
-<br />
-<div align="center">
-  <h3 align="center">Winter 2025 6A6/6P3 Final Project Repository</h3>
-</div>
+## **What is this project for?**
+**SafeStock** is an IoT-based solution for warehouse and inventory management. It integrates sensors and actuators to monitor inventory, storage conditions (temperature and humidity), security, and asset locations. The system provides real-time control and notifications via a **.NET MAUI mobile app**, ensuring efficiency, security, and optimized storage conditions.
 
-# Project Name Goes Here
+## **Why does this project exist?**
+Warehouses face significant challenges in tracking inventory, maintaining optimal storage conditions, and ensuring security. Traditional manual methods are prone to errors, leading to misplaced goods, theft, or damage. SafeStock aims to streamline these processes through IoT-based automation, allowing real-time monitoring and proactive responses to security breaches, environmental changes, and asset movement.
 
-A project README, especially when hosted on GitHub, is the first landing point for anyone viewing your project. It should explain the following:
+## **What problems does it solve?**
+- **Climate Control:** Monitors and controls temperature and humidity levels to ensure products are stored under optimal conditions.
+- **Security:** Provides real-time alerts for unauthorized access or security breaches, reducing theft and damage.
+- **Asset Management:** Tracks high-value items and provides alerts if they leave predefined geofenced areas, preventing asset loss.
 
-- What your project is for
-  - Why it exists
-  - What problem(s) it solves
-- How to use your project
-  - How to install project dependencies
-  - How to run the project
-  - How to test the project code
-- Rules for contributing to your project
+## **How to use the project**
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/yourrepo/SafeStock.git
+2. **Open Visual Studio and ensure you have .NET MAUI**
+3. setup hardware todo
+
 
 Your team will continuously update this README as your project takes shape over the course of the semester.
 

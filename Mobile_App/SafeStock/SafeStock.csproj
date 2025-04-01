@@ -57,6 +57,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\dashboard.png" />
+	  <None Remove="Resources\Images\item.png" />
+	  <None Remove="Resources\Images\setting.png" />
+	  <None Remove="Resources\Images\thermometer_8484388.png" />
+	  <None Remove="Resources\Images\warehouse_2897683.png" />
+    
 	  <AndroidResource Remove="NewFolder1\**" />
 	  <Compile Remove="NewFolder1\**" />
 	  <EmbeddedResource Remove="NewFolder1\**" />

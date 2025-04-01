@@ -7,20 +7,31 @@
     xmlns:views="clr-namespace:SafeStock.Views"
     Title="SafeStock">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <ShellContent Title="Climate" ContentTemplate="{DataTemplate views:ClimatePage}" Icon="thermometer_8484388.png"/>
+    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" Icon="setting.png"/>
 
-    <ShellContent Title="Climate"
-                  ContentTemplate="{DataTemplate views:ClimatePage}"/>
+    <!--<TabBar>
+        <ShellContent Title="Climate" Icon="thermometer_8484388.png" ContentTemplate="{DataTemplate views:ClimatePage}"/>-->
+
+        <!--<ShellContent Title="Warehouse" Icon="warehouse_icon.png">
+            <local:DashboardPage />
+            --><!-- Refer to your Dashboard Warehouse Page --><!--
+        </ShellContent>
+
+        --><!-- Asset Tab --><!--
+        <ShellContent Title="Asset" Icon="asset_icon.png">
+            <local:AssetPage />
+            --><!-- Refer to your Asset Page --><!--
+        </ShellContent>--><!--
+    </TabBar>-->
 
     <ShellContent ContentTemplate="{DataTemplate views:WarehousePage}"/>
 
 
+    <!--<FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent Title="Climate" ContentTemplate="{DataTemplate views:ClimatePage}" Icon="thermometer_8484388.png"/>
+        <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" Icon="setting.png"/>
 
-    <!--<ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
-    <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" />
-    <ShellContent Title="Assets" ContentTemplate="{DataTemplate views:AssetPage}" />
-    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" />-->
+    </FlyoutItem>-->
+
 </Shell>
