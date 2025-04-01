@@ -25,6 +25,8 @@
         </ShellContent>--><!--
     </TabBar>-->
 
+    <ShellContent ContentTemplate="{DataTemplate views:WarehousePage}"/>
+
 
     <!--<FlyoutItem Title="Home" Icon="home.png">
         <ShellContent Title="Climate" ContentTemplate="{DataTemplate views:ClimatePage}" Icon="thermometer_8484388.png"/>

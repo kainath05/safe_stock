@@ -16,7 +16,6 @@ namespace SafeStock.Models
         public bool MotionSensorStatus { get; set; }
 
         public bool SecurityAlert { get; set; } 
-        public string SecurityStatus { get; set; } = "Secure";
         public DateTime LastUpdated { get; set; }
 
         // Navigation Properties
@@ -26,14 +25,13 @@ namespace SafeStock.Models
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="isSecured"></param>
-        /// <param name="motionDetected"></param>
+        /// <param name="doorStatus"></param>
+        /// <param name="motionStatus"></param>
         public void UpdateSecurityStatus(bool doorStatus, bool motionStatus)
         {
             DoorSensorStatus = doorStatus;
             MotionSensorStatus = motionStatus;
             SecurityAlert = doorStatus || motionStatus;
-            SecurityStatus = SecurityAlert ? "Breach" : "Secure";
             LastUpdated = DateTime.Now;
         }
     }
