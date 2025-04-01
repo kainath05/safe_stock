@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:SafeStock.ViewModels"
              x:Class="SafeStock.Views.ClimatePage"
-             Title="Climate Control"
              BackgroundColor="#343330">
     
     <ScrollView Padding="20">

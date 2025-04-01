@@ -12,7 +12,7 @@ namespace SafeStock.Converters
             {
                 return isAlert ? "Breach" : "Secure";
             }
-            return "Secure"; // Default value
+            return "Secure";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

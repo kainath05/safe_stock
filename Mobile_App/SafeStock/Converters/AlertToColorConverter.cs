@@ -11,8 +11,8 @@ namespace SafeStock.Converters
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
             if (value is bool isAlert && isAlert)
-                return Color.FromArgb("#DC851F"); // Bright Orange for breach
-            return Color.FromArgb("#45462A"); // Olive for secure
+                return Color.FromArgb("#D9534F");
+            return Color.FromArgb("#4CAF50");
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)

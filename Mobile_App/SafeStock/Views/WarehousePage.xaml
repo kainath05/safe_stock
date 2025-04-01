@@ -5,7 +5,6 @@
              xmlns:viewmodels="clr-namespace:SafeStock.ViewModels"
              xmlns:converters="clr-namespace:SafeStock.Converters"
              x:Class="SafeStock.Views.WarehousePage"
-             Title="Warehouse Security Monitor"
              BackgroundColor="#343330">
 
     <ContentPage.Resources>

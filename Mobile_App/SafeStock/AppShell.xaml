@@ -7,6 +7,8 @@
     xmlns:views="clr-namespace:SafeStock.Views"
     Title="SafeStock">
 
+    <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" Icon="dashboard.png"/>
+    <ShellContent Title="Warehouse" ContentTemplate="{DataTemplate views:WarehousePage}" Icon="warehouse_2897683.png"/>
     <ShellContent Title="Climate" ContentTemplate="{DataTemplate views:ClimatePage}" Icon="thermometer_8484388.png"/>
     <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" Icon="setting.png"/>
 
@@ -25,7 +27,6 @@
         </ShellContent>--><!--
     </TabBar>-->
 
-    <ShellContent ContentTemplate="{DataTemplate views:WarehousePage}"/>
 
 
     <!--<FlyoutItem Title="Home" Icon="home.png">
