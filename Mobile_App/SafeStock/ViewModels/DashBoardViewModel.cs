@@ -1,14 +1,30 @@
 ﻿using System.Collections.ObjectModel;
-using System.Linq;
-using SafeStock.Models;
+using System.Windows.Input;
 using Microsoft.Maui.Controls;
+using SafeStock.Models;
+using SafeStock.Views;
 
 namespace SafeStock.ViewModels
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: Dashboard view model to show summary of everything
     public class DashboardViewModel : BindableObject
     {
         public ObservableCollection<WarehouseSummary> WarehouseSummaries { get; set; }
 
+        public ICommand NavigateToWarehouseCommand { get; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DashboardViewModel"/> class.
+        /// </summary>
+        /// <param name="warehouses">
+        /// A list of <see cref="Warehouse"/> objects representing the warehouses.
+        /// </param>
+        /// <param name="climateData">
+        /// A list of <see cref="ClimateData"/> objects containing temperature information for each warehouse.
+        /// </param>
         public DashboardViewModel(List<Warehouse> warehouses, List<ClimateData> climateData)
         {
             WarehouseSummaries = new ObservableCollection<WarehouseSummary>(
@@ -21,6 +37,7 @@ namespace SafeStock.ViewModels
                 })
             );
         }
+
     }
 
     public class WarehouseSummary

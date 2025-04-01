@@ -52,7 +52,6 @@ namespace SafeStock.ViewModels
                 }
             }
         }
-
         public ICommand ShowNoiseAlertCommand { get; }
 
         /// <summary>

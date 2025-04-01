@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:SafeStock.ViewModels"
@@ -20,39 +19,50 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <StackLayout Padding="20" Spacing="20">
-        <Label Text="Dashboard"
-               FontSize="28"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"
-               TextColor="#FFA737"/>
+    <Grid RowDefinitions="*,Auto">
+        <StackLayout Padding="20" Spacing="20" Grid.Row="0">
+            <Label Text="Dashboard"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FFA737"/>
 
-        <CollectionView ItemsSource="{Binding WarehouseSummaries}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="12" Margin="0,0,0,15">
-                        <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*,*">
-                            <!-- Existing labels -->
-                            <Label Text="Warehouse ID:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
-                            <Label Text="{Binding WarehouseId}" TextColor="#FFA737" FontSize="18" Grid.Column="1"/>
+            <CollectionView ItemsSource="{Binding WarehouseSummaries}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="12" Margin="0,0,0,15">
+                            <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*,*">
+                                <Label Text="Warehouse ID:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding WarehouseId}" TextColor="#FFA737" FontSize="18" Grid.Column="1"/>
 
-                            <Label Text="Total Assets:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="1"/>
-                            <Label Text="{Binding AssetCount}" TextColor="#FFA737" FontSize="18" Grid.Row="1" Grid.Column="1"/>
+                                <Label Text="Total Assets:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="1"/>
+                                <Label Text="{Binding AssetCount}" TextColor="#FFA737" FontSize="18" Grid.Row="1" Grid.Column="1"/>
 
-                            <Label Text="Temperature:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="2"/>
-                            <Label Text="{Binding Temperature, StringFormat='{0:F1}°C'}" TextColor="#FFA737" FontSize="18" Grid.Row="2" Grid.Column="1"/>
+                                <Label Text="Temperature:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="2"/>
+                                <Label Text="{Binding Temperature, StringFormat='{0:F1}°C'}" TextColor="#FFA737" FontSize="18" Grid.Row="2" Grid.Column="1"/>
 
-                            <!-- StackLayout for Security Status -->
-                            <Label Text="Security Status:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="3"/>
-                            <StackLayout Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
-                                <Label Text="{Binding SecurityStatus}" TextColor="#FFA737" FontSize="18"/>
-                                <Label Text="{Binding SecurityStatus, Converter={StaticResource SecurityStatusToEmojiConverter}}" FontSize="18" Margin="5,0,0,0"/>
-                            </StackLayout>
-                        </Grid>
+                                <Label Text="Security Status:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="3"/>
+                                <StackLayout Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
+                                    <Label Text="{Binding SecurityStatus}" TextColor="#FFA737" FontSize="18"/>
+                                    <Label Text="{Binding SecurityStatus, Converter={StaticResource SecurityStatusToEmojiConverter}}" FontSize="18" Margin="5,0,0,0"/>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </StackLayout>
+            <Button Text="Warehouses"
+            FontSize="20"
+            Clicked="OnNavigateToWarehousePageClicked"
+            BackgroundColor="#556b2f"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="12"
+            HeightRequest="50"
+            VerticalOptions="End"
+            HorizontalOptions="FillAndExpand"/>
+        </StackLayout>
+
+    </Grid>
 </ContentPage>

@@ -13,6 +13,12 @@ namespace SafeStock.ViewModels
 
         public ICommand NavigateToAssetsCommand { get; }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WarehouseViewModel"/> class.
+        /// </summary>
+        /// <param name="warehouses">
+        /// A list of <see cref="Warehouse"/> objects to initialize the view model with.
+        /// </param>
         public WarehouseViewModel(List<Warehouse> warehouses)
         {
             if (warehouses != null)
@@ -22,9 +28,9 @@ namespace SafeStock.ViewModels
                     Warehouses.Add(warehouse);
                 }
             }
-            //NavigateToAssetsCommand = new Command<Warehouse>(NavigateToAssets);
+            //NavigateToAssetsCommand = new Command<Warehouse>(NavigateToAssets); TODO
         }
-        //private async void NavigateToAssets(Warehouse warehouse)
+        //private async void NavigateToAssets(Warehouse warehouse) TODO
         //{
         //    if (warehouse != null)
         //    {

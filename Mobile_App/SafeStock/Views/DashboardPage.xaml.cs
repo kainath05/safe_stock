@@ -14,4 +14,9 @@ public partial class DashboardPage : ContentPage
 
         BindingContext = new DashboardViewModel(warehouses, climateData);
     }
+
+    private async void OnNavigateToWarehousePageClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new WarehousePage());
+    }
 }

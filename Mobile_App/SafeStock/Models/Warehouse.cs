@@ -7,6 +7,10 @@ using System.Threading.Tasks;
 
 namespace SafeStock.Models
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: Model for warehouse data
     public class Warehouse
     {
         [Key]
@@ -18,15 +22,14 @@ namespace SafeStock.Models
         public bool SecurityAlert { get; set; } 
         public DateTime LastUpdated { get; set; }
 
-        // Navigation Properties
         public List<Asset> Assets { get; set; } = new List<Asset>();
         public ClimateData Climates { get; set; } = new ClimateData();
 
         /// <summary>
-        /// 
+        /// Updates the security status based on door and motion sensor inputs
         /// </summary>
-        /// <param name="doorStatus"></param>
-        /// <param name="motionStatus"></param>
+        /// <param name="doorStatus">Indicates if the door sensor is activated (open)</param>
+        /// <param name="motionStatus">Indicates if the motion sensor detects movement</param>
         public void UpdateSecurityStatus(bool doorStatus, bool motionStatus)
         {
             DoorSensorStatus = doorStatus;

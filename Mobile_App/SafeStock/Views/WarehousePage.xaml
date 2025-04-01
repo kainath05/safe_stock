@@ -53,7 +53,7 @@
                                     </Grid>
                                 </Frame>
 
-                                <Grid ColumnDefinitions="1*, 1*" Padding="5">
+                                <Grid Padding="5">
                                     <Label Text="{Binding DoorSensorStatus, StringFormat='Door: {0}'}"
                                            FontSize="16"
                                            TextColor="#FFA737"
