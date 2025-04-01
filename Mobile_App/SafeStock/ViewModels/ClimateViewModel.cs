@@ -7,6 +7,11 @@ namespace SafeStock.ViewModels
 {
     public class ClimateViewModel : INotifyPropertyChanged
     {
+        //KAB Innovations 
+        //Winter 2025
+        //App Dev 3
+        //Description: View model for the climate data of the warehouse 
+
         private ClimateData _climateData;
         public double Temperature => _climateData.Temperature;
         public double Humidity => _climateData.Humidity;
@@ -42,19 +47,33 @@ namespace SafeStock.ViewModels
                     OnPropertyChanged();
                     if (_noiseDetected)
                     {
-                        OnNoiseDetected?.Invoke(this, new EventArgs());
+                        ShowNoiseAlertCommand.Execute(null);
                     }
                 }
             }
         }
 
-        public event EventHandler OnNoiseDetected;
+        public ICommand ShowNoiseAlertCommand { get; }
 
+        /// <summary>
+        /// Constructor to use the model data
+        /// </summary>
+        /// <param name="climateData">Model data to use</param>
         public ClimateViewModel(ClimateData climateData)
         {
             _climateData = climateData;
             _temperatureThreshold = climateData.TemperatureThreshold;
             _noiseDetected = climateData.NoiseDetected;
+            ShowNoiseAlertCommand = new Command(ShowNoiseAlert);
+        }
+
+        /// <summary>
+        /// Shows alert for when noise is detected
+        /// </summary>
+        private async void ShowNoiseAlert()
+        {
+            //TODO
+            await Application.Current.MainPage.DisplayAlert("Alert", "Noise detected!", "OK");
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

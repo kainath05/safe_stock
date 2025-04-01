@@ -10,12 +10,12 @@
         <StackLayout Spacing="20">
 
             <Frame BackgroundColor="#45462A" Padding="20" CornerRadius="15">
-                <Label Text="Choose Your Role" FontSize="24" HorizontalOptions="Center" TextColor="#FFA737" FontAttributes="Bold" />
+                <Label Text="Settings" FontSize="24" HorizontalOptions="Center" TextColor="#FFA737" FontAttributes="Bold" />
             </Frame>
 
             <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
                 <StackLayout Spacing="10">
-                    <Label Text="Select Role:" FontSize="20" TextColor="#DC851F" />
+                    <Label Text="Select Role: TODO" FontSize="20" TextColor="#DC851F" />
                     <Picker SelectedItem="{Binding UserRole}" ItemsSource="{Binding Roles}" TextColor="#FFA737" BackgroundColor="#343330" />
                 </StackLayout>
             </Frame>
