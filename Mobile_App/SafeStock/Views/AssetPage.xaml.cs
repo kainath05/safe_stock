@@ -1,4 +1,3 @@
-using Microsoft.Maui.Controls;
 using SafeStock.ViewModels;
 
 namespace SafeStock.Views
