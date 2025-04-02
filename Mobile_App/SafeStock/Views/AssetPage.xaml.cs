@@ -1,9 +1,14 @@
-namespace SafeStock.Views;
+using Microsoft.Maui.Controls;
+using SafeStock.ViewModels;
 
-public partial class AssetPage : ContentPage
+namespace SafeStock.Views
 {
-	public AssetPage()
-	{
-		InitializeComponent();
-	}
+    public partial class AssetPage : ContentPage
+    {
+        public AssetPage()
+        {
+            InitializeComponent();
+            BindingContext = new AssetViewModel();
+        }
+    }
 }

@@ -7,18 +7,5 @@
     xmlns:views="clr-namespace:SafeStock.Views"
     Title="SafeStock">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
-    <ShellContent Title="Climate"
-                  ContentTemplate="{DataTemplate views:ClimatePage}"/>
-
-
-
-    <!--<ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
-    <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" />
     <ShellContent Title="Assets" ContentTemplate="{DataTemplate views:AssetPage}" />
-    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" />-->
 </Shell>
