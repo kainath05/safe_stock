@@ -1,24 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="SafeStock.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:SafeStock"
-    xmlns:views="clr-namespace:SafeStock.Views"
-    Title="SafeStock">
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SafeStock.Views"
+       x:Class="SafeStock.AppShell"
+       FlyoutBehavior="Disabled">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent Title="Dashboard" Icon="dashboard.png" ContentTemplate="{DataTemplate views:DashboardPage}" />
+        <ShellContent Title="Warehouse" Icon="warehouse_2897683.png" ContentTemplate="{DataTemplate views:WarehousePage}" />
+        <ShellContent Title="Climate" Icon="thermometer_8484388.png" ContentTemplate="{DataTemplate views:ClimatePage}" />
+        <ShellContent Title="Assets" Icon="item.png" ContentTemplate="{DataTemplate views:AssetPage}" />
+        <ShellContent Title="Settings" Icon="setting.png" ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
 
-    <ShellContent Title="Climate"
-                  ContentTemplate="{DataTemplate views:ClimatePage}"/>
-
-
-
-    <!--<ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
-    <ShellContent Title="Inventory" ContentTemplate="{DataTemplate views:InventoryPage}" />
-    <ShellContent Title="Assets" ContentTemplate="{DataTemplate views:AssetPage}" />
-    <ShellContent Title="Settings" ContentTemplate="{DataTemplate views:SettingsPage}" />-->
 </Shell>
