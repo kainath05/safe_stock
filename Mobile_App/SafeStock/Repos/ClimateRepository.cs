@@ -7,6 +7,10 @@ using System.Threading.Tasks;
 
 namespace SafeStock.Repos
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: Dummy data for climate data
     public static class ClimateRepository
     {
         public static List<ClimateData> GetClimateData()

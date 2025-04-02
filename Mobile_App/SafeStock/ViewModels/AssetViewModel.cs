@@ -6,6 +6,10 @@ using SafeStock.Repos;
 
 namespace SafeStock.ViewModels
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: View model to show asset data
     public class AssetViewModel : INotifyPropertyChanged
     {
         public ObservableCollection<Asset> Assets { get; set; }

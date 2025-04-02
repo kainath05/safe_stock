@@ -32,11 +32,14 @@
             <Label Text="Active Warehouses" Style="{StaticResource HeaderStyle}"/>
 
             <CollectionView ItemsSource="{Binding Warehouses}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:Warehouse">
                         <Frame Padding="15"
                                CornerRadius="12"
-                               BackgroundColor="#45462A">
+                               BackgroundColor="#45462A"> 
 
                             <VerticalStackLayout Spacing="12">
 
@@ -54,7 +57,7 @@
                                 </Frame>
 
                                 <Grid Padding="5">
-                                    <Label Text="{Binding DoorSensorStatus, StringFormat='Door: {0}'}"
+                                    <Label Text="{Binding DoorSensorStatus, StringFormat='Door Unlocked: {0}'}"
                                            FontSize="16"
                                            TextColor="#FFA737"
                                            HorizontalOptions="Start"/>
@@ -68,22 +71,6 @@
                                        FontSize="14"
                                        TextColor="#7E5920"
                                        HorizontalOptions="Center"/>
-
-                                <Frame Padding="10"
-                                       BackgroundColor="#7E5920" 
-                                       CornerRadius="8">
-                                    <VerticalStackLayout>
-                                        <!--<Button Text="Tracked Assets"
-        Command="{Binding Source={x:Reference WarehousePage}, Path=BindingContext.NavigateToAssetsCommand}"
-        CommandParameter="{Binding}" 
-        FontAttributes="Bold"
-        BackgroundColor="#FFA737"
-        TextColor="Black"
-        CornerRadius="8"
-        Padding="10"/>-->
-
-                                    </VerticalStackLayout>
-                                </Frame>
 
                             </VerticalStackLayout>
                         </Frame>

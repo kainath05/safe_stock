@@ -4,6 +4,10 @@ using SafeStock.Models;
 
 namespace SafeStock.Repos
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: Dummy data for assets
     public static class AssetRepository
     {
         public static List<Asset> GetAssets()

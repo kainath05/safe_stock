@@ -3,6 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SafeStock.Models
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: Model for assets
     public class Asset
     {
         [Key]

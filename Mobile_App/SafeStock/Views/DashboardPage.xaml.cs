@@ -9,7 +9,7 @@ public partial class DashboardPage : ContentPage
     {
         InitializeComponent();
 
-        var warehouses = WarehouseRepository.GetInventoryItems();
+        var warehouses = WarehouseRepository.GetWarehouses();
         var climateData = ClimateRepository.GetClimateData();
 
         BindingContext = new DashboardViewModel(warehouses, climateData);

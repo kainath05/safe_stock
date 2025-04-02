@@ -4,9 +4,14 @@ using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using SafeStock.Models;
 using SafeStock.Repos;
+using SafeStock.Views;
 
 namespace SafeStock.ViewModels
 {
+    //KAB Innovations 
+    //Winter 2025
+    //App Dev 3
+    //Description: View model to show data of warehouse 
     public class WarehouseViewModel : INotifyPropertyChanged
     {
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
@@ -28,17 +33,17 @@ namespace SafeStock.ViewModels
                     Warehouses.Add(warehouse);
                 }
             }
-            //NavigateToAssetsCommand = new Command<Warehouse>(NavigateToAssets); TODO
+            NavigateToAssetsCommand = new Command<Warehouse>(NavigateToAssets); 
         }
-        //private async void NavigateToAssets(Warehouse warehouse) TODO
-        //{
-        //    if (warehouse != null)
-        //    {
-        //        await Shell.Current.GoToAsync($"{nameof(AssetsPage)}?warehouseId={warehouse.WarehouseId}");
-        //    }
-        //}
+        private async void NavigateToAssets(Warehouse warehouse) 
+        {
+            if (warehouse != null)
+            {
+                await Shell.Current.GoToAsync($"{nameof(AssetPage)}?warehouseId={warehouse.WarehouseId}");
+    }
+}
 
-        public event PropertyChangedEventHandler? PropertyChanged;
+public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }

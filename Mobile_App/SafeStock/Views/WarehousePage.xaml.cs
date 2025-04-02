@@ -9,7 +9,7 @@ public partial class WarehousePage : ContentPage
     {
         InitializeComponent();
 
-        var warehouses = WarehouseRepository.GetInventoryItems();
+        var warehouses = WarehouseRepository.GetWarehouses();
         BindingContext = new WarehouseViewModel(warehouses);
     }
 }

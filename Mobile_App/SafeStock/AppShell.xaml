@@ -9,8 +9,8 @@
         <ShellContent Title="Dashboard" Icon="dashboard.png" ContentTemplate="{DataTemplate views:DashboardPage}" />
         <ShellContent Title="Warehouse" Icon="warehouse_2897683.png" ContentTemplate="{DataTemplate views:WarehousePage}" />
         <ShellContent Title="Climate" Icon="thermometer_8484388.png" ContentTemplate="{DataTemplate views:ClimatePage}" />
+        <ShellContent Title="Assets" Icon="item.png" ContentTemplate="{DataTemplate views:AssetPage}" />
         <ShellContent Title="Settings" Icon="setting.png" ContentTemplate="{DataTemplate views:SettingsPage}" />
-        <ShellContent Title="Assets" ContentTemplate="{DataTemplate views:AssetPage}" />
     </TabBar>
 
 </Shell>

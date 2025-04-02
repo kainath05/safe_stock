@@ -23,7 +23,7 @@ namespace SafeStock.Models
         public DateTime LastUpdated { get; set; }
 
         public List<Asset> Assets { get; set; } = new List<Asset>();
-        public ClimateData Climates { get; set; } = new ClimateData();
+        //public ClimateData Climates { get; set; } = new ClimateData();
 
         /// <summary>
         /// Updates the security status based on door and motion sensor inputs

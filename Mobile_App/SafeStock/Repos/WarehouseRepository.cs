@@ -1,21 +1,21 @@
 ﻿using SafeStock.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using SafeStock.Repos;
 
-namespace SafeStock.Repos
+public static class WarehouseRepository
 {
-    public static class WarehouseRepository
+    public static List<Warehouse> GetWarehouses()
     {
-        public static List<Warehouse> GetInventoryItems()
+        var warehouses = new List<Warehouse>
         {
-            return new List<Warehouse>
-        {
-            new Warehouse { WarehouseId = 1, DoorSensorStatus = false, MotionSensorStatus = true, SecurityAlert = false, LastUpdated = DateTime.Now, },
-            new Warehouse { WarehouseId = 2, DoorSensorStatus = true, MotionSensorStatus = true, SecurityAlert = true, LastUpdated = DateTime.Now, },
+            new Warehouse { WarehouseId = 1, DoorSensorStatus = false, MotionSensorStatus = false, SecurityAlert = false, LastUpdated = DateTime.Now },
         };
+
+        var assets = AssetRepository.GetAssets();
+        foreach (var warehouse in warehouses)
+        {
+            warehouse.Assets = assets.Where(a => a.WarehouseId == warehouse.WarehouseId).ToList();
         }
+
+        return warehouses;
     }
 }
