@@ -17,13 +17,42 @@ namespace SafeStock.Models
         public double Latitude { get; set; }
         [Required]
         public double Longitude { get; set; }
+
         public bool IsWithinGeofence { get; set; }
+
         public bool MovementDetected { get; set; }
+
         public DateTime LastTracked { get; set; }
 
-        //foreign key 
         public int WarehouseId { get; set; }
-        //public ClimateData ClimateData { get; set; }
+
+        public double GeoFenceRadius { get; set; } = 50.0;
+
+        public string Status
+        {
+            get
+            {
+                if (!IsWithinGeofence)
+                {
+                    return "Out of Geofenced area";
+                }
+                else if (MovementDetected)
+                {
+                    return "Movement Detected";
+                }
+                return "Secure within the Geofenced area";
+            }
+        }
+
+
+
+        public Asset()
+        {
+            //Default is MinValue if not set
+            LastTracked = DateTime.Now;
+        }
+
+
 
         /// <summary>
         /// 
