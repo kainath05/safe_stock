@@ -9,7 +9,7 @@
         <StackLayout Spacing="20">
 
             <Frame BackgroundColor="#45462A" Padding="20" CornerRadius="15">
-                <Label Text="Settings" FontSize="24" HorizontalOptions="Center" TextColor="#FFA737" FontAttributes="Bold" />
+                <Label Text="Settings" FontSize="28" HorizontalOptions="Center" TextColor="#FFA737" FontAttributes="Bold" />
             </Frame>
 
             <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
