@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using SafeStock.Models;
-using SafeStock.Repos;
 using SafeStock.Views;
 
 namespace SafeStock.ViewModels

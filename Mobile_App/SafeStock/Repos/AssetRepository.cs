@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using SafeStock.Models;
+﻿using SafeStock.Models;
 
 namespace SafeStock.Repos
 {
