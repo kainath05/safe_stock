@@ -37,6 +37,9 @@ namespace SafeStock.ViewModels
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public AssetViewModel()
         {
             Assets = new ObservableCollection<Asset>(AssetRepository.GetAssets());

@@ -10,14 +10,12 @@
     <StackLayout Padding="20" Spacing="15">
         <Label Text="Asset Tracking" FontSize="24" TextColor="#FFA737" HorizontalOptions="Center" FontAttributes="Bold" />
 
-        <!-- Asset List -->
-        <Picker Title="Select an Asset" ItemsSource="{Binding Assets}"
+            <Picker Title="Select an Asset" ItemsSource="{Binding Assets}"
                 ItemDisplayBinding="{Binding AssetName}" 
                 SelectedItem="{Binding SelectedAsset}" 
                 BackgroundColor="#45462A" TextColor="White"/>
-
-        <!-- Asset Status -->
-        <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
+        
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
             <StackLayout>
                 <Label Text="Status:" FontSize="18" TextColor="#DC851F" />
                 <Label Text="{Binding SelectedAssetStatus}" FontSize="16" TextColor="White" />
@@ -31,7 +29,6 @@
             </StackLayout>
         </Frame>
 
-        <!-- Geofence Radius Adjustment -->
         <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
             <StackLayout>
                 <Label Text="Geofence Radius (meters):" FontSize="18" TextColor="#DC851F"/>
@@ -43,6 +40,7 @@
             </StackLayout>
         </Frame>
 
+            <Label Text="TODO" FontSize="18"></Label>
             <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
                 <Image Source="pexels_map.jpg" Aspect="AspectFill" />
         </Frame>
