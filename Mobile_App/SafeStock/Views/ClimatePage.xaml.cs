@@ -10,6 +10,8 @@ public partial class ClimatePage : ContentPage
 	{
 		InitializeComponent();
         var climateData = ClimateRepository.GetClimateData().FirstOrDefault();
-        BindingContext = new ClimateViewModel(climateData ?? new ClimateData());
+        var viewModel = new ClimateViewModel(climateData ?? new ClimateData());
+        BindingContext = viewModel;
     }
+
 }

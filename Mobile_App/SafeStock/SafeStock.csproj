@@ -58,6 +58,18 @@
 
 	<ItemGroup>
 	  <None Remove="Resources\Images\pexels_map.jpg" />
+	  <None Remove="Resources\Images\dashboard.png" />
+	  <None Remove="Resources\Images\item.png" />
+	  <None Remove="Resources\Images\setting.png" />
+	  <None Remove="Resources\Images\thermometer_8484388.png" />
+	  <None Remove="Resources\Images\warehouse_2897683.png" />
+    
+	  <AndroidResource Remove="NewFolder1\**" />
+	  <Compile Remove="NewFolder1\**" />
+	  <EmbeddedResource Remove="NewFolder1\**" />
+	  <MauiCss Remove="NewFolder1\**" />
+	  <MauiXaml Remove="NewFolder1\**" />
+	  <None Remove="NewFolder1\**" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -76,7 +88,7 @@
 	  <MauiXaml Update="Views\DashboardPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\InventoryPage.xaml">
+	  <MauiXaml Update="Views\WarehousePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\SettingsPage.xaml">
