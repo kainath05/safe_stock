@@ -1,19 +1,58 @@
-﻿//using System.Collections.ObjectModel;
-//using SafeStock.Models;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using SafeStock.Models;
+using SafeStock.Repos;
 
-//namespace SafeStock.ViewModels
-//{
-//    public class AssetViewModel
-//    {
-//        public ObservableCollection<Asset> Assets { get; set; }
+namespace SafeStock.ViewModels
+{
+    public class AssetViewModel : INotifyPropertyChanged
+    {
+        public ObservableCollection<Asset> Assets { get; set; }
 
-//        public AssetViewModel()
-//        {
-//            Assets = new ObservableCollection<Asset>
-//            {
-//                new Asset { AssetName = "Asset X", Location = "Location 1" },
-//                new Asset { AssetName = "Asset Y", Location = "Location 2" }
-//            };
-//        }
-//    }
-//}
+        private Asset _selectedAsset;
+        public Asset SelectedAsset
+        {
+            get => _selectedAsset;
+            set
+            {
+                _selectedAsset = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(SelectedAssetStatus));
+            }
+        }
+
+        public string SelectedAssetStatus => SelectedAsset != null ? SelectedAsset.Status : "Select an asset";
+
+        public double GeoFenceRadius
+        {
+            get => SelectedAsset?.GeoFenceRadius ?? 50.0;
+            set
+            {
+                if (SelectedAsset != null)
+                {
+                    SelectedAsset.GeoFenceRadius = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public AssetViewModel()
+        {
+            Assets = new ObservableCollection<Asset>(AssetRepository.GetAssets());
+            if (Assets.Count > 0)
+            {
+                SelectedAsset = Assets[0];
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}

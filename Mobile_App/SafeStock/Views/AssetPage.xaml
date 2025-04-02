@@ -1,16 +1,49 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SafeStock.ViewModels"
              x:Class="SafeStock.Views.AssetPage"
-             Title="Asset Tracking">
-    <StackLayout>
-        <!--<Label Text="Assets Location" FontSize="24" HorizontalOptions="Center" />
-        <ListView x:Name="assetList" ItemsSource="{Binding Assets}">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <TextCell Text="{Binding AssetName}" Detail="{Binding Location}" />
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>-->
+             Title="Asset Tracking"
+             BackgroundColor="#343330">
+    
+    <ScrollView>
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Asset Tracking" FontSize="24" TextColor="#FFA737" HorizontalOptions="Center" FontAttributes="Bold" />
+
+            <Picker Title="Select an Asset" ItemsSource="{Binding Assets}"
+                ItemDisplayBinding="{Binding AssetName}" 
+                SelectedItem="{Binding SelectedAsset}" 
+                BackgroundColor="#45462A" TextColor="White"/>
+        
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
+            <StackLayout>
+                <Label Text="Status:" FontSize="18" TextColor="#DC851F" />
+                <Label Text="{Binding SelectedAssetStatus}" FontSize="16" TextColor="White" />
+            </StackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
+            <StackLayout>
+                <Label Text="Last Tracked:" FontSize="18" TextColor="#DC851F" />
+                <Label Text="{Binding SelectedAsset.LastTracked, StringFormat='{0:MM/dd/yyyy HH:mm}'}" FontSize="16" TextColor="White" />
+            </StackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
+            <StackLayout>
+                <Label Text="Geofence Radius (meters):" FontSize="18" TextColor="#DC851F"/>
+                <Slider Minimum="10" Maximum="500" 
+                        Value="{Binding GeoFenceRadius}" 
+                        MinimumTrackColor="#FFA737" 
+                        MaximumTrackColor="#DC851F"/>
+                <Label Text="{Binding GeoFenceRadius, StringFormat='{0:F0} meters'}" FontSize="16" TextColor="White" HorizontalOptions="Center"/>
+            </StackLayout>
+        </Frame>
+
+            <Label Text="TODO" FontSize="18"></Label>
+            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="10">
+                <Image Source="pexels_map.jpg" Aspect="AspectFill" />
+        </Frame>
     </StackLayout>
+    </ScrollView>
 </ContentPage>

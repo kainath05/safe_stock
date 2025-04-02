@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SafeStock.Models
 {
@@ -11,19 +7,39 @@ namespace SafeStock.Models
     {
         [Key]
         public int AssetId { get; set; }
+
         [Required]
         public required string AssetName { get; set; }
+
         [Required]
         public double Latitude { get; set; }
+
         [Required]
         public double Longitude { get; set; }
+
         public bool IsWithinGeofence { get; set; }
         public bool MovementDetected { get; set; }
         public DateTime LastTracked { get; set; }
-
-        //foreign key 
         public int WarehouseId { get; set; }
-        //public ClimateData ClimateData { get; set; }
+        public double GeoFenceRadius { get; set; } = 50.0;
+
+        public string Status
+        {
+            get
+            {
+                if (!IsWithinGeofence) return "Out of Geofenced area";
+                if (MovementDetected) return "Movement Detected";
+                return "Secure within the Geofenced area";
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Asset()
+        {
+            LastTracked = DateTime.Now;
+        }
 
         /// <summary>
         /// 
@@ -32,8 +48,14 @@ namespace SafeStock.Models
         /// <param name="longitude"></param>
         /// <param name="movementDetected"></param>
         /// <param name="isWithinGeofence"></param>
+        /// <exception cref="ArgumentException"></exception>
         public void UpdateLocation(double latitude, double longitude, bool movementDetected, bool isWithinGeofence)
         {
+            if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
+            {
+                throw new ArgumentException("Invalid GPS coordinates.");
+            }
+
             Latitude = latitude;
             Longitude = longitude;
             MovementDetected = movementDetected;

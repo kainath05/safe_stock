@@ -57,6 +57,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <None Remove="Resources\Images\pexels_map.jpg" />
 	  <None Remove="Resources\Images\dashboard.png" />
 	  <None Remove="Resources\Images\item.png" />
 	  <None Remove="Resources\Images\setting.png" />
