@@ -7,6 +7,10 @@ namespace SafeStock.Models
     //Winter 2025
     //App Dev 3
     //Description: Model for climate data
+
+    /// <summary>
+    /// Represents climate data collected from a warehouse.
+    /// </summary>
     public class ClimateData
     {
         [Key]

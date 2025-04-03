@@ -23,14 +23,14 @@ namespace SafeStock.ViewModels
         /// <param name="climateData">
         /// A list of <see cref="ClimateData"/> objects containing temperature information for each warehouse.
         /// </param>
-        public DashboardViewModel(List<Warehouse> warehouses, List<ClimateData> climateData)
+        public DashboardViewModel(List<Warehouse> warehouses)
         {
             WarehouseSummaries = new ObservableCollection<WarehouseSummary>(
                 warehouses.Select(w => new WarehouseSummary
                 {
                     WarehouseId = w.WarehouseId,
                     AssetCount = w.Assets?.Count ?? 0,
-                    Temperature = climateData.FirstOrDefault(c => c.WarehouseId == w.WarehouseId)?.Temperature ?? 0,
+                    Temperature = w.ClimateData.FirstOrDefault(c => c.WarehouseId == w.WarehouseId)?.Temperature ?? 0,
                     SecurityStatus = w.SecurityAlert ? "Breach" : "Secure"
                 })
             );

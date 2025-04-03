@@ -6,6 +6,10 @@ namespace SafeStock.Models
     //Winter 2025
     //App Dev 3
     //Description: Model for warehouse data
+
+    /// <summary>
+    /// Represents a warehouse containing assets and security monitoring.
+    /// </summary>
     public class Warehouse
     {
         [Key]
@@ -18,7 +22,7 @@ namespace SafeStock.Models
         public DateTime LastUpdated { get; set; }
 
         public List<Asset> Assets { get; set; } = new List<Asset>();
-        //public ClimateData Climates { get; set; } = new ClimateData();
+        public List<ClimateData> ClimateData { get; set; } = new List<ClimateData>();
 
         /// <summary>
         /// Updates the security status based on door and motion sensor inputs

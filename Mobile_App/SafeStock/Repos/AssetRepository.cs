@@ -7,9 +7,6 @@ namespace SafeStock.Repos
     //App Dev 3
     //Description: Dummy data for assets
 
-
-
-
     /// <summary>
     /// Repository for retrieving test asset data.
     /// Used for simulating tracking during development.

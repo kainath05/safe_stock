@@ -10,9 +10,8 @@ public partial class DashboardPage : ContentPage
         InitializeComponent();
 
         var warehouses = WarehouseRepository.GetWarehouses();
-        var climateData = ClimateRepository.GetClimateData();
 
-        BindingContext = new DashboardViewModel(warehouses, climateData);
+        BindingContext = new DashboardViewModel(warehouses);
     }
 
     private async void OnNavigateToWarehousePageClicked(object sender, EventArgs e)

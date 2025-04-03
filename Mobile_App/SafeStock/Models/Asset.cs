@@ -7,8 +7,6 @@ namespace SafeStock.Models
     //App Dev 3
     //Description: Model for individual assets and its tracking status
 
-
-
     /// <summary>
     /// Represents a physical asset being tracked in the warehouse.
     /// Contains geolocation, movement, and geofence data.
