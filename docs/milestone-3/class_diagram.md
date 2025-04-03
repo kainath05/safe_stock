@@ -32,6 +32,7 @@ classDiagram
         +bool SecurityAlert
         +DateTime LastUpdated
         +List~Asset~ Assets
+        +List~ClimateData~ ClimateData
         +void UpdateSecurityStatus(bool doorStatus, bool motionStatus)
     }
 
@@ -51,8 +52,7 @@ classDiagram
 
     class DashboardViewModel {
         +ObservableCollection~WarehouseSummary~ WarehouseSummaries
-        +ICommand NavigateToWarehouseCommand
-        +DashboardViewModel(List~Warehouse~ warehouses, List~ClimateData~ climateData)
+        +DashboardViewModel(List~Warehouse~ warehouses)
     }
 
     class WarehouseSummary {
@@ -64,7 +64,6 @@ classDiagram
 
     class WarehouseViewModel {
         +ObservableCollection~Warehouse~ Warehouses
-        +ICommand NavigateToAssetsCommand
         +WarehouseViewModel(List~Warehouse~ warehouses)
         +event PropertyChangedEventHandler? PropertyChanged
         -void OnPropertyChanged(string? propertyName)
