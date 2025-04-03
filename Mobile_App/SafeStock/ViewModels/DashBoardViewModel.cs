@@ -17,8 +17,6 @@ namespace SafeStock.ViewModels
     {
         public ObservableCollection<WarehouseSummary> WarehouseSummaries { get; set; }
 
-        public ICommand NavigateToWarehouseCommand { get; }
-
         /// <summary>
         /// Initializes a new instance of the <see cref="DashboardViewModel"/> class.
         /// </summary>
