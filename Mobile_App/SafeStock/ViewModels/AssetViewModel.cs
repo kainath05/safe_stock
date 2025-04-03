@@ -11,9 +11,6 @@ namespace SafeStock.ViewModels
     //App Dev 3
     //Description: ViewModel for managing asset tracking data and UI bindings.
 
-
-
-
     /// <summary>
     /// ViewModel for displaying and updating asset tracking information.
     /// Binds asset data to the UI and handles selection and state changes.
@@ -50,9 +47,6 @@ namespace SafeStock.ViewModels
         /// </summary>
         public string SelectedAssetStatus => SelectedAsset != null ? SelectedAsset.Status : "Select an asset";
 
-
-
-
         /// <summary>
         /// Gets or sets the geofence radius of the selected asset.
         /// Updates dynamically when changed in the UI.
@@ -83,18 +77,8 @@ namespace SafeStock.ViewModels
             }
         }
 
-
-
-        /// <summary>
-        /// Event triggered when a bound property changes.
-        /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
-
-        /// <summary>
-        /// Notifies the UI that a property value has changed.
-        /// </summary>
-        /// <param name="propertyName">The name of the changed property</param>
         protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

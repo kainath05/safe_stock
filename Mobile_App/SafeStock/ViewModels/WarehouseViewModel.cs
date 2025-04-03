@@ -15,8 +15,6 @@ namespace SafeStock.ViewModels
     {
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
 
-        public ICommand NavigateToAssetsCommand { get; }
-
         /// <summary>
         /// Initializes a new instance of the <see cref="WarehouseViewModel"/> class.
         /// </summary>
@@ -32,15 +30,7 @@ namespace SafeStock.ViewModels
                     Warehouses.Add(warehouse);
                 }
             }
-            NavigateToAssetsCommand = new Command<Warehouse>(NavigateToAssets); 
         }
-        private async void NavigateToAssets(Warehouse warehouse) 
-        {
-            if (warehouse != null)
-            {
-                await Shell.Current.GoToAsync($"{nameof(AssetPage)}?warehouseId={warehouse.WarehouseId}");
-    }
-}
 
 public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

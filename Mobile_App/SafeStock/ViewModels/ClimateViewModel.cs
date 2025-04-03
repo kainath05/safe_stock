@@ -5,6 +5,10 @@ using SafeStock.Models;
 
 namespace SafeStock.ViewModels
 {
+    /// <summary>
+    /// ViewModel for displaying and updating climate data information.
+    /// Binds asset data to the UI and handles selection and state changes.
+    /// </summary>
     public class ClimateViewModel : INotifyPropertyChanged
     {
         //KAB Innovations 

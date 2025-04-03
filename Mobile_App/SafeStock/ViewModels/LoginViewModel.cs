@@ -17,7 +17,7 @@ namespace SafeStock.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of the <see cref="LoginViewModel"/> class.
         /// </summary>
         public LoginViewModel()
         {
@@ -55,7 +55,7 @@ namespace SafeStock.ViewModels
         }
 
         /// <summary>
-        /// 
+        /// Handles the login button click event.
         /// </summary>
         private async void OnLoginButtonClicked()
         {
@@ -72,11 +72,11 @@ namespace SafeStock.ViewModels
         }
 
         /// <summary>
-        /// 
+        /// Validates the user credentials.
         /// </summary>
-        /// <param name="username"></param>
-        /// <param name="password"></param>
-        /// <returns></returns>
+        /// <param name="username">The entered username.</param>
+        /// <param name="password">The entered password.</param>
+        /// <returns>True if credentials are valid, otherwise false.</returns>
         private bool AuthenticateUser(string username, string password)
         {
             //TODO

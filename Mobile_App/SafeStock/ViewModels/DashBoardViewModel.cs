@@ -8,6 +8,11 @@ namespace SafeStock.ViewModels
     //Winter 2025
     //App Dev 3
     //Description: Dashboard view model to show summary of everything
+
+    /// <summary>
+    /// ViewModel for displaying and updating dashboard information.
+    /// Binds asset data to the UI and handles selection and state changes.
+    /// </summary>
     public class DashboardViewModel : BindableObject
     {
         public ObservableCollection<WarehouseSummary> WarehouseSummaries { get; set; }
@@ -38,6 +43,9 @@ namespace SafeStock.ViewModels
 
     }
 
+    /// <summary>
+    /// Class for the dashboard to take in warehouse summary without all of the warehouses properties
+    /// </summary>
     public class WarehouseSummary
     {
         public int WarehouseId { get; set; }

@@ -7,6 +7,11 @@ namespace SafeStock.ViewModels
     //Winter 2025
     //App Dev 3
     //Description: View model for settings to be saved
+
+    /// <summary>
+    /// ViewModel for displaying and updating setting information
+    /// Binds asset data to the UI and handles selection and state changes.
+    /// </summary>
     public class SettingsPageViewModel : INotifyPropertyChanged
     {
         private bool _isDarkMode;

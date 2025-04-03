@@ -10,7 +10,6 @@ public partial class DashboardPage : ContentPage
         InitializeComponent();
 
         var warehouses = WarehouseRepository.GetWarehouses();
-
         BindingContext = new DashboardViewModel(warehouses);
     }
 
