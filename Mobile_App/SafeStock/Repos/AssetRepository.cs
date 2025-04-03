@@ -6,8 +6,21 @@ namespace SafeStock.Repos
     //Winter 2025
     //App Dev 3
     //Description: Dummy data for assets
+
+
+
+
+    /// <summary>
+    /// Repository for retrieving test asset data.
+    /// Used for simulating tracking during development.
+    /// </summary>
     public static class AssetRepository
     {
+
+        /// <summary>
+        /// Returns a list of test assets with dummy geolocation and tracking data.
+        /// </summary>
+        /// <returns>List of hard-coded assets</returns>
         public static List<Asset> GetAssets()
         {
             return new List<Asset>
