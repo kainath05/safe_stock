@@ -8,23 +8,24 @@ from common.devices.sensor import Sensor, Reading, Measurement
 
 logger = logging.getLogger(__name__)
 
+
 class MockGroveMiniPIRMotionSensor(GroveMiniPIRMotionSensor):
     def __init__(self, pin: int = 17) -> None:
         self.pin = pin
         self.on_detect = None
         self._motion_triggered = False
-        self.on_event = None 
-        
+        self.on_event = None
+
     def simulate_motion(self) -> None:
         """Simulate motion detection event."""
         self._motion_triggered = True
         if self.on_detect:
             self.on_detect()
-            
+
     def clear_motion(self) -> None:
         """Clear any pending motion detection."""
         self._motion_triggered = False
-        
+
     def _handle_event(self, pin, value):
         """Mock version of event handler"""
         if value and callable(self._on_detect):
@@ -53,7 +54,7 @@ class MotionSensor(Sensor):
 
 def main() -> None:
     """Standalone test loop for motion sensor.
-    
+
     Usage:
         $ PYTHONPATH=src:${PYTHONPATH} python src/example_system/devices/motion.py
     """

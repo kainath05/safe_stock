@@ -6,6 +6,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 @dataclass
 class LedActuator(Actuator):
     """Actuator to control an LED using GPIO with different actions like toggle, pulse, and brightness adjustment"""
@@ -28,7 +29,7 @@ class LedActuator(Actuator):
 
                 action = "ON" if new_state == 1.0 else "OFF"
                 logger.info(f"Turning LED {action}")
-                
+
                 if new_state == 1.0:
                     self.device.on()
                 else:
@@ -39,7 +40,9 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_BRIGHTNESS:
                 brightness = float(command.data)
                 if not (0.0 <= brightness <= 1.0):
-                    logger.warning(f"Invalid brightness value: {brightness}. Must be between 0.0 and 1.0")
+                    logger.warning(
+                        f"Invalid brightness value: {brightness}. Must be between 0.0 and 1.0"
+                    )
                     return False
 
                 if self.state == brightness:
@@ -54,7 +57,9 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_PULSE:
                 pulse_duration = float(command.data)
                 if not (0.0 <= pulse_duration <= 1800.0):
-                    logger.warning(f"Invalid pulse duration: {pulse_duration}. Must be between 0.0 and 1800.0")
+                    logger.warning(
+                        f"Invalid pulse duration: {pulse_duration}. Must be between 0.0 and 1800.0"
+                    )
                     return False
 
                 logger.info(f"Pulsing LED for {pulse_duration} seconds")
@@ -65,7 +70,7 @@ class LedActuator(Actuator):
                 logger.warning(f"Unsupported action: {command.action.name}")
                 return False
 
-        except ValueError as e:
+        except ValueError:
             logger.error(f"Invalid command data: {command.data}.")
             return False
 
@@ -73,9 +78,9 @@ class LedActuator(Actuator):
 def main():
     logging.basicConfig(
         level=logging.INFO,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
-    
+
     TEST_SLEEP_TIME = 1
     led = PWMLED(pin=12)
     led_actuator = LedActuator(device=led, action=Action.LED_TOGGLE)

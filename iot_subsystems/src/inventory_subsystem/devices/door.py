@@ -4,9 +4,10 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 class MagneticDoorSensor(Sensor):
     def __init__(self, device: Button) -> None:
-        self.device = device 
+        self.device = device
         self.measurement = Measurement.DOOR
 
     def read_sensor(self) -> Reading:
@@ -26,13 +27,13 @@ class MagneticDoorSensor(Sensor):
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
-    
+
     import time
 
     try:
-        sensor = MagneticDoorSensor(pin=17) 
+        sensor = MagneticDoorSensor(pin=17)
 
         while True:
             reading = sensor.read_sensor()
@@ -40,5 +41,5 @@ if __name__ == "__main__":
             time.sleep(1)
     except KeyboardInterrupt:
         logger.info("Door sensor test stopped by user")
-    except Exception as e:
-       pass
+    except Exception:
+        pass
