@@ -10,18 +10,25 @@ class MockGPIO:
 sys.modules['RPi'] = MagicMock()
 sys.modules['RPi.GPIO'] = MockGPIO()
 with patch('grove.gpio.GPIO', new=MockGPIO):
-    from gpiozero.pins.mock import MockFactory, MockPWMPin
-    from gpiozero import PWMLED
+    from gpiozero.pins.mock import MockFactory, MockPWMPin, MockPin
+    from gpiozero import PWMLED, Button
     from common.devices.actuator import Action, Actuator
     from inventory_subsystem.devices.led import LedActuator
     from common.devices.sensor import Sensor
     from inventory_subsystem.devices.motion import MotionSensor, MockGroveMiniPIRMotionSensor
+    from inventory_subsystem.devices.door import MagneticDoorSensor
+
+@pytest.fixture
+def mock_button():
+    return Button(pin=16, pull_up=True, pin_factory=MockFactory(pin_class=MockPin))
+
+@pytest.fixture
+def mock_door_sensor(mock_button) -> MagneticDoorSensor:
+    return MagneticDoorSensor(device=mock_button)
 
 @pytest.fixture
 def mock_motion_sensor() -> MotionSensor:
-    mock_device = MockGroveMiniPIRMotionSensor(pin=17)
-    sensor = MotionSensor(device=mock_device)
-    return sensor
+    return MotionSensor(device=MockGroveMiniPIRMotionSensor(pin=17))
 
 @pytest.fixture
 def mock_led() -> PWMLED:
@@ -32,9 +39,8 @@ def led_toggle_actuator(mock_led: PWMLED) -> LedActuator:
     return LedActuator(device=mock_led, action=Action.LED_TOGGLE, state=0)
 
 @pytest.fixture
-def all_test_sensors(mock_motion_sensor) -> list[Sensor]:
-    return [mock_motion_sensor]
-
+def all_test_sensors(mock_motion_sensor, mock_door_sensor) -> list[Sensor]:
+    return [mock_motion_sensor, mock_door_sensor]
 
 @pytest.fixture
 def all_test_actuators(led_toggle_actuator) -> list[Actuator]:

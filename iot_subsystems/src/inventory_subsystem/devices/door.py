@@ -1,32 +1,44 @@
 from gpiozero import Button
 from common.devices.sensor import Sensor, Reading, Measurement
+import logging
+
+logger = logging.getLogger(__name__)
 
 class MagneticDoorSensor(Sensor):
-    def __init__(self, pin: int):
-        """Initialize the magnetic door sensor using a GPIO pin.
-
-        Args:
-            pin (int): GPIO pin connected to one side of the reed switch.
-        """
-        self.device = Button(pin, pull_up=True)  # Reed switches usually connect to ground when closed
+    def __init__(self, device: Button) -> None:
+        self.device = device 
         self.measurement = Measurement.DOOR
 
     def read_sensor(self) -> Reading:
-        """Read the door sensor state.
-
-        Returns:
-            Reading: True if door is open (magnet moved away), False if closed (magnet in place).
-        """
-        is_open = not self.device.is_pressed  # When pressed, the switch is closed (magnet nearby)
-        return Reading(value=str(is_open), measurement=self.measurement)
+        try:
+            # For a pull-up button:
+            # - pin LOW (False) means pressed (closed)
+            # - pin HIGH (True) means not pressed (open)
+            is_closed = self.device.is_pressed
+            reading = Reading(value=str(is_closed), measurement=self.measurement)
+            logger.info(f"Door {'CLOSED' if is_closed else 'OPEN'}")
+            return reading
+        except Exception as e:
+            logger.error(f"Error reading door sensor: {str(e)}")
+            return None
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    
     import time
 
-    sensor = MagneticDoorSensor(pin=17) 
+    try:
+        sensor = MagneticDoorSensor(pin=17) 
 
-    while True:
-        reading = sensor.read_sensor()
-        print(f"Door Open: {reading.value} {reading.measurement.unit}")
-        time.sleep(1)
+        while True:
+            reading = sensor.read_sensor()
+            print(f"Door Open: {reading.value} {reading.measurement.unit}")
+            time.sleep(1)
+    except KeyboardInterrupt:
+        logger.info("Door sensor test stopped by user")
+    except Exception as e:
+       pass
