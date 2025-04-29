@@ -1,46 +1,27 @@
-from unittest.mock import patch
+import sys
+from unittest.mock import MagicMock, patch
 import pytest
-from gpiozero.pins.mock import MockFactory, MockPWMPin
-from gpiozero import PWMLED
 
-from common.devices.actuator import Action, Actuator
-from inventory_subsystem.devices.led import LedActuator
-# from inventory_subsystem.devices.motion import MotionSensor
-from common.devices.sensor import Sensor
+#create a mock GPIO module because it would import from the actual class and it does not work on mac
+class MockGPIO:
+    IN = 1
+    OUT = 0
 
-
-class MockGroveMiniPIRMotionSensor:
-    def __init__(self, pin):
-        self.pin = pin
-        self.on_detect = None
-
-    def simulate_motion(self):
-        """Simulate motion being detected."""
-        if self.on_detect:
-            self.on_detect()
-
-    def reset_motion(self):
-        """Clear the simulated motion state."""
-        pass
-
-@pytest.fixture(autouse=True)
-def mock_rpi_gpio():
-    try:
-        with patch("grove.gpio.gpio_rpi.RPi.GPIO", autospec=True):
-            yield
-    except ImportError:
-        # Handle ImportError gracefully
-        pass
-
+sys.modules['RPi'] = MagicMock()
+sys.modules['RPi.GPIO'] = MockGPIO()
+with patch('grove.gpio.GPIO', new=MockGPIO):
+    from gpiozero.pins.mock import MockFactory, MockPWMPin
+    from gpiozero import PWMLED
+    from common.devices.actuator import Action, Actuator
+    from inventory_subsystem.devices.led import LedActuator
+    from common.devices.sensor import Sensor
+    from inventory_subsystem.devices.motion import MotionSensor, MockGroveMiniPIRMotionSensor
 
 @pytest.fixture
-def mock_motion_sensor():
-    with patch("inventory_subsystem.devices.motion.GroveMiniPIRMotionSensor", MockGroveMiniPIRMotionSensor):
-        # Import MotionSensor *after* patching
-        from inventory_subsystem.devices.motion import MotionSensor
-        sensor = MotionSensor(pin=17)
-        return sensor
-
+def mock_motion_sensor() -> MotionSensor:
+    mock_device = MockGroveMiniPIRMotionSensor(pin=17)
+    sensor = MotionSensor(device=mock_device)
+    return sensor
 
 @pytest.fixture
 def mock_led() -> PWMLED:
@@ -48,19 +29,15 @@ def mock_led() -> PWMLED:
 
 @pytest.fixture
 def led_toggle_actuator(mock_led: PWMLED) -> LedActuator:
-    """Fixture actuator for the LED_TOGGLE action."""
     return LedActuator(device=mock_led, action=Action.LED_TOGGLE, state=0)
-
 
 @pytest.fixture
 def all_test_sensors(mock_motion_sensor) -> list[Sensor]:
-    """Fixture returning all mocked sensors."""
     return [mock_motion_sensor]
 
 
 @pytest.fixture
 def all_test_actuators(led_toggle_actuator) -> list[Actuator]:
-    """Fixture returning all mocked actuators."""
     return [led_toggle_actuator]
 
 # @pytest.fixture

@@ -2,7 +2,9 @@ from gpiozero import PWMLED
 from time import sleep
 from dataclasses import dataclass
 from common.devices.actuator import Actuator, Action, Command
+import logging
 
+logger = logging.getLogger(__name__)
 
 @dataclass
 class LedActuator(Actuator):
@@ -17,11 +19,16 @@ class LedActuator(Actuator):
             if command.action == Action.LED_TOGGLE:
                 new_state = float(command.data)
                 if not (new_state == 0 or new_state == 1):
+                    logger.warning(f"Invalid toggle state: {new_state}. Must be 0 or 1")
                     return False
 
                 if self.device.value == new_state:
+                    logger.info("LED already in requested state")
                     return False
 
+                action = "ON" if new_state == 1.0 else "OFF"
+                logger.info(f"Turning LED {action}")
+                
                 if new_state == 1.0:
                     self.device.on()
                 else:
@@ -32,11 +39,14 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_BRIGHTNESS:
                 brightness = float(command.data)
                 if not (0.0 <= brightness <= 1.0):
+                    logger.warning(f"Invalid brightness value: {brightness}. Must be between 0.0 and 1.0")
                     return False
 
                 if self.state == brightness:
+                    logger.info("LED already at requested brightness")
                     return False
 
+                logger.info(f"Setting LED brightness to {brightness}")
                 self.device.value = brightness
                 self.state = brightness
                 return True
@@ -44,19 +54,28 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_PULSE:
                 pulse_duration = float(command.data)
                 if not (0.0 <= pulse_duration <= 1800.0):
+                    logger.warning(f"Invalid pulse duration: {pulse_duration}. Must be between 0.0 and 1800.0")
                     return False
 
+                logger.info(f"Pulsing LED for {pulse_duration} seconds")
                 self.device.pulse(pulse_duration / 2, pulse_duration / 2, n=2)
                 return True
 
             else:
+                logger.warning(f"Unsupported action: {command.action.name}")
                 return False
 
-        except ValueError:
+        except ValueError as e:
+            logger.error(f"Invalid command data: {command.data}.")
             return False
 
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    
     TEST_SLEEP_TIME = 1
     led = PWMLED(pin=12)
     led_actuator = LedActuator(device=led, action=Action.LED_TOGGLE)
