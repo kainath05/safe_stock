@@ -23,6 +23,8 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
     )
     from inventory_subsystem.devices.door import MagneticDoorSensor
     from common.devices.device_controller import DeviceController
+    from inventory_subsystem.devices.buzzer import MockBuzzer
+    from inventory_subsystem.devices.buzzer import BuzzerActuator
 
 
 @pytest.fixture
@@ -44,6 +46,14 @@ def mock_motion_sensor() -> MotionSensor:
 def mock_led() -> PWMLED:
     return PWMLED(pin=12, pin_factory=MockFactory(pin_class=MockPWMPin))
 
+@pytest.fixture
+def mock_buzzer():
+    return MockBuzzer()
+
+@pytest.fixture
+def buzzer_actuator(mock_buzzer) -> BuzzerActuator:
+    """Fixture actuator for the BUZZER_TOGGLE action."""
+    return BuzzerActuator(device=mock_buzzer)
 
 @pytest.fixture
 def led_toggle_actuator(mock_led: PWMLED) -> LedActuator:
@@ -56,8 +66,8 @@ def all_test_sensors(mock_motion_sensor, mock_door_sensor) -> list[Sensor]:
 
 
 @pytest.fixture
-def all_test_actuators(led_toggle_actuator) -> list[Actuator]:
-    return [led_toggle_actuator]
+def all_test_actuators(led_toggle_actuator, buzzer_actuator) -> list[Actuator]:
+    return [led_toggle_actuator, buzzer_actuator]
 
 
 def device_controller(

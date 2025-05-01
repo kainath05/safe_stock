@@ -9,12 +9,11 @@ from common.devices.sensor import Sensor, Reading, Measurement
 logger = logging.getLogger(__name__)
 
 
-class MockGroveMiniPIRMotionSensor(GroveMiniPIRMotionSensor):
+class MockGroveMiniPIRMotionSensor:
     def __init__(self, pin: int = 17) -> None:
         self.pin = pin
         self.on_detect = None
         self._motion_triggered = False
-        self.on_event = None
 
     def simulate_motion(self) -> None:
         """Simulate motion detection event."""

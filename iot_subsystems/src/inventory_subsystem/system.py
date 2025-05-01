@@ -35,7 +35,7 @@ from common.iot import IOTDeviceClient
 logger = logging.getLogger(__name__)
 
 
-class ExampleSystem:
+class System:
     """Class defining the connected object system.
 
     Attributes:

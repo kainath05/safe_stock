@@ -1,71 +1,70 @@
-from iot_subsystems.src.common.devices.actuator import Action, Actuator, Command
-from dataclasses import dataclass
 import contextlib
+import logging
 import time
-import seeed_python_reterminal.core as rt
+
+from common.devices.actuator import Action, Command
+from inventory_subsystem.devices.toggle_actuator import ToggleActuator
+
+logger = logging.getLogger(__name__)
 
 
-@dataclass
-class BuzzerActuator(Actuator):
-    """Actuator class for controlling the reTerminal's built-in buzzer."""
+class MockBuzzer:
+    def __init__(self):
+        self._state = 0
 
-    device: None
+    def on(self):
+        self._state = 1
+
+    def off(self):
+        self._state = 0
+
+    @property
+    def value(self):
+        return self._state
+
+
+class ReterminalBuzzer:
+    """Wrapper for controlling the reTerminal buzzer via seeed-python-reterminal."""
+
+    def on(self):
+        import seeed_python_reterminal.core as rt
+        rt.buzzer = True
+
+    def off(self):
+        import seeed_python_reterminal.core as rt
+        rt.buzzer = False
+
+    @property
+    def value(self) -> int:
+        import seeed_python_reterminal.core as rt
+        return 1 if rt.buzzer else 0
+
+
+class BuzzerActuator(ToggleActuator):
+    """Implementation of ToggleActuator for the reTerminal's internal buzzer."""
+
+    device: ReterminalBuzzer
     action: Action
-    state: float
+    state: float = 0
 
-    def control_actuator(self, command: Command) -> bool:
-        if command.action != self.action:
-            raise ValueError(
-                f"Incompatible action: {command.action} for this actuator."
-            )
-
-        if not (self.action.min_value <= command.data <= self.action.max_value):
-            raise ValueError(
-                f"Command data {command.data} out of range ({self.action.min_value}-{self.action.max_value})"
-            )
-
-        try:
-            new_state = bool(int(command.data))
-            rt.buzzer = new_state
-
-            changed = self.state != new_state
-            self.state = new_state
-
-            print(f"BUZZER {'ON' if new_state else 'OFF'}")
-
-            return changed
-        except Exception as e:
-            print(f"Failed to control buzzer: {e}")
-            return False
+    def __init__(self, device: ReterminalBuzzer) -> None:
+        self.device = device
+        self.action = Action.BUZZER_TOGGLE
 
 
 TEST_SLEEP_TIME = 1
 
 
 def main() -> None:
-    """Routine for testing buzzer when this file is run as a script.
+    buzzer = ReterminalBuzzer()
+    buzzer_actuator = BuzzerActuator(device=buzzer)
 
-    Usage:
-        $ PYTHONPATH=src:${PYTHONPATH} python src/example_system/devices/buzzer_actuator.py
-    Alternatively:
-        $ export PYTHONPATH=${HOME}/path-to-repository/src:${PYTHONPATH}
-        $ python src/example_system/devices/buzzer_actuator.py
-    """
-    buzzer_actuator = BuzzerActuator(device=None, action=Action.BUZZER_TOGGLE, state=0)
+    buzz_on = Command(Action.BUZZER_TOGGLE, 1)
+    buzz_off = Command(Action.BUZZER_TOGGLE, 0)
 
-    buzzer_on = Command(Action.BUZZER_TOGGLE, 1)
-    buzzer_off = Command(Action.BUZZER_TOGGLE, 0)
-
-    buzzer_actuator.control_actuator(buzzer_on)
+    buzzer_actuator.control_actuator(buzz_on)
     time.sleep(TEST_SLEEP_TIME)
-
-    buzzer_actuator.control_actuator(buzzer_on)
-    time.sleep(TEST_SLEEP_TIME)
-
-    buzzer_actuator.control_actuator(buzzer_off)
-    time.sleep(TEST_SLEEP_TIME)
-
-    buzzer_actuator.control_actuator(buzzer_off)
+    buzzer_actuator.control_actuator(buzz_off)
     time.sleep(TEST_SLEEP_TIME)
 
 

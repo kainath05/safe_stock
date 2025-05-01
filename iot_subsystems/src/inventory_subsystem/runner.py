@@ -24,28 +24,41 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import asyncio
-import contextlib
-import logging
+import sys
+from unittest.mock import MagicMock, patch
 
-from dotenv import dotenv_values
-from gpiozero import OutputDevice
-from gpiozero.pins.mock import MockFactory
-from grove.grove_temperature_humidity_aht20 import GroveTemperatureHumidityAHT20
 
-from common.devices.device_controller import DeviceController
-from example_system.devices.aht20 import (
-    HumiditySensor,
-    MockGroveTemperatureHumidityAHT20,
-    TemperatureSensor,
-)
-from example_system.devices.fan import FanActuator
-from example_system.example_system import ExampleSystem
-from example_system.interfaces import (
-    ExampleSystemKeyboardInterface,
-    ExampleSystemReterminalInterface,
-)
-from example_system.iot.azure_device_client import AzureDeviceClient
+class MockGPIO:
+    IN = 1
+    OUT = 0
+
+
+sys.modules["RPi"] = MagicMock()
+sys.modules["RPi.GPIO"] = MockGPIO()
+with patch("grove.gpio.GPIO", new=MockGPIO):
+    import asyncio
+    import contextlib
+    import logging
+
+    from dotenv import dotenv_values
+    from gpiozero import OutputDevice
+    from gpiozero.pins.mock import MockFactory, MockPin
+
+    from common.devices.device_controller import DeviceController
+    from example_system.devices.fan import FanActuator
+    from example_system.iot.azure_device_client import AzureDeviceClient
+    from inventory_subsystem.devices.door import MagneticDoorSensor
+    from inventory_subsystem.devices.motion import (
+        MockGroveMiniPIRMotionSensor,
+        MotionSensor,
+    )
+    from gpiozero import Button
+
+    from inventory_subsystem.interfaces.system_interface import (
+        SystemKeyboardInterface,
+        SystemReterminalInterface,
+    )
+    from inventory_subsystem.system import System
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -63,21 +76,23 @@ def main() -> None:
     """Routine for running system from cli."""
     runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
     if runtime_environment == "DEVELOPMENT":
-        interface = ExampleSystemKeyboardInterface()
-        aht20 = MockGroveTemperatureHumidityAHT20()
+        interface = SystemKeyboardInterface()
         fan = OutputDevice(pin=16, pin_factory=MockFactory())
+        motion = MotionSensor(device=MockGroveMiniPIRMotionSensor(pin=17))
+        door = MagneticDoorSensor(
+            Button(pin=16, pull_up=True, pin_factory=MockFactory(pin_class=MockPin))
+        )
     elif runtime_environment == "PRODUCTION":
-        interface = ExampleSystemReterminalInterface()
-        aht20 = GroveTemperatureHumidityAHT20(address=0x38, bus=4)
+        interface = SystemReterminalInterface()
         fan = OutputDevice(pin=16)
     else:
         raise ValueError
 
-    sensors = [TemperatureSensor(device=aht20), HumiditySensor(device=aht20)]
+    sensors = [motion, door]
     actuators = [FanActuator(device=fan)]
 
     device_controller = DeviceController(sensors=sensors, actuators=actuators)
-    system = ExampleSystem(
+    system = System(
         device_controller=device_controller,
         interface=interface,
         iot_device_client=AzureDeviceClient(),
