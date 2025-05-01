@@ -46,14 +46,17 @@ def mock_motion_sensor() -> MotionSensor:
 def mock_led() -> PWMLED:
     return PWMLED(pin=12, pin_factory=MockFactory(pin_class=MockPWMPin))
 
+
 @pytest.fixture
 def mock_buzzer():
     return MockBuzzer()
+
 
 @pytest.fixture
 def buzzer_actuator(mock_buzzer) -> BuzzerActuator:
     """Fixture actuator for the BUZZER_TOGGLE action."""
     return BuzzerActuator(device=mock_buzzer)
+
 
 @pytest.fixture
 def led_toggle_actuator(mock_led: PWMLED) -> LedActuator:

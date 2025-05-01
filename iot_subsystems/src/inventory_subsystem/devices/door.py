@@ -1,8 +1,24 @@
+import random
 from gpiozero import Button
 from common.devices.sensor import Sensor, Reading, Measurement
 import logging
 
 logger = logging.getLogger(__name__)
+
+
+class MockMagneticDoorSensor(Sensor):
+    def __init__(self) -> None:
+        self.measurement = Measurement.DOOR
+
+    def read_sensor(self) -> Reading:
+        try:
+            is_closed = random.choice([True, False])
+            reading = Reading(value=str(is_closed), measurement=self.measurement)
+            logger.info(f"Door {'CLOSED' if is_closed else 'OPEN'}")
+            return reading
+        except Exception as e:
+            logger.error(f"Error reading mock door sensor: {str(e)}")
+            return None
 
 
 class MagneticDoorSensor(Sensor):

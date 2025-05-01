@@ -41,24 +41,29 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
     import logging
 
     from dotenv import dotenv_values
-    from gpiozero import OutputDevice
-    from gpiozero.pins.mock import MockFactory, MockPin
-
+    from gpiozero.pins.mock import MockFactory, MockPWMPin
+    from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
     from common.devices.device_controller import DeviceController
-    from example_system.devices.fan import FanActuator
     from example_system.iot.azure_device_client import AzureDeviceClient
-    from inventory_subsystem.devices.door import MagneticDoorSensor
     from inventory_subsystem.devices.motion import (
         MockGroveMiniPIRMotionSensor,
         MotionSensor,
     )
-    from gpiozero import Button
+    from gpiozero import PWMLED
 
     from inventory_subsystem.interfaces.system_interface import (
         SystemKeyboardInterface,
         SystemReterminalInterface,
     )
     from inventory_subsystem.system import System
+    from inventory_subsystem.devices.door import MockMagneticDoorSensor
+    from inventory_subsystem.devices.led import LedActuator
+    from common.devices.actuator import Action
+    from inventory_subsystem.devices.buzzer import (
+        MockBuzzer,
+        ReterminalBuzzer,
+        BuzzerActuator,
+    )
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -77,19 +82,24 @@ def main() -> None:
     runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
     if runtime_environment == "DEVELOPMENT":
         interface = SystemKeyboardInterface()
-        fan = OutputDevice(pin=16, pin_factory=MockFactory())
         motion = MotionSensor(device=MockGroveMiniPIRMotionSensor(pin=17))
-        door = MagneticDoorSensor(
-            Button(pin=16, pull_up=True, pin_factory=MockFactory(pin_class=MockPin))
-        )
+        door = MockMagneticDoorSensor()
+        led = PWMLED(pin=12, pin_factory=MockFactory(pin_class=MockPWMPin))
+        buzzer = MockBuzzer()
     elif runtime_environment == "PRODUCTION":
         interface = SystemReterminalInterface()
-        fan = OutputDevice(pin=16)
+        buzzer = ReterminalBuzzer()
+        led = PWMLED(pin=12)
+        motion = MotionSensor(device=GroveMiniPIRMotionSensor(pin=17))
+        # add the other ones!
     else:
         raise ValueError
 
     sensors = [motion, door]
-    actuators = [FanActuator(device=fan)]
+    actuators = [
+        LedActuator(device=led, action=Action.LED_TOGGLE),
+        BuzzerActuator(device=buzzer),
+    ]
 
     device_controller = DeviceController(sensors=sensors, actuators=actuators)
     system = System(

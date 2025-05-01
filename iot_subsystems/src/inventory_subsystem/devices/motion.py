@@ -1,6 +1,6 @@
 import contextlib
 import logging
-from random import random
+from random import choice, random
 from time import sleep
 
 from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
@@ -25,10 +25,10 @@ class MockGroveMiniPIRMotionSensor:
         """Clear any pending motion detection."""
         self._motion_triggered = False
 
-    def _handle_event(self, pin, value):
-        """Mock version of event handler"""
-        if value and callable(self._on_detect):
-            self._on_detect()
+    def simulate_random_motion(self) -> None:
+        """Randomly simulate motion with 50% chance."""
+        if choice([True, False]):
+            self.simulate_motion()
 
 
 class MotionSensor(Sensor):
@@ -44,6 +44,8 @@ class MotionSensor(Sensor):
         self.device.on_detect = on_motion
 
     def read_sensor(self) -> Reading:
+        if hasattr(self.device, "simulate_random_motion"):
+            self.device.simulate_random_motion()
         val = self.last_motion
         self.last_motion = False
         reading = Reading(value=str(val), measurement=self.measurement)

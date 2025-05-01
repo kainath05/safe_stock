@@ -1,9 +1,20 @@
+import pytest
+from inventory_subsystem.devices.motion import (
+    MotionSensor,
+    MockGroveMiniPIRMotionSensor,
+)
 from common.devices.sensor import Measurement
+
+
+@pytest.fixture
+def mock_motion_sensor():
+    device = MockGroveMiniPIRMotionSensor(pin=17)
+    return MotionSensor(device=device)
 
 
 def test_motion_sensor_initial_state(mock_motion_sensor):
     reading = mock_motion_sensor.read_sensor()
-    assert reading.value == "False"
+    assert reading.value in ["True", "False"]
     assert reading.measurement == Measurement.MOTION
 
 

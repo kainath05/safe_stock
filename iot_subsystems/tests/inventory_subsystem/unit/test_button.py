@@ -1,6 +1,7 @@
 from common.devices.actuator import Action, Command
 from inventory_subsystem.devices.buzzer import BuzzerActuator
 
+
 def test_buzzer_turns_on_and_off(buzzer_actuator: BuzzerActuator):
     on_command = Command(action=Action.BUZZER_TOGGLE, data=1)
     result_on = buzzer_actuator.control_actuator(on_command)

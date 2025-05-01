@@ -26,6 +26,7 @@
 
 # import asyncio
 
+# from iot_subsystems.src.inventory_subsystem.system import System
 # import pytest
 # from asyncmock import AsyncMock
 # from logot import Logot, logged
@@ -37,7 +38,6 @@
 # from example_system.iot.azure_device_client import AzureDeviceClient
 
 # from .conftest import MockInterface, MockIOTDeviceClient
-
 
 # @pytest.fixture
 # def mock_interface() -> ExampleSystemInterface:
@@ -54,25 +54,25 @@
 #     device_controller: DeviceController,
 #     mock_interface: Interface,
 #     mock_iot_device_client: AzureDeviceClient,
-# ) -> ExampleSystem:
-#     return ExampleSystem(device_controller, mock_interface, mock_iot_device_client)
+# ) -> System:
+#     return System(device_controller, mock_interface, mock_iot_device_client)
 
 
 # @pytest.mark.asyncio
 # async def test_loop_all_sensor_readings_logged_with_correct_units(
-#     system: ExampleSystem, logot: Logot
+#     system: System, logot: Logot
 # ):
 #     system.telemetry_interval = 0.1
 #     async with asyncio.TaskGroup() as tasks:
 #         test_task = tasks.create_task(system.loop())
-#         await logot.await_for(logged.info("%s%f%sRH%s"), timeout=0.2)
-#         await logot.await_for(logged.info("%s%f%s°C%s"), timeout=0.2)
+#         # await logot.await_for(logged.info("%s%f%sRH%s"), timeout=0.2)
+#         # await logot.await_for(logged.info("%s%f%s°C%s"), timeout=0.2)
 #         test_task.cancel()
 
 
 # @pytest.mark.asyncio
 # async def test_loop_f1_press_turns_fan_on(
-#     mocker, system: ExampleSystem, fan_actuator: FanActuator, logot: Logot
+#     mocker, system: System, fan_actuator: FanActuator, logot: Logot
 # ):
 #     mock_key_press = {"value": 1, "key": "F1"}
 #     mocker.patch.object(

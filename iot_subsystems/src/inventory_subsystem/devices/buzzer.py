@@ -28,15 +28,18 @@ class ReterminalBuzzer:
 
     def on(self):
         import seeed_python_reterminal.core as rt
+
         rt.buzzer = True
 
     def off(self):
         import seeed_python_reterminal.core as rt
+
         rt.buzzer = False
 
     @property
     def value(self) -> int:
         import seeed_python_reterminal.core as rt
+
         return 1 if rt.buzzer else 0
 
 

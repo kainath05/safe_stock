@@ -39,8 +39,11 @@ class SystemInterface(Interface):
 
     def key_press(self, key: str) -> None:
         """See base class."""
-        if key.upper() == "F1":
-            command = Command(Action.FAN_TOGGLE, 1)
+        if key.upper() == "1":
+            command = Command(Action.LED_TOGGLE, 1)
+            self.callbacks["control_actuator"](command)
+        elif key.upper() == "2":
+            command = Command(Action.BUZZER_TOGGLE, 1)
             self.callbacks["control_actuator"](command)
         elif key.upper() == "O":
             logger.info("'O' pressed, script will exit when released")
@@ -49,8 +52,11 @@ class SystemInterface(Interface):
 
     def key_release(self, key: str) -> None:
         """See base class."""
-        if key.upper() == "F1":
-            command = Command(Action.FAN_TOGGLE, 0)
+        if key.upper() == "1":
+            command = Command(Action.LED_TOGGLE, 0)
+            self.callbacks["control_actuator"](command)
+        elif key.upper() == "2":
+            command = Command(Action.BUZZER_TOGGLE, 0)
             self.callbacks["control_actuator"](command)
         elif key.upper() == "O":
             logger.info("'O' released, script exiting.")
