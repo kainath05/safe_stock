@@ -44,8 +44,6 @@ class ReterminalBuzzer:
 
 
 class BuzzerActuator(ToggleActuator):
-    """Implementation of ToggleActuator for the reTerminal's internal buzzer."""
-
     device: ReterminalBuzzer
     action: Action
     state: float = 0
@@ -58,7 +56,7 @@ class BuzzerActuator(ToggleActuator):
 TEST_SLEEP_TIME = 1
 
 
-def main() -> None:
+def main():
     buzzer = ReterminalBuzzer()
     buzzer_actuator = BuzzerActuator(device=buzzer)
 

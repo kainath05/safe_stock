@@ -16,17 +16,14 @@ class MockGroveMiniPIRMotionSensor:
         self._motion_triggered = False
 
     def simulate_motion(self) -> None:
-        """Simulate motion detection event."""
         self._motion_triggered = True
         if self.on_detect:
             self.on_detect()
 
     def clear_motion(self) -> None:
-        """Clear any pending motion detection."""
         self._motion_triggered = False
 
     def simulate_random_motion(self) -> None:
-        """Randomly simulate motion with 50% chance."""
         if choice([True, False]):
             self.simulate_motion()
 
@@ -38,7 +35,6 @@ class MotionSensor(Sensor):
         self.last_motion = False
 
         def on_motion():
-            logger.info("Motion detected.")
             self.last_motion = True
 
         self.device.on_detect = on_motion
@@ -46,10 +42,15 @@ class MotionSensor(Sensor):
     def read_sensor(self) -> Reading:
         if hasattr(self.device, "simulate_random_motion"):
             self.device.simulate_random_motion()
+
         val = self.last_motion
         self.last_motion = False
+
+        status = "Motion detected" if val else "No motion detected"
+        logger.info(status)
+
         reading = Reading(value=str(val), measurement=self.measurement)
-        logger.info(reading)
+        # logger.debug(f"Raw sensor reading: {reading}")  # Detailed debug info
         return reading
 
 
@@ -71,5 +72,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     with contextlib.suppress(KeyboardInterrupt):
-        logging.basicConfig(level=logging.INFO)
         main()

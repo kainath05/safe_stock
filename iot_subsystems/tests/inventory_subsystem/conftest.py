@@ -54,7 +54,6 @@ def mock_buzzer():
 
 @pytest.fixture
 def buzzer_actuator(mock_buzzer) -> BuzzerActuator:
-    """Fixture actuator for the BUZZER_TOGGLE action."""
     return BuzzerActuator(device=mock_buzzer)
 
 
@@ -73,7 +72,8 @@ def all_test_actuators(led_toggle_actuator, buzzer_actuator) -> list[Actuator]:
     return [led_toggle_actuator, buzzer_actuator]
 
 
+@pytest.fixture
 def device_controller(
-    all_actuators: list[Actuator], all_sensors: list[Sensor]
+    all_test_actuators: list[Actuator], all_test_sensors: list[Sensor]
 ) -> DeviceController:
-    return DeviceController(actuators=all_actuators, sensors=all_sensors)
+    return DeviceController(actuators=all_test_actuators, sensors=all_test_sensors)
