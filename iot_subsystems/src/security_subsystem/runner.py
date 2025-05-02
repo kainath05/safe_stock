@@ -27,6 +27,8 @@
 import sys
 from unittest.mock import MagicMock, patch
 
+from security_subsystem.iot.azure_device_client import AzureDeviceClient
+
 
 class MockGPIO:
     IN = 1
@@ -44,7 +46,6 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
     from gpiozero.pins.mock import MockFactory, MockPWMPin
     from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
     from common.devices.device_controller import DeviceController
-    from example_system.iot.azure_device_client import AzureDeviceClient
     from security_subsystem.devices.motion import (
         MockGroveMiniPIRMotionSensor,
         MotionSensor,
