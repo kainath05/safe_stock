@@ -35,20 +35,27 @@ from common.iot import IOTDeviceClient
 
 logger = logging.getLogger(__name__)
 
+
 class AzureDeviceClient(IOTDeviceClient):
     """IOT integrations with Azure Iot Hub."""
+
     def __init__(self) -> None:
         self.connection_string = dotenv_values(".env")["IOTHUB_DEVICE_CONNECTION_STRING"]
         self.client: IoTHubDeviceClient | None = None
 
     async def connect(self) -> None:
-        """Connects to IoTHub."""
-        pass
+        self.client = IoTHubDeviceClient.create_from_connection_string(self.connection_string)
+        await self.client.connect()
+        logger.info("Connected to Azure IoT Hub")
 
     async def send_reading(self, reading: Reading) -> None:
-        """Sends reading to IoTHub."""
-        pass
+        if self.client is None:
+            await self.connect()
+        msg = Message(json.dumps(reading.__dict__))
+        msg.custom_properties["measurement"] = reading.measurement.name
+        await self.client.send_message(msg)
+        logger.info(reading)
 
     async def send_readings(self, readings: list[Reading]) -> None:
-        """Sends readings to IoTHub."""
-        pass
+        for reading in readings:
+            await self.send_reading(reading)

@@ -40,9 +40,7 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_BRIGHTNESS:
                 brightness = float(command.data)
                 if not (0.0 <= brightness <= 1.0):
-                    logger.warning(
-                        f"Invalid brightness value: {brightness}. Must be between 0.0 and 1.0"
-                    )
+                    logger.warning(f"Invalid brightness value: {brightness}. Must be between 0.0 and 1.0")
                     return False
 
                 if self.state == brightness:
@@ -57,9 +55,7 @@ class LedActuator(Actuator):
             elif command.action == Action.LED_PULSE:
                 pulse_duration = float(command.data)
                 if not (0.0 <= pulse_duration <= 1800.0):
-                    logger.warning(
-                        f"Invalid pulse duration: {pulse_duration}. Must be between 0.0 and 1800.0"
-                    )
+                    logger.warning(f"Invalid pulse duration: {pulse_duration}. Must be between 0.0 and 1800.0")
                     return False
 
                 logger.info(f"Pulsing LED for {pulse_duration} seconds")

@@ -6,13 +6,28 @@ authors = [
     {name = "michaelhaaf", email = "michael.haaf@gmail.com"},
 ]
 dependencies = [
-    "ruff",
-    "pytest",
-    "sshkeyboard",
     "python-dotenv",
     "gpiozero",
-    "git+https://github.com/Seeed-Studio/grove.py.git"
+    "Seeed-grove.py @ git+https://github.com/Seeed-Studio/grove.py.git",
+    "azure-iot-device",
+    "lgpio",
+    "logot"
 ]
+
 requires-python = ">=3.11"
 readme = "README.md"
 license = "GPL-3.0-or-later"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "sshkeyboard",
+    "pytest-asyncio",
+    "pytest-mock",
+    "logot[pytest]",
+    "asyncmock"
+]
+
+[tool.ruff]
+line-length = 120

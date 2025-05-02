@@ -65,9 +65,7 @@ async def test_door_and_motion_sensor_logs(system: System, logot: Logot):
 
     async with asyncio.TaskGroup() as tg:
         system_task = tg.create_task(system.loop())
-        await logot.await_for(
-            logged.info("Door OPEN") | logged.info("Door CLOSED"), timeout=1.0
-        )
+        await logot.await_for(logged.info("Door OPEN") | logged.info("Door CLOSED"), timeout=1.0)
         await logot.await_for(
             logged.info("No motion detected") | logged.info("Motion detected"),
             timeout=1.0,
@@ -77,13 +75,9 @@ async def test_door_and_motion_sensor_logs(system: System, logot: Logot):
 
 
 @pytest.mark.asyncio
-async def test_loop_1_press_turns_led_on(
-    mocker, system: System, led_toggle_actuator: LedActuator, logot: Logot
-):
+async def test_loop_1_press_turns_led_on(mocker, system: System, led_toggle_actuator: LedActuator, logot: Logot):
     mock_key_press = {"value": 1, "key": "F1"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_press))
     led_toggle_actuator.device.value = 0
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
@@ -93,13 +87,9 @@ async def test_loop_1_press_turns_led_on(
 
 
 @pytest.mark.asyncio
-async def test_loop_1_release_turns_led_off(
-    mocker, system: System, led_toggle_actuator: LedActuator, logot: Logot
-):
+async def test_loop_1_release_turns_led_off(mocker, system: System, led_toggle_actuator: LedActuator, logot: Logot):
     mock_key_release = {"value": 0, "key": "F1"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_release))
     led_toggle_actuator.device.value = 1
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
@@ -109,41 +99,29 @@ async def test_loop_1_release_turns_led_off(
 
 
 @pytest.mark.asyncio
-async def test_loop_2_press_turns_buzzer_on(
-    mocker, system: System, buzzer_actuator: BuzzerActuator, logot: Logot
-):
+async def test_loop_2_press_turns_buzzer_on(mocker, system: System, buzzer_actuator: BuzzerActuator, logot: Logot):
     mock_key_press = {"value": 1, "key": "F2"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_press))
 
     buzzer_actuator.device.off()
 
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
-        await logot.await_for(
-            logged.info("BUZZER_TOGGLE: TURNING DEVICE ON"), timeout=1.0
-        )
+        await logot.await_for(logged.info("BUZZER_TOGGLE: TURNING DEVICE ON"), timeout=1.0)
         test_task.cancel()
 
     assert buzzer_actuator.device.value == 1
 
 
 @pytest.mark.asyncio
-async def test_loop_2_release_turns_buzzer_off(
-    mocker, system: System, buzzer_actuator: BuzzerActuator, logot: Logot
-):
+async def test_loop_2_release_turns_buzzer_off(mocker, system: System, buzzer_actuator: BuzzerActuator, logot: Logot):
     mock_key_release = {"value": 0, "key": "F2"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_release))
     buzzer_actuator.device.on()
 
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
-        await logot.await_for(
-            logged.info("BUZZER_TOGGLE: TURNING DEVICE OFF"), timeout=1.0
-        )
+        await logot.await_for(logged.info("BUZZER_TOGGLE: TURNING DEVICE OFF"), timeout=1.0)
         test_task.cancel()
 
     assert buzzer_actuator.device.value == 0
@@ -152,9 +130,7 @@ async def test_loop_2_release_turns_buzzer_off(
 @pytest.mark.asyncio
 async def test_loop_f2_press_gets_logged(mocker, system: System, logot: Logot):
     mock_key_press = {"value": 1, "key": "F3"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_press))
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
         await logot.await_for(logged.debug("F3 pressed"))
@@ -164,9 +140,7 @@ async def test_loop_f2_press_gets_logged(mocker, system: System, logot: Logot):
 @pytest.mark.asyncio
 async def test_loop_f2_release_gets_logged(mocker, system: System, logot: Logot):
     mock_key_release = {"value": 0, "key": "F3"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_release))
     async with asyncio.TaskGroup() as tasks:
         test_task = tasks.create_task(system.loop())
         await logot.await_for(logged.debug("F3 released"))

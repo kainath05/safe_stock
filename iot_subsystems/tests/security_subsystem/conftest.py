@@ -73,7 +73,5 @@ def all_test_actuators(led_toggle_actuator, buzzer_actuator) -> list[Actuator]:
 
 
 @pytest.fixture
-def device_controller(
-    all_test_actuators: list[Actuator], all_test_sensors: list[Sensor]
-) -> DeviceController:
+def device_controller(all_test_actuators: list[Actuator], all_test_sensors: list[Sensor]) -> DeviceController:
     return DeviceController(actuators=all_test_actuators, sensors=all_test_sensors)
