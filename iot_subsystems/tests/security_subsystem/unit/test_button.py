@@ -1,5 +1,5 @@
 from common.devices.actuator import Action, Command
-from inventory_subsystem.devices.buzzer import BuzzerActuator
+from security_subsystem.devices.buzzer import BuzzerActuator
 
 
 def test_buzzer_turns_on_and_off(buzzer_actuator: BuzzerActuator):

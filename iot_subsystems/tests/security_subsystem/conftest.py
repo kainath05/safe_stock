@@ -15,16 +15,16 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
     from gpiozero.pins.mock import MockFactory, MockPWMPin, MockPin
     from gpiozero import PWMLED, Button
     from common.devices.actuator import Action, Actuator
-    from inventory_subsystem.devices.led import LedActuator
+    from security_subsystem.devices.led import LedActuator
     from common.devices.sensor import Sensor
-    from inventory_subsystem.devices.motion import (
+    from security_subsystem.devices.motion import (
         MotionSensor,
         MockGroveMiniPIRMotionSensor,
     )
-    from inventory_subsystem.devices.door import MagneticDoorSensor
+    from security_subsystem.devices.door import MagneticDoorSensor
     from common.devices.device_controller import DeviceController
-    from inventory_subsystem.devices.buzzer import MockBuzzer
-    from inventory_subsystem.devices.buzzer import BuzzerActuator
+    from security_subsystem.devices.buzzer import MockBuzzer
+    from security_subsystem.devices.buzzer import BuzzerActuator
 
 
 @pytest.fixture

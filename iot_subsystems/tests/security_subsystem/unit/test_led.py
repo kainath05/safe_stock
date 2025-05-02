@@ -1,5 +1,5 @@
 from common.devices.actuator import Action, Command
-from inventory_subsystem.devices.led import LedActuator
+from security_subsystem.devices.led import LedActuator
 
 
 def test_control_actuator_return_true_off_to_on(led_toggle_actuator: LedActuator):

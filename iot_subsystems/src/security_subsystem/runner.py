@@ -45,21 +45,21 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
     from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
     from common.devices.device_controller import DeviceController
     from example_system.iot.azure_device_client import AzureDeviceClient
-    from inventory_subsystem.devices.motion import (
+    from security_subsystem.devices.motion import (
         MockGroveMiniPIRMotionSensor,
         MotionSensor,
     )
     from gpiozero import PWMLED
 
-    from inventory_subsystem.interfaces.system_interface import (
+    from security_subsystem.interfaces.system_interface import (
         SystemKeyboardInterface,
         SystemReterminalInterface,
     )
-    from inventory_subsystem.system import System
-    from inventory_subsystem.devices.door import MockMagneticDoorSensor
-    from inventory_subsystem.devices.led import LedActuator
+    from security_subsystem.system import System
+    from security_subsystem.devices.door import MockMagneticDoorSensor
+    from security_subsystem.devices.led import LedActuator
     from common.devices.actuator import Action
-    from inventory_subsystem.devices.buzzer import (
+    from security_subsystem.devices.buzzer import (
         MockBuzzer,
         ReterminalBuzzer,
         BuzzerActuator,

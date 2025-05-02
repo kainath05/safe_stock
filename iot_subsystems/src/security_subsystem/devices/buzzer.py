@@ -3,7 +3,7 @@ import logging
 import time
 
 from common.devices.actuator import Action, Command
-from inventory_subsystem.devices.toggle_actuator import ToggleActuator
+from security_subsystem.devices.toggle_actuator import ToggleActuator
 
 logger = logging.getLogger(__name__)
 

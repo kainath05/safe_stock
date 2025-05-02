@@ -27,11 +27,11 @@
 import asyncio
 
 from common.interfaces import Interface
-from inventory_subsystem.interfaces.system_interface import SystemInterface
-from inventory_subsystem.iot.azure_device_client import AzureDeviceClient
-from inventory_subsystem.system import System
-from inventory_subsystem.devices.buzzer import BuzzerActuator
-from inventory_subsystem.devices.led import LedActuator
+from security_subsystem.interfaces.system_interface import SystemInterface
+from security_subsystem.iot.azure_device_client import AzureDeviceClient
+from security_subsystem.system import System
+from security_subsystem.devices.buzzer import BuzzerActuator
+from security_subsystem.devices.led import LedActuator
 from common.devices.device_controller import DeviceController
 import pytest
 from asyncmock import AsyncMock
