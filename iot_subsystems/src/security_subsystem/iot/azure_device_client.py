@@ -24,12 +24,22 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import json
+import logging
+from dotenv import dotenv_values
+from azure.iot.device.aio import IoTHubDeviceClient
+from azure.iot.device import Message
+
 from common.devices.sensor import Reading
 from common.iot import IOTDeviceClient
 
+logger = logging.getLogger(__name__)
 
 class AzureDeviceClient(IOTDeviceClient):
     """IOT integrations with Azure Iot Hub."""
+    def __init__(self) -> None:
+        self.connection_string = dotenv_values(".env")["IOTHUB_DEVICE_CONNECTION_STRING"]
+        self.client: IoTHubDeviceClient | None = None
 
     async def connect(self) -> None:
         """Connects to IoTHub."""
