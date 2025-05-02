@@ -5,7 +5,14 @@ description = "Upstream repository for W25 Connected Objects final project."
 authors = [
     {name = "michaelhaaf", email = "michael.haaf@gmail.com"},
 ]
-dependencies = []
+dependencies = [
+    "ruff",
+    "pytest",
+    "sshkeyboard",
+    "python-dotenv",
+    "gpiozero",
+    "grove.py @ git+https://github.com/Seeed-Studio/grove.py.git"
+]
 requires-python = ">=3.11"
 readme = "README.md"
 license = "GPL-3.0-or-later"
