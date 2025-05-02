@@ -66,7 +66,14 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
         BuzzerActuator,
     )
 
-logging.basicConfig(level=logging.DEBUG)
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.StreamHandler(),  # stdout
+        logging.FileHandler("security_system.log"),  # file output
+    ],
+)
 logger = logging.getLogger(__name__)
 
 # https://www.gnu.org/licenses/gpl-3.0.html#howto
