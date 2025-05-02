@@ -1,6 +1,6 @@
 import contextlib
 import logging
-from random import choice, random
+from random import choice
 from time import sleep
 
 from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
@@ -50,7 +50,6 @@ class MotionSensor(Sensor):
         logger.info(status)
 
         reading = Reading(value=str(val), measurement=self.measurement)
-        # logger.debug(f"Raw sensor reading: {reading}")  # Detailed debug info
         return reading
 
 
@@ -58,15 +57,26 @@ def main() -> None:
     """Standalone test loop for motion sensor.
 
     Usage:
-        $ PYTHONPATH=src:${PYTHONPATH} python src/example_system/devices/motion.py
+        $ PYTHONPATH=src:${PYTHONPATH} python src/security_subsystem/devices/motion.py
     """
-    mock_device = MockGroveMiniPIRMotionSensor(pin=17)
-    sensor = MotionSensor(device=mock_device)
+    # mock_device = MockGroveMiniPIRMotionSensor(pin=17)
+    # sensor = MotionSensor(device=GroveMiniPIRMotionSensor(pin=23))
+
+    # while True:
+    #     # if random() < 0.33:
+    #     sensor.read_sensor()
+    #     #     mock_device.simulate_motion()
+    #     # logger.info(sensor.read_sensor())
+    #     sleep(1)
+
+    pir = GroveMiniPIRMotionSensor(16)
+
+    def callback():
+        print("Motion detected.")
+
+    pir.on_detect = callback
 
     while True:
-        if random() < 0.33:
-            mock_device.simulate_motion()
-        logger.info(sensor.read_sensor())
         sleep(1)
 
 

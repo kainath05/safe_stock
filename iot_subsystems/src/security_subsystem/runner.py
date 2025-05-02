@@ -44,7 +44,6 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
 
     from dotenv import dotenv_values
     from gpiozero.pins.mock import MockFactory, MockPWMPin
-    from grove.grove_mini_pir_motion_sensor import GroveMiniPIRMotionSensor
     from common.devices.device_controller import DeviceController
     from security_subsystem.devices.motion import (
         MockGroveMiniPIRMotionSensor,
@@ -70,8 +69,8 @@ logging.basicConfig(
     level=logging.DEBUG,
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
-        logging.StreamHandler(),  # stdout
-        logging.FileHandler("security_system.log"),  # file output
+        logging.StreamHandler(),
+        logging.FileHandler("security_system.log"),
     ],
 )
 logger = logging.getLogger(__name__)
@@ -98,7 +97,10 @@ def main() -> None:
         interface = SystemReterminalInterface()
         buzzer = ReterminalBuzzer()
         led = PWMLED(pin=12)
-        motion = MotionSensor(device=GroveMiniPIRMotionSensor(pin=17))
+        # motion = MotionSensor(device=GroveMiniPIRMotionSensor(pin=17))
+        motion = MotionSensor(device=MockGroveMiniPIRMotionSensor(pin=17))
+        # door = MagneticDoorSensor(device=Button(5))
+        door = MockMagneticDoorSensor()
         # add the other ones!
     else:
         raise ValueError

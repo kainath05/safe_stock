@@ -11,7 +11,7 @@ dependencies = [
     "sshkeyboard",
     "python-dotenv",
     "gpiozero",
-    "grove.py @ git+https://github.com/Seeed-Studio/grove.py.git"
+    "git+https://github.com/Seeed-Studio/grove.py.git"
 ]
 requires-python = ">=3.11"
 readme = "README.md"
