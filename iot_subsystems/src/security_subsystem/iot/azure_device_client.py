@@ -1,9 +1,9 @@
-# File: src/example_system/iot/azure_device_client.py
+# File: src/security_subsystem/iot/azure_device_client.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
-# Modified By: N/A
-# Changes made: N/A
+# Modified By: Kainath Ahmed
+# Changes made: Kainath Ahmed
 # -----
 # This software is intended for educational use by students and teachers in the
 # the Computer Science department at John Abbott College.

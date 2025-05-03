@@ -1,4 +1,4 @@
-# File: tests/example_system/integration/conftest.py
+# File: tests/security_subsystem/integration/conftest.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>

@@ -1,4 +1,4 @@
-# File: src/example_system/devices/toggle_actuator.py
+# File: src/security_subsystem/devices/toggle_actuator.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
