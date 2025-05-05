@@ -24,35 +24,36 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-from common.devices.sensor import Reading
-from example_system.interfaces import ExampleSystemInterface
-from example_system.iot.azure_device_client import AzureDeviceClient
+import pytest
+from common.devices.sensor import Measurement, Sensor
+from iot_subsystems.src.climate_subsystem.devices.sound_detector import MockGroveADC, SoundDetectorSensor
+from iot_subsystems.src.climate_subsystem.devices.aht20 import TemperatureSensor, HumiditySensor # Example
 
 
-class MockInterface(ExampleSystemInterface):
-    async def mock_event(self) -> dict:
-        return {}
 
-    async def event_loop(self) -> None:
-        event = await self.mock_event()
-        if event.get("value") == 1:
-            self.key_press(event["key"])
-        elif event.get("value") == 0:
-            self.key_release(event["key"])
+# Fixture for the Mock ADC specific to the Sound Detector
+@pytest.fixture
+def mock_adc() -> MockGroveADC:
+    """Provides a mock ADC device instance (MockGroveADC)."""
+    return MockGroveADC()
 
-    def end_event_loop(self) -> None:
-        pass
-
-    def key_press(self, key: str) -> None:
-        return super().key_press(key)
-
-    def key_release(self, key: str) -> None:
-        return super().key_release(key)
+# Fixture for the Sound Detector Sensor using the Mock ADC
+@pytest.fixture
+def sound_detector_sensor(mock_adc: MockGroveADC) -> SoundDetectorSensor:
+    """Provides a SoundDetectorSensor instance using the mock ADC on channel 0."""
+    # Assuming channel 0 is standard for our tests
+    return SoundDetectorSensor(device=mock_adc, channel=0)
 
 
-class MockIOTDeviceClient(AzureDeviceClient):
-    async def connect(self) -> None:
-        pass
+@pytest.fixture
+def all_sensors(
 
-    async def send_reading(self, reading: Reading) -> None:
-        pass
+    sound_detector_sensor: SoundDetectorSensor, 
+) -> list[Sensor]:
+    """A list of all available sensor fixtures for the climate subsystem."""
+    # Add sound_detector_sensor to the list returned by your existing fixture
+    return [
+        # temperature_sensor,
+        # humidity_sensor,
+        sound_detector_sensor
+        ]

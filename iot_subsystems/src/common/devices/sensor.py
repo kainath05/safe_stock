@@ -45,6 +45,7 @@ class Measurement(dict, Enum):
 
     TEMPERATURE = {"unit": "°C", "description": "temperature in degrees celsius"}
     HUMIDITY = {"unit": "%RH", "description": "relative measurement of humidity"}
+    LOUDNESS = {"unit": "Raw ADC", "description": "relative sound level detected"}
 
     def __init__(self, items: dict[str, str]) -> None:
         """Initialize the Measurement instance.
