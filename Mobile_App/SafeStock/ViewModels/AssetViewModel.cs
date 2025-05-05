@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using SafeStock.Models;
 using SafeStock.Repos;
+using SafeStock.Services;
 
 namespace SafeStock.ViewModels
 {
@@ -17,12 +18,32 @@ namespace SafeStock.ViewModels
     /// </summary>
     public class AssetViewModel : INotifyPropertyChanged
     {
-
+        private readonly FirebaseService _firebaseService;
         /// <summary>
         /// A collection of all available assets loaded from the repository.
         /// </summary>
-        public ObservableCollection<Asset> Assets { get; set; }
+        public ObservableCollection<Asset> Assets { get; set; } = new();
+        public AssetViewModel(FirebaseService firebaseService)
+        {
+            _firebaseService = firebaseService;
+            LoadAssets();
+        }
 
+        private async void LoadAssets()
+        {
+            var assetsFromDb = await _firebaseService.GetAssetsAsync();
+            foreach (var asset in assetsFromDb)
+                Assets.Add(asset);
+
+            if (Assets.Count > 0)
+                SelectedAsset = Assets[0];
+        }
+
+        public async Task SaveSelectedAssetAsync()
+        {
+            if (SelectedAsset != null)
+                await _firebaseService.AddOrUpdateAssetAsync(SelectedAsset);
+        }
         private Asset _selectedAsset;
 
 

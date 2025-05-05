@@ -8,6 +8,6 @@ namespace SafeStock.Interfaces
 {
     public interface IHasUKey
     {
-
+        public string Key { get; set; }
     }
 }

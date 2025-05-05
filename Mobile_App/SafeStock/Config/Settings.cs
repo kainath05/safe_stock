@@ -10,5 +10,7 @@ namespace SafeStock.Config
     {
         public string FireBaseApiKey { get; set; }
         public string FireBaseAuthDomain { get; set; }
+
+        public string FireBaseDbUrl { get; set; }
     }
 }
