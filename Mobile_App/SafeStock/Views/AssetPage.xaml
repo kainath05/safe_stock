@@ -81,6 +81,40 @@
                        Aspect="AspectFill"
                        AutomationId="MapPreviewImage" />
             </Frame>
+
+            <Button Text="Add New Asset"
+        BackgroundColor="#FFA737"
+        TextColor="White"
+        Clicked="OnAddAssetClicked"
+        CornerRadius="10"
+        FontSize="16"
+        Padding="10" />
+
+            <Frame x:Name="AddAssetForm"
+       IsVisible="False"
+       BackgroundColor="#45462A"
+       Padding="15"
+       CornerRadius="10">
+                <StackLayout Spacing="10">
+
+                    <Entry Placeholder="Asset Name"
+               x:Name="AssetNameEntry"
+               BackgroundColor="White"
+               TextColor="Black" />
+                    <Entry Placeholder="Warehouse Id"
+       x:Name="WarehouseId"
+       Keyboard="Numeric"
+       BackgroundColor="White"
+       TextColor="Black" />
+                    <Button Text="Save Asset"
+                BackgroundColor="#DC851F"
+                TextColor="White"
+                Clicked="OnSaveAssetClicked"
+                CornerRadius="10"
+                Padding="10"/>
+                </StackLayout>
+            </Frame>
+
         </StackLayout>
     </ScrollView>
 </ContentPage>

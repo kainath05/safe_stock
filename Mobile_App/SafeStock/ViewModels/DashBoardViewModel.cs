@@ -33,7 +33,7 @@ namespace SafeStock.ViewModels
                 {
                     WarehouseId = w.WarehouseId,
                     AssetCount = w.Assets?.Count ?? 0,
-                    Temperature = w.ClimateData.FirstOrDefault(c => c.WarehouseId == w.WarehouseId)?.Temperature ?? 0,
+                    Temperature = w.ClimateData?.Temperature ?? 0,
                     SecurityStatus = w.SecurityAlert ? "Breach" : "Secure"
                 })
             );

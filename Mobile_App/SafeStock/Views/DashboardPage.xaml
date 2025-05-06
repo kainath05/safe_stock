@@ -55,18 +55,6 @@
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-
-
-                <Button Text="Warehouses"
-            FontSize="20"
-            Clicked="OnNavigateToWarehousePageClicked"
-            BackgroundColor="#556b2f"
-            TextColor="White"
-            FontAttributes="Bold"
-            CornerRadius="12"
-            HeightRequest="50"
-            VerticalOptions="End"
-            HorizontalOptions="FillAndExpand"/>
             </StackLayout>
         </Grid>
     </ScrollView>

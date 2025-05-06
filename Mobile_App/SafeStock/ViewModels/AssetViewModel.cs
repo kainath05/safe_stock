@@ -39,6 +39,7 @@ namespace SafeStock.ViewModels
                 SelectedAsset = Assets[0];
         }
 
+
         public async Task SaveSelectedAssetAsync()
         {
             if (SelectedAsset != null)
@@ -85,18 +86,16 @@ namespace SafeStock.ViewModels
             }
         }
 
-        /// <summary>
-        /// Initializes the ViewModel with mock asset data.
-        /// Selects the first asset by default.
-        /// </summary>
-        public AssetViewModel()
+        public async Task AddNewAssetAsync(Asset newAsset)
         {
-            Assets = new ObservableCollection<Asset>(AssetRepository.GetAssets());
-            if (Assets.Count > 0)
+            if (newAsset != null)
             {
-                SelectedAsset = Assets[0];
+                await _firebaseService.AddOrUpdateAssetAsync(newAsset);
+                Assets.Add(newAsset);
+                SelectedAsset = newAsset;
             }
         }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
 

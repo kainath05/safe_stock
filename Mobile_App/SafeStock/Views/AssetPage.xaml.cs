@@ -1,13 +1,47 @@
+using SafeStock.Models;
 using SafeStock.ViewModels;
 
 namespace SafeStock.Views
 {
     public partial class AssetPage : ContentPage
     {
-        public AssetPage()
+        public AssetPage(AssetViewModel viewModel)
         {
             InitializeComponent();
-            BindingContext = new AssetViewModel();
+            BindingContext = viewModel;
         }
+
+        private async void OnAddAssetClicked(object sender, EventArgs e)
+        {
+            AddAssetForm.IsVisible = !AddAssetForm.IsVisible;
+        }
+
+        private async void OnSaveAssetClicked(object sender, EventArgs e)
+        {
+            if (BindingContext is AssetViewModel viewModel)
+            {
+                if (int.TryParse(WarehouseId.Text, out int assetId))
+                {
+                    var newAsset = new Asset
+                    {
+                        AssetName = AssetNameEntry.Text,
+                        WarehouseId = assetId
+                    };
+
+                    await viewModel.AddNewAssetAsync(newAsset);
+
+                    WarehouseId.Text = "";
+                    AssetNameEntry.Text = "";
+                    AddAssetForm.IsVisible = false;
+                }
+                else
+                {
+                    await DisplayAlert("Invalid Input", "Asset ID must be a number.", "OK");
+                }
+            }
+        }
+
+
     }
+
 }

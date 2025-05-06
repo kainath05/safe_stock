@@ -4,6 +4,7 @@ using SafeStock.Services;
 using SafeStock.ViewModels;
 using SafeStock.Config;
 using System.Reflection;
+using SafeStock.Views;
 
 namespace SafeStock
 {
@@ -35,11 +36,15 @@ namespace SafeStock
             builder.Services.AddSingleton(settings);
 
             builder.Services.AddSingleton<AuthService>();
-            builder.Services.AddSingleton(_ =>
-                new FirebaseService(settings.FireBaseDbUrl, settings.FirebaseSecret));
 
-            builder.Services.AddTransient<AssetViewModel>();
-            builder.Services.AddTransient<WarehouseViewModel>();
+            builder.Services.AddSingleton<FirebaseService>();
+            builder.Services.AddSingleton<AssetViewModel>();
+            builder.Services.AddSingleton<AssetPage>();
+            builder.Services.AddSingleton<WarehouseViewModel>();
+            builder.Services.AddSingleton<WarehousePage>();
+            builder.Services.AddSingleton<DashboardPage>();
+
+
             return builder.Build();
         }
     }

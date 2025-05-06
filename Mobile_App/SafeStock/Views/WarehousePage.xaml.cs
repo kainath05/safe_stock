@@ -5,11 +5,9 @@ namespace SafeStock.Views;
 
 public partial class WarehousePage : ContentPage
 {
-    public WarehousePage()
+    public WarehousePage(WarehouseViewModel viewModel)
     {
         InitializeComponent();
-
-        var warehouses = WarehouseRepository.GetWarehouses();
-        BindingContext = new WarehouseViewModel(warehouses);
+        BindingContext = viewModel;
     }
 }

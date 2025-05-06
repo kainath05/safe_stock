@@ -1,20 +1,30 @@
-using SafeStock.Repos;
+using SafeStock.Services;
 using SafeStock.ViewModels;
 
 namespace SafeStock.Views;
 
 public partial class DashboardPage : ContentPage
 {
-    public DashboardPage()
+    private readonly FirebaseService _warehouseService;
+
+    public DashboardPage(FirebaseService warehouseService)
     {
         InitializeComponent();
+        _warehouseService = warehouseService;
 
-        var warehouses = WarehouseRepository.GetWarehouses();
-        BindingContext = new DashboardViewModel(warehouses);
+        LoadDataAsync();
     }
 
-    private async void OnNavigateToWarehousePageClicked(object sender, EventArgs e)
+    private async void LoadDataAsync()
     {
-        await Navigation.PushAsync(new WarehousePage());
+        var warehouses = await _warehouseService.GetWarehousesAsync();
+
+        if (warehouses == null || warehouses.Count == 0)
+        {
+            await DisplayAlert("Notice", "No warehouses found in the database.", "OK");
+            warehouses = new List<Models.Warehouse>();
+        }
+
+        BindingContext = new DashboardViewModel(warehouses);
     }
 }

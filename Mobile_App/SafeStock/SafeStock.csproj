@@ -108,4 +108,9 @@
 		<EmbeddedResource Include="appsettings.json" />
 	</ItemGroup>
 
+	<PropertyGroup>
+		<WindowsSdkPackageVersion>10.0.19041.53</WindowsSdkPackageVersion>
+	</PropertyGroup>
+
+
 </Project>

@@ -1,40 +1,76 @@
-﻿using Firebase.Database;
-using Firebase.Database.Query;
+﻿using SafeStock.Config;
 using SafeStock.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using System.Net.Http.Json;
 
 namespace SafeStock.Services
 {
     public class FirebaseService
     {
-        private readonly FirebaseClient _firebaseClient;
+        private readonly HttpClient _httpClient;
+        private readonly string _dbUrl;
 
-        public FirebaseService(string databaseUrl, string authToken)
+        public FirebaseService(Settings settings)
         {
-            _firebaseClient = new FirebaseClient(
-                databaseUrl,
-                new FirebaseOptions
-                {
-                    AuthTokenAsyncFactory = () => Task.FromResult(authToken)
-                });
+            _httpClient = new HttpClient();
+            _dbUrl = settings.FireBaseDbUrl.TrimEnd('/');
         }
 
         public async Task<List<Asset>> GetAssetsAsync()
         {
-            var assets = await _firebaseClient
-                .Child("assets")
-                .OnceAsync<Asset>();
+            var response = await _httpClient.GetAsync($"{_dbUrl}/assets.json");
+            if (!response.IsSuccessStatusCode)
+                return new List<Asset>();
 
-            return assets.Select(a => a.Object).ToList();
+            var data = await response.Content.ReadFromJsonAsync<Dictionary<string, Asset>>();
+            return data?.Values.ToList() ?? new List<Asset>();
         }
 
         public async Task AddOrUpdateAssetAsync(Asset asset)
         {
-            await _firebaseClient
-                .Child("assets")
-                .Child(asset.AssetId.ToString())
-                .PutAsync(asset);
+            string assetKey = $"asset_{asset.AssetId}";
+            await _httpClient.PutAsJsonAsync($"{_dbUrl}/assets/{assetKey}.json", asset);
+
+            // Retrieve the warehouse
+            var warehouseKey = $"warehouse_{asset.WarehouseId}";
+            var warehouseResponse = await _httpClient.GetAsync($"{_dbUrl}/warehouses/{warehouseKey}.json");
+
+            if (!warehouseResponse.IsSuccessStatusCode)
+                return;
+
+            var warehouse = await warehouseResponse.Content.ReadFromJsonAsync<Warehouse>();
+
+            if (warehouse == null)
+                return;
+
+            if (warehouse.Assets == null)
+                warehouse.Assets = new List<Asset>();
+
+            //avoid duplicate entries
+            var existingAsset = warehouse.Assets.FirstOrDefault(a => a.AssetId == asset.AssetId);
+            if (existingAsset != null)
+            {
+                warehouse.Assets.Remove(existingAsset);
+            }
+
+            warehouse.Assets.Add(asset);
+            await _httpClient.PutAsJsonAsync($"{_dbUrl}/warehouses/{warehouseKey}.json", warehouse);
+        }
+
+
+        public async Task<List<Warehouse>> GetWarehousesAsync()
+        {
+            var response = await _httpClient.GetAsync($"{_dbUrl}/warehouses.json");
+            if (!response.IsSuccessStatusCode)
+                return new List<Warehouse>();
+
+            var data = await response.Content.ReadFromJsonAsync<Dictionary<string, Warehouse>>();
+            return data?.Values.ToList() ?? new List<Warehouse>();
+        }
+
+        public async Task AddOrUpdateWarehouseAsync(Warehouse warehouse)
+        {
+            string key = $"warehouse_{warehouse.WarehouseId}";
+            await _httpClient.PutAsJsonAsync($"{_dbUrl}/warehouses/{key}.json", warehouse);
         }
 
     }
