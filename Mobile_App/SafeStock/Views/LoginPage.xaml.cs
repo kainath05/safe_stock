@@ -1,54 +1,66 @@
 using Microsoft.Extensions.Configuration;
 using SafeStock.Config;
 using SafeStock.Services;
-using SafeStock.ViewModels;
 using System.Reflection;
-
-namespace SafeStock.Views
+namespace SafeStock.Views;
+public partial class LoginPage : ContentPage
 {
-    public partial class LoginPage : ContentPage
+    public LoginPage()
     {
-        public LoginPage()
+        InitializeComponent();
+
+        var assembly = Assembly.GetExecutingAssembly();
+        using var stream = assembly.GetManifestResourceStream("SafeStock.appsettings.json");
+
+        var config = new ConfigurationBuilder()
+            .AddJsonStream(stream)
+            .Build();
+
+        var settings = config.GetRequiredSection(nameof(Settings)).Get<Settings>();
+        var authService = new AuthService(settings);
+
+        var viewModel = new LoginViewModel(authService, settings); 
+        viewModel.LoginSuccessful += OnLoginSuccessful;
+        viewModel.LoginFailed += OnLoginFailed;
+        viewModel.UnknownErrorOccurred += OnUnknownError;
+        viewModel.InternetDisconnected += OnInternetDisconnected;
+
+        BindingContext = viewModel;
+    }
+
+    private async void OnLoginSuccessful(object? sender, EventArgs e)
+    {
+        var viewModel = (LoginViewModel)BindingContext;
+        string uid = viewModel.AuthService.UserCredential.User.Uid;
+        string role = await viewModel.FirebaseService.GetUserRoleAsync(uid) ?? "";
+
+        if (role == "manager")
         {
-            InitializeComponent();
-
-            var assembly = Assembly.GetExecutingAssembly();
-            using var stream = assembly.GetManifestResourceStream("SafeStock.appsettings.json");
-
-            var config = new ConfigurationBuilder()
-                .AddJsonStream(stream)
-                .Build();
-
-            var settings = config.GetRequiredSection(nameof(Settings)).Get<Settings>();
-            var authService = new AuthService(settings);
-
-            var viewModel = new LoginViewModel(authService);
-            viewModel.LoginSuccessful += OnLoginSuccessful;
-            viewModel.LoginFailed += OnLoginFailed;
-            viewModel.UnknownErrorOccurred += OnUnknownError;
-            viewModel.InternetDisconnected += OnInternetDisconnected;
-
-            BindingContext = viewModel;
+            Application.Current.MainPage = new SafeStock.ManagerShell();
         }
-
-        private void OnLoginSuccessful(object? sender, EventArgs e)
+        else if (role == "security")
         {
-            Application.Current.MainPage = new AppShell();
+            Application.Current.MainPage = new SafeStock.SecurityShell();
         }
-
-        private async void OnLoginFailed(object? sender, string message)
+        else
         {
-            await DisplayAlert("Login Failed", message, "OK");
-        }
-
-        private async void OnUnknownError(object? sender, string message)
-        {
-            await DisplayAlert("Unexpected Error", message, "OK");
-        }
-
-        private async void OnInternetDisconnected(object? sender, string message)
-        {
-            await DisplayAlert("Connection Error", message, "OK");
+            await DisplayAlert("Error", "Unrecognized role", "OK");
         }
     }
+
+    private async void OnLoginFailed(object? sender, string message)
+    {
+        await DisplayAlert("Login Failed", message, "OK");
+    }
+
+    private async void OnUnknownError(object? sender, string message)
+    {
+        await DisplayAlert("Unexpected Error", message, "OK");
+    }
+
+    private async void OnInternetDisconnected(object? sender, string message)
+    {
+        await DisplayAlert("Connection Error", message, "OK");
+    }
+
 }

@@ -30,7 +30,6 @@ namespace SafeStock.Services
             string assetKey = $"asset_{asset.AssetId}";
             await _httpClient.PutAsJsonAsync($"{_dbUrl}/assets/{assetKey}.json", asset);
 
-            // Retrieve the warehouse
             var warehouseKey = $"warehouse_{asset.WarehouseId}";
             var warehouseResponse = await _httpClient.GetAsync($"{_dbUrl}/warehouses/{warehouseKey}.json");
 
@@ -72,6 +71,36 @@ namespace SafeStock.Services
             string key = $"warehouse_{warehouse.WarehouseId}";
             await _httpClient.PutAsJsonAsync($"{_dbUrl}/warehouses/{key}.json", warehouse);
         }
+
+        public async Task<string?> GetUserRoleAsync(string uid)
+        {
+            var response = await _httpClient.GetAsync($"{_dbUrl}/users/{uid}.json");
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var user = await response.Content.ReadFromJsonAsync<UserData>();
+            return user?.Role;
+        }
+
+        public async Task AddUserRoleAsync(string uid, string email, string role)
+        {
+            var userData = new UserData
+            {
+                Email = email,
+                Role = role
+            };
+
+            await _httpClient.PutAsJsonAsync($"{_dbUrl}/users/{uid}.json", userData);
+        }
+
+
+        public class UserData
+        {
+            public string Email { get; set; }
+            public string Role { get; set; }
+        }
+
+
 
     }
 }

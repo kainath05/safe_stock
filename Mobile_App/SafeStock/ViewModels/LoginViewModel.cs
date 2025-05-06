@@ -1,11 +1,15 @@
 ﻿using Firebase.Auth;
+using SafeStock.Config;
 using SafeStock.Services;
 using System.ComponentModel;
 using System.Windows.Input;
 
 public class LoginViewModel : INotifyPropertyChanged
 {
-    private readonly AuthService _authService;
+    public readonly AuthService _authService;
+    public readonly Settings _settings;
+    public readonly FirebaseService FirebaseService;
+
     private string _username;
     private string _password;
     private bool _isAuthenticated;
@@ -13,18 +17,23 @@ public class LoginViewModel : INotifyPropertyChanged
     public ICommand LoginCommand { get; }
 
     public event PropertyChangedEventHandler PropertyChanged;
-
     public event EventHandler? LoginSuccessful;
     public event EventHandler<string>? LoginFailed;
     public event EventHandler<string>? UnknownErrorOccurred;
     public event EventHandler<string>? InternetDisconnected;
     public event EventHandler? LogoutSuccessful;
 
-    public LoginViewModel(AuthService authService)
+    public LoginViewModel(AuthService authService, Settings settings)
     {
         _authService = authService;
+        _settings = settings;
+        FirebaseService = new FirebaseService(settings);
+
         LoginCommand = new Command(async () => await OnLoginButtonClicked());
     }
+
+    public AuthService AuthService => _authService;
+    public Settings Settings => _settings;
 
     public string Username
     {
@@ -59,7 +68,6 @@ public class LoginViewModel : INotifyPropertyChanged
     private async Task OnLoginButtonClicked()
     {
         bool result = await AuthenticateUser(Username, Password);
-
         if (result)
         {
             LoginSuccessful?.Invoke(this, EventArgs.Empty);
@@ -105,7 +113,6 @@ public class LoginViewModel : INotifyPropertyChanged
             return false;
         }
     }
-
 
     protected virtual void OnPropertyChanged(string propertyName)
     {
