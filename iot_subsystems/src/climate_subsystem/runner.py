@@ -1,4 +1,4 @@
-# File: src/example_system/runner.py
+# File: src/climate_subsystem/runner.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -31,64 +31,73 @@ import logging
 from dotenv import dotenv_values
 from gpiozero import OutputDevice
 from gpiozero.pins.mock import MockFactory
-from grove.grove_temperature_humidity_aht20 import GroveTemperatureHumidityAHT20
+
+# Updated import for Grove AHT20 driver per the current package structure.
+from grove.models.aht20 import GroveTemperatureHumidityAHT20
 
 from common.devices.device_controller import DeviceController
-from example_system.devices.aht20 import (
+from climate_subsystem.devices.aht20 import (
     HumiditySensor,
     MockGroveTemperatureHumidityAHT20,
     TemperatureSensor,
 )
-from example_system.devices.fan import FanActuator
-from example_system.example_system import ExampleSystem
-from example_system.interfaces import (
-    ExampleSystemKeyboardInterface,
-    ExampleSystemReterminalInterface,
+from climate_subsystem.devices.fan import FanActuator
+from climate_subsystem.devices.sound_detector import SoundDetectorSensor, MockSoundDetector
+from climate_subsystem.climate_system import ClimateSystem
+from climate_subsystem.interfaces import (
+    ClimateKeyboardInterface,
+    ClimateReterminalInterface,
 )
-from example_system.iot.azure_device_client import AzureDeviceClient
+from climate_subsystem.iot.azure_device_client import AzureDeviceClient
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # https://www.gnu.org/licenses/gpl-3.0.html#howto
 LICENSE_NOTICE = """
-example_system: Copyright (C) 2025 michaelhaaf
+climate_subsystem: Copyright (C) 2025 michaelhaaf
 This program comes with ABSOLUTELY NO WARRANTY.
 This is free software, and you are welcome to redistribute it
 under certain conditions; for details see LICENSE packaged with source code.
 """
 
-
 def main() -> None:
-    """Routine for running system from cli."""
+    """Routine for running climate subsystem from CLI."""
     runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
     if runtime_environment == "DEVELOPMENT":
-        interface = ExampleSystemKeyboardInterface()
+        interface = ClimateKeyboardInterface()
         aht20 = MockGroveTemperatureHumidityAHT20()
         fan = OutputDevice(pin=16, pin_factory=MockFactory())
+        sound_detector = MockSoundDetector()  # Using a mock sound detector for development
     elif runtime_environment == "PRODUCTION":
-        interface = ExampleSystemReterminalInterface()
+        interface = ClimateReterminalInterface()
         aht20 = GroveTemperatureHumidityAHT20(address=0x38, bus=4)
         fan = OutputDevice(pin=16)
+        # Replace with your real sound detector if available.
+        sound_detector = SoundDetectorSensor()
     else:
-        raise ValueError
-
-    sensors = [TemperatureSensor(device=aht20), HumiditySensor(device=aht20)]
+        raise ValueError("Invalid runtime environment specified in .env")
+    
+    # Initialize sensors. The sound detector sensor is added alongside temperature and humidity.
+    sensors = [
+        TemperatureSensor(device=aht20),
+        HumiditySensor(device=aht20),
+        SoundDetectorSensor(device=sound_detector)
+    ]
     actuators = [FanActuator(device=fan)]
-
+    
     device_controller = DeviceController(sensors=sensors, actuators=actuators)
-    system = ExampleSystem(
+    system = ClimateSystem(
         device_controller=device_controller,
         interface=interface,
         iot_device_client=AzureDeviceClient(),
     )
-
+    
     try:
         print(LICENSE_NOTICE)
         asyncio.run(system.loop())
     except StopAsyncIteration as e:
         logger.error(e)  # noqa: TRY400
-
 
 if __name__ == "__main__":
     with contextlib.suppress(KeyboardInterrupt):

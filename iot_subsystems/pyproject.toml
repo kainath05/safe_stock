@@ -1,11 +1,40 @@
 [project]
-name = "final-project-upstream"
+name = "final-project-kab-innovations"
 version = "0.1.0"
-description = "Upstream repository for W25 Connected Objects final project."
+description = "SafeStock: Smart Warehouse & Inventory Management System"
 authors = [
-    {name = "michaelhaaf", email = "michael.haaf@gmail.com"},
+    { name = "michaelhaaf", email = "michael.haaf@gmail.com" },
+    { name = "Amaan", email = "aafzal6868@gmail.com" }
 ]
-dependencies = []
+dependencies = [
+    "gpiozero==2.0.1",
+    "python-dotenv==1.1.0",
+    "azure-iot-device",
+    "logot",
+    "sshkeyboard",
+    "lgpio; sys_platform == 'linux'",
+    "evdev; sys_platform == 'linux'",
+    "Seeed-grove.py @ git+https://github.com/Seeed-Studio/grove.py.git",
+    "seeed-python-reterminal; sys_platform == 'linux'",
+    "mock==5.2.0"
+]
 requires-python = ">=3.11"
 readme = "README.md"
 license = "GPL-3.0-or-later"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "pytest-asyncio",
+    "pytest-mock",
+    "asyncmock"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

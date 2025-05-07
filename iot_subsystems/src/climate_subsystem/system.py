@@ -1,4 +1,4 @@
-# File: src/example_system/example_system.py
+# File: src/climate_subsystem/system.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -35,7 +35,7 @@ from common.iot import IOTDeviceClient
 logger = logging.getLogger(__name__)
 
 
-class ExampleSystem:
+class System:
     """Class defining the connected object system.
 
     Attributes:

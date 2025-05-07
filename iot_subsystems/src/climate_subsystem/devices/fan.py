@@ -1,4 +1,4 @@
-# File: src/example_system/devices/fan.py
+# File: src/climate_subsystem/devices/fan.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -30,7 +30,7 @@ from time import sleep
 from gpiozero import OutputDevice
 
 from common.devices.actuator import Action, Command
-from example_system.devices.toggle_actuator import ToggleActuator
+from climate_subsystem.devices.toggle_actuator import ToggleActuator
 
 
 class FanActuator(ToggleActuator):
@@ -54,10 +54,10 @@ def main() -> None:
     Useful pattern when you want to test a single device in isolation.
 
     Usage:
-        $ PYTHONPATH=src:${PYTHONPATH} python src/example_system/devices/aht20.py
+        $ PYTHONPATH=src:${PYTHONPATH} python src/climate_subsystem/devices/aht20.py
     Alternatively:
         $ export PYTHONPATH=${HOME}/path-to-repository/src:${PYTHONPATH}
-        $ python src/example_system/devices/aht20.py
+        $ python src/climate_subsystem/devices/aht20.py
     """
     fan = OutputDevice(pin=16)
     fan_actuator = FanActuator(device=fan)

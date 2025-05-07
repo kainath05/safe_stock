@@ -1,4 +1,4 @@
-# File: src/example_system/devices/aht20.py
+# File: src/climate_subsystem/devices/aht20.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -92,10 +92,10 @@ def main() -> None:
     Useful pattern when you want to test a single device in isolation.
 
     Usage:
-        $ PYTHONPATH=src:${PYTHONPATH} python src/example_system/devices/aht20.py
+        $ PYTHONPATH=src:${PYTHONPATH} python src/climate_subsystem/devices/aht20.py
     Alternatively:
         $ export PYTHONPATH=${HOME}/path-to-repository/src:${PYTHONPATH}
-        $ python src/example_system/devices/aht20.py
+        $ python src/climate_subsystem/devices/aht20.py
     """
     device = GroveTemperatureHumidityAHT20(bus=4)
     humi_sensor = TemperatureSensor(device=device)

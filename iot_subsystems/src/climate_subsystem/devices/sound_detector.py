@@ -1,9 +1,9 @@
-# File: src/example_system/devices/toggle_actuator.py
+# File: src/climate_subsystem/devices/toggle_actuator.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
-# Modified By: Amaan
-# Changes made: N/AImplemented a sound detector
+# Modified By: Amaan afzal
+# Changes made: Implemented a sound detector
 # -----
 # This software is intended for educational use by students and teachers in the
 # the Computer Science department at John Abbott College.
@@ -119,8 +119,7 @@ class SoundDetectorSensor(Sensor):
         except Exception as e:
              logger.error(f"Error reading sound sensor on channel {self.channel}: {e}")
              # Return a default Reading with a string value
-             # --- MODIFIED HERE ---
-             return Reading(value="0", measurement=self.measurement) # Example default string
+             return Reading(value="0", measurement=self.measurement) 
 
 # --- Main Function for Standalone Testing ---
 def main(use_mock: bool = True) -> None:

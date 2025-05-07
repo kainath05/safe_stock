@@ -1,4 +1,4 @@
-# File: src/example_system/__main__.py
+# File: src/climate_subsystem/__main__.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -37,7 +37,7 @@ if not __package__:
 
 
 if __name__ == "__main__":
-    from example_system.runner import main
+    from climate_subsystem.runner import main
 
     with contextlib.suppress(KeyboardInterrupt):
         main()

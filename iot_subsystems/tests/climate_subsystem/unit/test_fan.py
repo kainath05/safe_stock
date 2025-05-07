@@ -1,4 +1,4 @@
-# File: tests/example_system/unit/test_fan.py
+# File: tests/climate_subsystem/unit/test_fan.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -25,7 +25,7 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 from common.devices.actuator import Action, Command
-from example_system.devices.fan import FanActuator
+from climate_subsystem.devices.fan import FanActuator
 
 
 def test_control_actuator_return_true_off_to_on(fan_actuator: FanActuator):

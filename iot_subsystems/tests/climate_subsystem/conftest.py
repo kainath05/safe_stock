@@ -1,4 +1,4 @@
-# File: tests/example_system/conftest.py
+# File: tests/climate_subsystem/conftest.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
@@ -24,75 +24,81 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import pytest
+#import pytest
 from gpiozero import OutputDevice
 from gpiozero.pins.mock import MockFactory
-from grove.grove_temperature_humidity_aht20 import GroveTemperatureHumidityAHT20
-
 from common.devices.actuator import Actuator
 from common.devices.device_controller import DeviceController
-from common.devices.sensor import Sensor
-from example_system.devices.aht20 import (
-    HumiditySensor,
-    MockGroveTemperatureHumidityAHT20,
+# File: iot_subsystems/tests/climate_subsystem/conftest.py
+# ... (keep existing comments and license) ...
+
+import pytest
+
+# --- Common device classes ---
+from common.devices.sensor import Measurement, Sensor # Assuming Sensor base class is used
+
+# --- Imports from your climate_subsystem.devices ---
+# Import the MOCK and the SENSOR classes for AHT20
+from climate_subsystem.devices.aht20 import (
+    MockGroveTemperatureHumidityAHT20, # Your mock from aht20.py
     TemperatureSensor,
+    HumiditySensor
 )
-from example_system.devices.fan import FanActuator
+# Import for Sound Detector
+from climate_subsystem.devices.sound_detector import (
+    MockGroveADC,
+    SoundDetectorSensor
+)
+# Import for Fan (if you have fixtures for it here)
+# from iot_subsystems.src.climate_subsystem.devices.fan import FanActuator, MockOutputDevice
 
+# --- Fixture for the AHT20 Mock Device ---
+@pytest.fixture
+def mock_aht20_device() -> MockGroveTemperatureHumidityAHT20:
+    """Provides a mock AHT20 device instance."""
+    return MockGroveTemperatureHumidityAHT20()
+
+# --- Fixtures for AHT20 Sensors using the Mock Device ---
+@pytest.fixture
+def temperature_sensor(mock_aht20_device: MockGroveTemperatureHumidityAHT20) -> TemperatureSensor:
+    """Provides a TemperatureSensor instance using the mock AHT20 device."""
+    return TemperatureSensor(device=mock_aht20_device)
 
 @pytest.fixture
-def mock_aht20() -> GroveTemperatureHumidityAHT20:
-    """Fixture mocking a GroveTemperatureHumidityAHT20 device connected to i2c bus 4 of the reTerminal."""
-    return MockGroveTemperatureHumidityAHT20(address=0x38, bus=4)
+def humidity_sensor(mock_aht20_device: MockGroveTemperatureHumidityAHT20) -> HumiditySensor:
+    """Provides a HumiditySensor instance using the mock AHT20 device."""
+    return HumiditySensor(device=mock_aht20_device)
 
+# --- Fixtures for Sound Detector (as previously defined) ---
+@pytest.fixture
+def mock_adc() -> MockGroveADC:
+    """Provides a mock ADC device instance (MockGroveADC)."""
+    return MockGroveADC()
 
 @pytest.fixture
-def mock_fan() -> OutputDevice:
-    """Fixture mocking a Fan connected to GPIO 16 on the grove base hat."""
-    return OutputDevice(pin=16, pin_factory=MockFactory())
+def sound_detector_sensor(mock_adc: MockGroveADC) -> SoundDetectorSensor:
+    """Provides a SoundDetectorSensor instance using the mock ADC on channel 0."""
+    return SoundDetectorSensor(device=mock_adc, channel=0)
+
+# --- Optional: Fixture for FanActuator (example) ---
+# @pytest.fixture
+# def mock_output_pin() -> MockOutputDevice: # Assuming MockOutputDevice exists
+#     return MockOutputDevice()
+
+# @pytest.fixture
+# def fan_actuator(mock_output_pin: MockOutputDevice) -> FanActuator:
+#     return FanActuator(device=mock_output_pin)
 
 
-@pytest.fixture
-def temperature_sensor(mock_aht20: GroveTemperatureHumidityAHT20) -> TemperatureSensor:
-    """Fixture sensor for the TEMPERATURE measurement."""
-    device = mock_aht20
-    return TemperatureSensor(device=device)
-
-
-@pytest.fixture
-def humidity_sensor(mock_aht20: GroveTemperatureHumidityAHT20) -> HumiditySensor:
-    """Fixture sensor for the HUMIDITY measurement."""
-    device = mock_aht20
-    return HumiditySensor(device=device)
-
-
-@pytest.fixture
-def fan_actuator(mock_fan: OutputDevice) -> FanActuator:
-    """Fixture actuator for the FAN_TOGGLE action."""
-    fan = mock_fan
-    return FanActuator(device=fan)
-
-
-@pytest.fixture
-def all_actuators(
-    fan_actuator: FanActuator,
-) -> list[Actuator]:
-    """A list of all available actuator fixtures."""
-    return [fan_actuator]
-
-
+# --- Optional: all_sensors fixture (if you use it) ---
 @pytest.fixture
 def all_sensors(
     temperature_sensor: TemperatureSensor,
     humidity_sensor: HumiditySensor,
-) -> list[Sensor]:
-    """A list of all available sensor fixtures."""
-    return [temperature_sensor, humidity_sensor]
+    sound_detector_sensor: SoundDetectorSensor,
+) -> list[Sensor]: # Ensure Sensor is the correct base class
+    """A list of all available sensor fixtures for the climate subsystem."""
+    return [temperature_sensor, humidity_sensor, sound_detector_sensor]
 
-
-@pytest.fixture
-def device_controller(
-    all_actuators: list[Actuator], all_sensors: list[Sensor]
-) -> DeviceController:
-    """Fixture DeviceController instantiated with all available actuators and sensors."""
-    return DeviceController(actuators=all_actuators, sensors=all_sensors)
+# --- REMOVE this problematic import if it's still here ---
+# from grove.grove_temperature_humidity_aht20 import GroveTemperatureHumidityAHT20 # DELETE THIS
