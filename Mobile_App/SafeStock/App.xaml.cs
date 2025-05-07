@@ -1,13 +1,22 @@
-﻿namespace SafeStock
+﻿using SafeStock.Services;
+
+namespace SafeStock
 {
     public partial class App : Application
     {
-        public App()
+        private readonly IoTHubService _ioTHubService;
+
+        public App(IoTHubService ioTHubService)
         {
             InitializeComponent();
 
+            _ioTHubService = ioTHubService;
+
             MainPage = new NavigationPage(new Views.LoginPage());
             ApplyTheme();
+
+            //Start listening for sensor updates
+            _ioTHubService.StartListeningAsync(CancellationToken.None);
         }
 
         private void ApplyTheme()

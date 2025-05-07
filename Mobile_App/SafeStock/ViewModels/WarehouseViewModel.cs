@@ -16,12 +16,46 @@ namespace SafeStock.ViewModels
     {
         private readonly FirebaseService _firebaseService;
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
-        public WarehouseViewModel(FirebaseService firebaseService)
+
+        /// <summary>
+        /// Constructor for WarehouseViewModel.
+        /// Initializes the view model with the necessary services and loads the initial data.
+        /// </summary>
+        /// <param name="firebaseService">Service responsible for interacting with Firebase for data retrieval.</param>
+        /// <param name="iotHubService">Service responsible for receiving sensor updates from IoT Hub.</param>
+        public WarehouseViewModel(FirebaseService firebaseService, IoTHubService iotHubService)
         {
             _firebaseService = firebaseService;
             LoadAssets();
+
+            iotHubService.OnSensorUpdate += HandleSensorUpdate;
         }
 
+        /// <summary>
+        /// Handles sensor updates from the IoT Hub.
+        /// Updates the relevant warehouse based on sensor type and new value.
+        /// </summary>
+        /// <param name="sensorType">Type of sensor</param>
+        /// <param name="value">The new value of the sensor</param>
+        private void HandleSensorUpdate(string sensorType, bool value)
+        {
+            var warehouse = Warehouses.FirstOrDefault();
+            if (warehouse != null)
+            {
+                if (sensorType == "MOTION")
+                    warehouse.MotionSensorStatus = value;
+                else if (sensorType == "DOOR")
+                    warehouse.DoorSensorStatus = value;
+
+                warehouse.UpdateSecurityStatus(warehouse.DoorSensorStatus, warehouse.MotionSensorStatus);
+                OnPropertyChanged(nameof(Warehouses));
+            }
+        }
+
+        /// <summary>
+        /// Loads the list of warehouses from Firebase asynchronously.
+        /// Adds each warehouse to the ObservableCollection for the UI to display.
+        /// </summary>
         private async void LoadAssets()
         {
             var fromDb = await _firebaseService.GetWarehousesAsync();
@@ -29,22 +63,6 @@ namespace SafeStock.ViewModels
                 Warehouses.Add(warehouse);
 
         }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="WarehouseViewModel"/> class.
-        /// </summary>
-        /// <param name="warehouses">
-        /// A list of <see cref="Warehouse"/> objects to initialize the view model with.
-        /// </param>
-        //public WarehouseViewModel(List<Warehouse> warehouses)
-        //{
-        //    if (warehouses != null)
-        //    {
-        //        foreach (var warehouse in warehouses)
-        //        {
-        //            Warehouses.Add(warehouse);
-        //        }
-        //    }
-        //}
 
 public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
