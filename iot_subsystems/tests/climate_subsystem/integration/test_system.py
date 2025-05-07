@@ -24,6 +24,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+
+
+from __future__ import annotations
+
 import asyncio
 
 import pytest
@@ -31,21 +35,26 @@ from asyncmock import AsyncMock
 from logot import Logot, logged
 
 from common.devices.device_controller import DeviceController
-from example_system.devices.fan import FanActuator
-from example_system.example_system import ExampleSystem
-from example_system.interfaces import ExampleSystemInterface, Interface
-from example_system.iot.azure_device_client import AzureDeviceClient
+from common.interfaces import Interface
+from common.iot import IOTDeviceClient
+from climate_subsystem.devices.fan import FanActuator
+from climate_subsystem.system import System
 
+# Mocks & fixtures defined in the local conftest.py
 from .conftest import MockInterface, MockIOTDeviceClient
 
 
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
 @pytest.fixture
-def mock_interface() -> ExampleSystemInterface:
+def mock_interface() -> Interface:
     return MockInterface()
 
 
 @pytest.fixture
-def mock_iot_device_client() -> AzureDeviceClient:
+def mock_iot_device_client() -> IOTDeviceClient:
     return MockIOTDeviceClient()
 
 
@@ -53,74 +62,95 @@ def mock_iot_device_client() -> AzureDeviceClient:
 def system(
     device_controller: DeviceController,
     mock_interface: Interface,
-    mock_iot_device_client: AzureDeviceClient,
-) -> ExampleSystem:
-    return ExampleSystem(device_controller, mock_interface, mock_iot_device_client)
+    mock_iot_device_client: IOTDeviceClient,
+) -> System:
+    """Return a fully wired System instance."""
+    return System(device_controller, mock_interface, mock_iot_device_client)
 
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
 
 @pytest.mark.asyncio
 async def test_loop_all_sensor_readings_logged_with_correct_units(
-    system: ExampleSystem, logot: Logot
+    system: System, logot: Logot
 ):
+    """
+    The system should log both humidity (RH) and temperature (°C) readings
+    within two telemetry intervals.
+    """
     system.telemetry_interval = 0.1
     async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
+        running = tasks.create_task(system.loop())
+
         await logot.await_for(logged.info("%s%f%sRH%s"), timeout=0.2)
         await logot.await_for(logged.info("%s%f%s°C%s"), timeout=0.2)
-        test_task.cancel()
+
+        running.cancel()
 
 
 @pytest.mark.asyncio
 async def test_loop_f1_press_turns_fan_on(
-    mocker, system: ExampleSystem, fan_actuator: FanActuator, logot: Logot
+    mocker, system: System, fan_actuator: FanActuator, logot: Logot
 ):
-    mock_key_press = {"value": 1, "key": "F1"}
+    mock_key_press = {"value": 1, "key": "F1"}  # Interface event payload
+
     mocker.patch.object(
         MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
     )
-    fan_actuator.device.value = 0
+
+    fan_actuator.device.value = 0  # Ensure fan is initially off
     async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
+        running = tasks.create_task(system.loop())
         await logot.await_for(logged.info("%sFAN_TOGGLE%sON%s"))
-        test_task.cancel()
+        running.cancel()
+
     assert fan_actuator.device.value == 1
 
 
 @pytest.mark.asyncio
 async def test_loop_f1_release_turns_fan_off(
-    mocker, system: ExampleSystem, fan_actuator: FanActuator, logot: Logot
+    mocker, system: System, fan_actuator: FanActuator, logot: Logot
 ):
     mock_key_release = {"value": 0, "key": "F1"}
+
     mocker.patch.object(
         MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
     )
-    fan_actuator.device.value = 1
+
+    fan_actuator.device.value = 1  # Fan starts ON
     async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
+        running = tasks.create_task(system.loop())
         await logot.await_for(logged.info("%sFAN_TOGGLE%sOFF%s"))
-        test_task.cancel()
+        running.cancel()
+
     assert fan_actuator.device.value == 0
 
 
 @pytest.mark.asyncio
-async def test_loop_f2_press_gets_logged(mocker, system: ExampleSystem, logot: Logot):
+async def test_loop_f2_press_gets_logged(mocker, system: System, logot: Logot):
     mock_key_press = {"value": 1, "key": "F2"}
+
     mocker.patch.object(
         MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
     )
+
     async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
+        running = tasks.create_task(system.loop())
         await logot.await_for(logged.debug("F2 pressed"))
-        test_task.cancel()
+        running.cancel()
 
 
 @pytest.mark.asyncio
-async def test_loop_f2_release_gets_logged(mocker, system: ExampleSystem, logot: Logot):
+async def test_loop_f2_release_gets_logged(mocker, system: System, logot: Logot):
     mock_key_release = {"value": 0, "key": "F2"}
+
     mocker.patch.object(
         MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
     )
+
     async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
+        running = tasks.create_task(system.loop())
         await logot.await_for(logged.debug("F2 released"))
-        test_task.cancel()
+        running.cancel()
