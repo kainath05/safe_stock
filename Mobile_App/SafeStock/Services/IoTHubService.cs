@@ -1,12 +1,10 @@
 ﻿using System.Text;
 using Azure.Messaging.EventHubs.Consumer;
-using Microsoft.Extensions.Logging;
 using SafeStock.Config;
 using System.Text.Json;
 
 namespace SafeStock.Services
 {
-
     public class IoTHubService
     {
         private readonly Settings _settings;
@@ -22,7 +20,6 @@ namespace SafeStock.Services
         public IoTHubService(Settings settings)
         {
             _settings = settings;
-
             _consumer = new EventHubConsumerClient(
                 _settings.ConsumerGroup,
                 _settings.EventHubsConnectionString);

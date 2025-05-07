@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace SafeStock.Models

@@ -32,7 +32,6 @@ namespace SafeStock
                 .Build();
 
             var settings = config.GetRequiredSection(nameof(Settings)).Get<Settings>();
-
             builder.Services.AddSingleton(settings);
 
             builder.Services.AddSingleton<IoTHubService>();

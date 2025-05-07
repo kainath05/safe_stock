@@ -1,11 +1,6 @@
 ﻿using Firebase.Auth.Providers;
 using Firebase.Auth;
 using SafeStock.Config;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SafeStock.Services
 {
@@ -15,6 +10,12 @@ namespace SafeStock.Services
         public FirebaseAuthClient Client { get; private set; }
         public UserCredential UserCredential { get; set; }
 
+
+        /// <summary>
+        /// Initializes the AuthService with configuration settings and creates the Firebase Auth client.
+        /// Configures the authentication providers and API details for connecting to Firebase.
+        /// </summary>
+        /// <param name="settings">Settings containing Firebase API key and domain.</param>
         public AuthService(Settings settings)
         {
 
@@ -32,5 +33,4 @@ namespace SafeStock.Services
             Client = new FirebaseAuthClient(authConfig);
         }
     }
-
 }

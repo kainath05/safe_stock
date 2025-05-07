@@ -1,10 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
 using SafeStock.Models;
 using SafeStock.Services;
-using SafeStock.Views;
 
 namespace SafeStock.ViewModels
 {
