@@ -33,41 +33,49 @@ from common.interfaces.reterminal import ReterminalInterface
 
 logger = logging.getLogger(__name__)
 
-
 class SystemInterface(Interface):
     """Common logic for all example_system interfaces."""
 
     def key_press(self, key: str) -> None:
-        """See base class."""
+        """Processes a key press event and dispatches the appropriate command or log."""
         if key.upper() == "F1":
-            command = Command(Action.LED_TOGGLE, 1)
-            self.callbacks["control_actuator"](command)
+            # For F1, send a FAN_TOGGLE command to turn the fan ON.
+            command = Command(Action.FAN_TOGGLE, 1)
+            if "control_actuator" in self.callbacks:
+                self.callbacks["control_actuator"](command)
+            else:
+                logger.error("No callback registered for control_actuator")
         elif key.upper() == "F2":
-            command = Command(Action.BUZZER_TOGGLE, 1)
-            self.callbacks["control_actuator"](command)
+            # For F2, log a debug message so the sensor event is logged.
+            logger.debug("F2 pressed")
         elif key.upper() == "O":
             logger.info("'O' pressed, script will exit when released")
         else:
             logger.debug(f"{key} pressed")
 
     def key_release(self, key: str) -> None:
-        """See base class."""
+        """Processes a key release event and dispatches the appropriate command or log."""
         if key.upper() == "F1":
-            command = Command(Action.LED_TOGGLE, 0)
-            self.callbacks["control_actuator"](command)
+            # For F1, send a FAN_TOGGLE command to turn the fan OFF.
+            command = Command(Action.FAN_TOGGLE, 0)
+            if "control_actuator" in self.callbacks:
+                self.callbacks["control_actuator"](command)
+            else:
+                logger.error("No callback registered for control_actuator")
         elif key.upper() == "F2":
-            command = Command(Action.BUZZER_TOGGLE, 0)
-            self.callbacks["control_actuator"](command)
+            # For F2, log a debug message so the sensor event is logged.
+            logger.debug("F2 released")
         elif key.upper() == "O":
             logger.info("'O' released, script exiting.")
-            self.callbacks["end_event_loop"]()
+            if "end_event_loop" in self.callbacks:
+                self.callbacks["end_event_loop"]()
+            else:
+                logger.error("No callback registered for end_event_loop")
         else:
             logger.debug(f"{key} released")
 
-
 class SystemReterminalInterface(SystemInterface, ReterminalInterface):
     """Reterminal button-listener interface for the example_system reterminal."""
-
 
 class SystemKeyboardInterface(SystemInterface, KeyboardInterface):
     """Keyboard button-listener interface for the example_system in development."""
