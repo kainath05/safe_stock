@@ -70,5 +70,10 @@ def main():
 
 
 if __name__ == "__main__":
+    """Standalone test loop for buzzer.
+
+    Usage:
+        $ PYTHONPATH=src:${PYTHONPATH} python src/security_subsystem/devices/buzzer.py
+    """
     with contextlib.suppress(KeyboardInterrupt):
         main()

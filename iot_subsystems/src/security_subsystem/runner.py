@@ -26,7 +26,7 @@
 
 import sys
 from unittest.mock import MagicMock, patch
-
+from security_subsystem.devices.door import MagneticDoorSensor
 from security_subsystem.iot.azure_device_client import AzureDeviceClient
 
 
@@ -49,7 +49,7 @@ with patch("grove.gpio.GPIO", new=MockGPIO):
         MockGroveMiniPIRMotionSensor,
         MotionSensor,
     )
-    from gpiozero import PWMLED
+    from gpiozero import PWMLED, Button
 
     from security_subsystem.interfaces.system_interface import (
         SystemKeyboardInterface,
@@ -95,13 +95,11 @@ def main() -> None:
         buzzer = MockBuzzer()
     elif runtime_environment == "PRODUCTION":
         interface = SystemReterminalInterface()
-        buzzer = ReterminalBuzzer()
+        buzzer = ReterminalBuzzer()  # for buzzer do this sudo chmod 666 /sys/class/leds/usr_buzzer/brightness
         led = PWMLED(pin=12)
         # motion = MotionSensor(device=GroveMiniPIRMotionSensor(pin=17))
         motion = MotionSensor(device=MockGroveMiniPIRMotionSensor(pin=17))
-        # door = MagneticDoorSensor(device=Button(5))
-        door = MockMagneticDoorSensor()
-        # add the other ones!
+        door = MagneticDoorSensor(device=Button(5))
     else:
         raise ValueError
 

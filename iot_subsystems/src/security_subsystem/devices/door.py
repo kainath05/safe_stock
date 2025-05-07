@@ -2,6 +2,7 @@ import random
 from gpiozero import Button
 from common.devices.sensor import Sensor, Reading, Measurement
 import logging
+import time
 
 logger = logging.getLogger(__name__)
 
@@ -28,9 +29,6 @@ class MagneticDoorSensor(Sensor):
 
     def read_sensor(self) -> Reading:
         try:
-            # For a pull-up button:
-            # - pin LOW (False) means pressed (closed)
-            # - pin HIGH (True) means not pressed (open)
             is_closed = self.device.is_pressed
             reading = Reading(value=str(is_closed), measurement=self.measurement)
             logger.info(f"Door {'CLOSED' if is_closed else 'OPEN'}")
@@ -41,19 +39,21 @@ class MagneticDoorSensor(Sensor):
 
 
 if __name__ == "__main__":
+    """Standalone test loop for door sensor.
+
+    Usage:
+        $ PYTHONPATH=src:${PYTHONPATH} python src/security_subsystem/devices/door.py
+    """
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
 
-    import time
-
     try:
-        sensor = MagneticDoorSensor(pin=17)
+        sensor = MagneticDoorSensor(device=Button(5))
 
         while True:
             reading = sensor.read_sensor()
-            print(f"Door Open: {reading.value} {reading.measurement.unit}")
             time.sleep(1)
     except KeyboardInterrupt:
         logger.info("Door sensor test stopped by user")
