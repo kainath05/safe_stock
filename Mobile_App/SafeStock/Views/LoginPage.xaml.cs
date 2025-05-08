@@ -33,14 +33,16 @@ public partial class LoginPage : ContentPage
         var viewModel = (LoginViewModel)BindingContext;
         string uid = viewModel.AuthService.UserCredential.User.Uid;
         string role = await viewModel.FirebaseService.GetUserRoleAsync(uid) ?? "";
+        viewModel.FirebaseService.CurrentUser = new FirebaseService.UserData { Role = role };
+
 
         if (role == "manager")
         {
-            Application.Current.MainPage = new SafeStock.ManagerShell();
+            Application.Current.MainPage = new ManagerShell();
         }
         else if (role == "security")
         {
-            Application.Current.MainPage = new SafeStock.SecurityShell();
+            Application.Current.MainPage = new SecurityShell();
         }
         else
         {

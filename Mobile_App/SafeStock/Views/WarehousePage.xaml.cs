@@ -9,5 +9,18 @@ public partial class WarehousePage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+
+        viewModel.DataLoadFailed += OnDataLoadFailed;
+        viewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
+    }
+
+    private void OnDataLoadFailed(object sender, string message)
+    {
+        DisplayAlert("Error", message, "OK");
+    }
+
+    private void OnUnknownErrorOccurred(object sender, string message)
+    {
+        DisplayAlert("Unknown Error", message, "OK");
     }
 }

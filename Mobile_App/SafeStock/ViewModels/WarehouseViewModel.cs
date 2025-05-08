@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Firebase.Database;
 using SafeStock.Models;
 using SafeStock.Services;
 
@@ -14,6 +15,9 @@ namespace SafeStock.ViewModels
     {
         private readonly FirebaseService _firebaseService;
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
+
+        public event EventHandler<string>? DataLoadFailed;
+        public event EventHandler<string>? UnknownErrorOccurred;
 
         /// <summary>
         /// Constructor for WarehouseViewModel.
@@ -56,13 +60,25 @@ namespace SafeStock.ViewModels
         /// </summary>
         private async void LoadAssets()
         {
-            var fromDb = await _firebaseService.GetWarehousesAsync();
-            foreach (var warehouse in fromDb)
-                Warehouses.Add(warehouse);
-
+            try
+            {
+                var fromDb = await _firebaseService.GetWarehousesAsync();
+                foreach (var warehouse in fromDb)
+                {
+                    Warehouses.Add(warehouse);
+                }
+            }
+            catch (FirebaseException ex)
+            {
+                DataLoadFailed?.Invoke(this, $"Error loading warehouse data: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"An unknown error occurred: {ex.Message}");
+            }
         }
 
-public event PropertyChangedEventHandler? PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }

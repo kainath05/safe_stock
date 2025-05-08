@@ -8,6 +8,7 @@ namespace SafeStock.Services
     {
         private readonly HttpClient _httpClient;
         private readonly string _dbUrl;
+        public UserData? CurrentUser { get; set; }
 
         /// <summary>
         /// Initializes the FirebaseService with configuration settings and prepares HttpClient for making requests to Firebase.
@@ -57,13 +58,6 @@ namespace SafeStock.Services
 
             if (warehouse.Assets == null)
                 warehouse.Assets = new List<Asset>();
-
-            //avoid duplicate entries
-            var existingAsset = warehouse.Assets.FirstOrDefault(a => a.AssetId == asset.AssetId);
-            if (existingAsset != null)
-            {
-                warehouse.Assets.Remove(existingAsset);
-            }
 
             warehouse.Assets.Add(asset);
             await _httpClient.PutAsJsonAsync($"{_dbUrl}/warehouses/{warehouseKey}.json", warehouse);

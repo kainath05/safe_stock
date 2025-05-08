@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using SafeStock.Models;
 using SafeStock.Repos;
@@ -19,34 +20,60 @@ namespace SafeStock.ViewModels
     public class AssetViewModel : INotifyPropertyChanged
     {
         private readonly FirebaseService _firebaseService;
+        private readonly string _userRole;
+
         /// <summary>
         /// A collection of all available assets loaded from the repository.
         /// </summary>
         public ObservableCollection<Asset> Assets { get; set; } = new();
+
+        public event EventHandler<string>? DataLoadFailed;
+        public event EventHandler<string>? UnknownErrorOccurred;
+
+        /// <summary>
+        /// constructor to use the firebase for assets and loads the assets from the database.
+        /// </summary>
+        /// <param name="firebaseService">Uses firebase service to do CRUD operations.</param>
         public AssetViewModel(FirebaseService firebaseService)
         {
             _firebaseService = firebaseService;
+            _userRole = _firebaseService.CurrentUser?.Role ?? "unknown";
             LoadAssets();
         }
 
+        /// <summary>
+        /// Loads assets asynchronously from Firebase and adds them to the Assets collection.
+        /// Sets the first asset as the selected asset if assets are found.
+        /// </summary>
         private async void LoadAssets()
         {
-            var assetsFromDb = await _firebaseService.GetAssetsAsync();
-            foreach (var asset in assetsFromDb)
-                Assets.Add(asset);
+            try
+            {
+                var assetsFromDb = await _firebaseService.GetAssetsAsync();
+                foreach (var asset in assetsFromDb)
+                    Assets.Add(asset);
 
-            if (Assets.Count > 0)
-                SelectedAsset = Assets[0];
+                if (Assets.Count > 0)
+                    SelectedAsset = Assets[0];
+            }
+            catch (Exception ex)
+            {
+                DataLoadFailed?.Invoke(this, "Failed to load asset data. Please check your connection.");
+            }
         }
 
+        ///// <summary>
+        ///// Saves the selected asset asynchronously to Firebase. 
+        ///// If the selected asset is not null, it is added or updated in Firebase.
+        ///// </summary>
+        ///// <returns>A task representing the asynchronous operation.</returns>
+        //public async Task SaveSelectedAssetAsync()
+        //{
+        //    if (SelectedAsset != null)
+        //        await _firebaseService.AddOrUpdateAssetAsync(SelectedAsset);
+        //}
 
-        public async Task SaveSelectedAssetAsync()
-        {
-            if (SelectedAsset != null)
-                await _firebaseService.AddOrUpdateAssetAsync(SelectedAsset);
-        }
         private Asset _selectedAsset;
-
 
         /// <summary>
         /// The currently selected asset shown in the UI.
@@ -86,16 +113,32 @@ namespace SafeStock.ViewModels
             }
         }
 
+        /// <summary>
+        /// Adds a new asset to the Firebase and updates the Assets collection.
+        /// Sets the newly added asset as the selected asset.
+        /// </summary>
+        /// <param name="newAsset">The new asset to be added.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AddNewAssetAsync(Asset newAsset)
         {
-            if (newAsset != null)
+            if (_userRole != "manager")
+            {
+                UnknownErrorOccurred?.Invoke(this, "You do not have permission to add assets.");
+                return;
+            }
+
+
+            try
             {
                 await _firebaseService.AddOrUpdateAssetAsync(newAsset);
                 Assets.Add(newAsset);
                 SelectedAsset = newAsset;
             }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, "Could not add new asset. Please try again.");
+            }
         }
-
 
         public event PropertyChangedEventHandler PropertyChanged;
 

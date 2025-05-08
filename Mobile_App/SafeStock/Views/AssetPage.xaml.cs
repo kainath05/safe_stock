@@ -9,6 +9,19 @@ namespace SafeStock.Views
         {
             InitializeComponent();
             BindingContext = viewModel;
+
+            viewModel.DataLoadFailed += OnDataLoadFailed;
+            viewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
+        }
+
+        private async void OnDataLoadFailed(object? sender, string message)
+        {
+            await DisplayAlert("Data Load Error", message, "OK");
+        }
+
+        private async void OnUnknownErrorOccurred(object? sender, string message)
+        {
+            await DisplayAlert("Error", message, "OK");
         }
 
         private async void OnAddAssetClicked(object sender, EventArgs e)
@@ -24,6 +37,7 @@ namespace SafeStock.Views
                 {
                     var newAsset = new Asset
                     {
+                        AssetId = (int)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), 
                         AssetName = AssetNameEntry.Text,
                         WarehouseId = assetId
                     };
@@ -40,8 +54,5 @@ namespace SafeStock.Views
                 }
             }
         }
-
-
     }
-
 }
