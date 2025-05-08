@@ -33,7 +33,11 @@ from gpiozero import OutputDevice
 from gpiozero.pins.mock import MockFactory
 
 # Updated import for Grove AHT20 driver per the current package structure.
-from grove.models.aht20 import GroveTemperatureHumidityAHT20
+from climate_subsystem.devices.aht20 import (
+    GroveTemperatureHumidityAHT20,
+    MockGroveTemperatureHumidityAHT20,
+    GroveTemperatureHumidityAHT20 as RealGroveTemperatureHumidityAHT20,
+)
 
 from common.devices.device_controller import DeviceController
 from climate_subsystem.devices.aht20 import (
@@ -42,12 +46,9 @@ from climate_subsystem.devices.aht20 import (
     TemperatureSensor,
 )
 from climate_subsystem.devices.fan import FanActuator
-from climate_subsystem.devices.sound_detector import SoundDetectorSensor, MockSoundDetector
-from climate_subsystem.climate_system import ClimateSystem
-from climate_subsystem.interfaces import (
-    ClimateKeyboardInterface,
-    ClimateReterminalInterface,
-)
+from climate_subsystem.devices.sound_detector import SoundDetectorSensor
+from common.interfaces.keyboard import KeyboardInterface
+from common.interfaces.reterminal import ReterminalInterface
 from climate_subsystem.iot.azure_device_client import AzureDeviceClient
 
 logging.basicConfig(level=logging.DEBUG)
@@ -58,12 +59,12 @@ def main() -> None:
     """Routine for running climate subsystem from CLI."""
     runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
     if runtime_environment == "DEVELOPMENT":
-        interface = ClimateKeyboardInterface()
+        interface = KeyboardInterface()
         aht20 = MockGroveTemperatureHumidityAHT20()
         fan = OutputDevice(pin=16, pin_factory=MockFactory())
         sound_detector = MockSoundDetector()  # Using a mock sound detector for development
     elif runtime_environment == "PRODUCTION":
-        interface = ClimateReterminalInterface()
+        interface = ReterminalInterface()
         aht20 = GroveTemperatureHumidityAHT20(address=0x38, bus=4)
         fan = OutputDevice(pin=16)
         # Replace with your real sound detector if available.
