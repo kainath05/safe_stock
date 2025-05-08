@@ -14,9 +14,9 @@
 
 ### Device Implementation Status
 
-| Device | Status         | Issue Tracker Link |
-|--------|----------------|---------------------|
-| Fan    | ✅ Implemented | N/A                 |
+| Device | Status         | Issue Tracker Link                                                   |
+|--------|----------------|----------------------------------------------------------------------|
+| Fan    | ✅ Implemented | https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/58 |
 
 
 ----
@@ -35,9 +35,9 @@
 
 ### Device Implementation Status
 
-| Device         | Status         | Issue Tracker Link |
-|----------------|----------------|---------------------|
-| AHT20 Sensor   | ✅ Implemented | N/A                 |
+| Device         | Status         | Issue Tracker Link                                                   |
+|----------------|----------------|----------------------------------------------------------------------|
+| AHT20 Sensor   | ✅ Implemented | https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/57 |
 
 
 ----
@@ -56,6 +56,6 @@
 
 ### Device Implementation Status
 
-| Device            | Status         | Issue Tracker Link |
-|-------------------|----------------|---------------------|
-| Sound Detector    | ✅ Implemented | N/A                 |
+| Device            | Status         | Issue Tracker Link                                                   |
+|-------------------|----------------|----------------------------------------------------------------------|
+| Sound Detector    | ✅ Implemented | https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/59 |
