@@ -21,7 +21,7 @@
 |--------|--------|--------------------|
 | GPS Sensor | ⚠️ Mock only / not production | [#49](https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/49) |
 | Accelerometer | ⚠️ Mock only / not production | [#50](https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/50) |
-| Buzzer Actuator | ✅ Implemented | [#51]([https://github.com/your-org/your-repo/issues/103](https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/51) |
+| Buzzer Actuator | ✅ Implemented | [#51](https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/51) |
 | **Azure IoT Hub integration** | ✅ Implemented | [#52](https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/52) |
 
 
