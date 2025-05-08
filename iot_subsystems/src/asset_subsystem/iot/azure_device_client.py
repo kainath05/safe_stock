@@ -26,11 +26,9 @@
 
 import json
 import logging
-from pathlib import Path
-
-from azure.iot.device import Message
-from azure.iot.device.aio import IoTHubDeviceClient
 from dotenv import dotenv_values
+from azure.iot.device.aio import IoTHubDeviceClient
+from azure.iot.device import Message
 
 from common.devices.sensor import Reading
 from common.iot import IOTDeviceClient
@@ -39,12 +37,10 @@ logger = logging.getLogger(__name__)
 
 
 class AzureDeviceClient(IOTDeviceClient):
-    """Azure IoT Hub client for the asset subsystem."""
+    """IOT integrations with Azure Iot Hub."""
 
     def __init__(self) -> None:
-        # print(dotenv_values(".env"))
-        self.connection_string = dotenv_values(Path(__file__).parents[3] / ".env")["IOTHUB_DEVICE_CONNECTION_STRING"]
-
+        self.connection_string = dotenv_values(".env")["IOTHUB_DEVICE_CONNECTION_STRING"]
         self.client: IoTHubDeviceClient | None = None
 
     async def connect(self) -> None:
@@ -57,8 +53,8 @@ class AzureDeviceClient(IOTDeviceClient):
             await self.connect()
         msg = Message(json.dumps(reading.__dict__))
         msg.custom_properties["measurement"] = reading.measurement.name
-        logger.info(f"{reading.measurement.name}: {reading.value}")
         await self.client.send_message(msg)
+        logger.info(reading)
 
     async def send_readings(self, readings: list[Reading]) -> None:
         for reading in readings:
