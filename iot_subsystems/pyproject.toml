@@ -1,11 +1,14 @@
 [project]
-name = "final-project-kab-innovations"
+name = "final-project-safestock"
 version = "0.1.0"
 description = "SafeStock: Smart Warehouse & Inventory Management System"
 authors = [
     { name = "michaelhaaf", email = "michael.haaf@gmail.com" },
     { name = "Amaan", email = "aafzal6868@gmail.com" }
+    { name = "Kainath", email = "kainath_ahmed@hotmail.com" },
+     { name = "brayden", email = "braydenafournier@gmail.com" }
 ]
+
 dependencies = [
     "gpiozero==2.0.1",
     "python-dotenv==1.1.0",
@@ -15,8 +18,10 @@ dependencies = [
     "lgpio; sys_platform == 'linux'",
     "evdev; sys_platform == 'linux'",
     "Seeed-grove.py @ git+https://github.com/Seeed-Studio/grove.py.git",
+    "seeed-python-rpi @ git+https://github.com/Seeed-Studio/Seeed_Python_RPi.git",
     "seeed-python-reterminal; sys_platform == 'linux'",
-    "mock==5.2.0"
+    "mock==5.2.0",
+    "gpiod; sys_platform == 'linux'"
 ]
 requires-python = ">=3.11"
 readme = "README.md"
@@ -26,6 +31,7 @@ license = "GPL-3.0-or-later"
 dev = [
     "pytest",
     "ruff",
+    "mypy",
     "pytest-asyncio",
     "pytest-mock",
     "asyncmock"
