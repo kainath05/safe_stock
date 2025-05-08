@@ -45,6 +45,11 @@ class Measurement(dict, Enum):
 
     TEMPERATURE = {"unit": "°C", "description": "temperature in degrees celsius"}
     HUMIDITY = {"unit": "%RH", "description": "relative measurement of humidity"}
+    MOTION = {"unit": "bool", "description": "Motion detection status"}
+    DOOR = {
+        "unit": "bool",
+        "description": "Magnetic reed switch door open/close status",
+    }
 
     # Adding GPS measurement, and movement from the accelerometer
     GPS = {"unit": "°", "description": "GPS latitude and longitude coordinates"}

@@ -1,50 +1,44 @@
-[project]
-name = "final-project-autoshield"
+name = "final-project-safestock"
 version = "0.1.0"
-description = "Car Safety Security Systen"
+description = "SafeStock: Smart Warehouse & Inventory Management System"
 authors = [
     { name = "michaelhaaf", email = "michael.haaf@gmail.com" },
-    { name = "brayden", email = "braydenafournier@gmail.com" }
-
+    { name = "Kainath", email = "kainath_ahmed@hotmail.com" },
+     { name = "brayden", email = "braydenafournier@gmail.com" }
 ]
 
 dependencies = [
     "gpiozero==2.0.1",
     "python-dotenv==1.1.0",
-    "requests==2.32.3",
-    "aiohttp",
     "azure-iot-device",
     "logot",
     "sshkeyboard",
     "lgpio; sys_platform == 'linux'",
     "evdev; sys_platform == 'linux'",
     "Seeed-grove.py @ git+https://github.com/Seeed-Studio/grove.py.git",
+    "seeed-python-rpi @ git+https://github.com/Seeed-Studio/Seeed_Python_RPi.git; sys_platform == 'linux",
     "seeed-python-reterminal; sys_platform == 'linux'",
-    "azure-iot-device",
     "mock==5.2.0",
-    "serial"
+    "gpiod; sys_platform == 'linux'"
 ]
-
-
 requires-python = ">=3.11"
 readme = "README.md"
-license = { text = "GPL-3.0-or-later" }
+license = "GPL-3.0-or-later"
 
 [project.optional-dependencies]
 dev = [
     "pytest",
     "ruff",
     "mypy",
-    "pytest-asyncio==0.26.0",
-    "pytest-mock==3.14.0",
+    "pytest-asyncio",
+    "pytest-mock",
     "asyncmock"
 ]
 
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-lint.extend-select = ["I", "N"]
 
 [build-system]
 requires = ["setuptools", "wheel"]
-build-backend = "setuptools.build_meta" 
+build-backend = "setuptools.build_meta"
