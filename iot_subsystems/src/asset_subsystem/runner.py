@@ -2,19 +2,19 @@ import asyncio
 import contextlib
 import logging
 from pathlib import Path
+
 from dotenv import dotenv_values
 
-from common.devices.device_controller import DeviceController
-from asset_subsystem.system import System
+from asset_subsystem.devices.accelerometer_sensor import MockAccelerometerSensor
+from asset_subsystem.devices.buzzer import BuzzerActuator, MockBuzzer, ReterminalBuzzer
+from asset_subsystem.devices.gps_sensor import MockGPSSensor
 from asset_subsystem.interfaces.system_interface import (
     SystemKeyboardInterface,
     SystemReterminalInterface,
 )
-
-from asset_subsystem.devices.gps_sensor import MockGPSSensor
-from asset_subsystem.devices.AccelerometerSensor import MockAccelerometerSensor
-from asset_subsystem.devices.buzzer import MockBuzzer, ReterminalBuzzer, BuzzerActuator
 from asset_subsystem.iot.azure_device_client import AzureDeviceClient
+from asset_subsystem.system import System
+from common.devices.device_controller import DeviceController
 
 logging.basicConfig(
     level=logging.DEBUG,

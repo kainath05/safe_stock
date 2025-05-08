@@ -27,23 +27,22 @@
 # File: tests/asset_subsystem/integration/test_system.py
 
 import asyncio
+
 import pytest
 from asyncmock import AsyncMock
 from logot import Logot, logged
+
+from asset_subsystem.devices.buzzer import BuzzerActuator
+from asset_subsystem.interfaces.system_interface import SystemInterface
+from asset_subsystem.iot.azure_device_client import AzureDeviceClient
+from asset_subsystem.system import System
 from common.devices.device_controller import DeviceController
 from common.interfaces import Interface
 
-from asset_subsystem.system import System
-from asset_subsystem.devices.buzzer import BuzzerActuator
-from asset_subsystem.devices.gps_sensor import GPSSensor
-from asset_subsystem.devices.AccelerometerSensor import AccelerometerSensor
-from asset_subsystem.interfaces.system_interface import SystemInterface
-from asset_subsystem.iot.azure_device_client import AzureDeviceClient
-
 from .conftest import MockInterface, MockIOTDeviceClient
 
-
 # ──────────────────────────────── fixtures ──────────────────────────────── #
+
 
 @pytest.fixture
 def mock_interface() -> SystemInterface:
@@ -65,6 +64,7 @@ def system(
 
 
 # ───────────────────────── sensor-logging checks ───────────────────────── #
+
 
 @pytest.mark.asyncio
 async def test_gps_reading_logged(system: System, logot: Logot):
@@ -88,6 +88,7 @@ async def test_movement_reading_logged(system: System, logot: Logot):
 
 # ──────────────────────────── buzzer controls ──────────────────────────── #
 
+
 @pytest.mark.asyncio
 async def test_f1_press_turns_buzzer_on(
     mocker,
@@ -104,9 +105,7 @@ async def test_f1_press_turns_buzzer_on(
 
     async with asyncio.TaskGroup() as tg:
         task = tg.create_task(system.loop())
-        await logot.await_for(
-            logged.info("BUZZER_TOGGLE: TURNING DEVICE ON"), timeout=1.0
-        )
+        await logot.await_for(logged.info("BUZZER_TOGGLE: TURNING DEVICE ON"), timeout=1.0)
         task.cancel()
 
     assert buzzer_actuator.device.value == 1
@@ -128,9 +127,7 @@ async def test_s_release_turns_buzzer_off(
 
     async with asyncio.TaskGroup() as tg:
         task = tg.create_task(system.loop())
-        await logot.await_for(
-            logged.info("BUZZER_TOGGLE: TURNING DEVICE OFF"), timeout=1.0
-        )
+        await logot.await_for(logged.info("BUZZER_TOGGLE: TURNING DEVICE OFF"), timeout=1.0)
         task.cancel()
 
     assert buzzer_actuator.device.value == 0

@@ -1,12 +1,11 @@
 # File: src/asset_subsystem/devices/gps_sensor.py
 
 import logging
-from common.devices.sensor import Sensor, Reading, Measurement
 import random
-
 
 import serial
 
+from common.devices.sensor import Measurement, Reading, Sensor
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +58,7 @@ class GPSSensor(Sensor):
             logger.warning(f"Failed to read GPS data: {e}")
         reading = Reading("No valid GPS data", self.measurement)
         logger.info("GPS")
-        logger.info("GPS %s", reading.value) 
+        logger.info("GPS %s", reading.value)
         return reading
 
     def _parse_latitude(self, raw, direction):

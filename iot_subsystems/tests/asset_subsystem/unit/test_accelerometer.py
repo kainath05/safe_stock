@@ -1,5 +1,5 @@
+from asset_subsystem.devices.accelerometer_sensor import MockAccelerometerSensor
 from common.devices.sensor import Measurement
-from asset_subsystem.devices.AccelerometerSensor import MockAccelerometerSensor
 
 
 def test_accelerometer_returns_movement():

@@ -6,9 +6,9 @@
 # Accelerometer sensor for detecting motion from built-in LIS3DHTR on reTerminal.
 
 import logging
-from common.devices.sensor import Sensor, Reading, Measurement
 import random
 
+from common.devices.sensor import Measurement, Reading, Sensor
 
 logger = logging.getLogger(__name__)
 

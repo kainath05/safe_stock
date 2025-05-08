@@ -24,12 +24,15 @@
 
 import sys
 from unittest.mock import MagicMock
+
 import pytest
+
 
 # Mock GPIO-related modules
 class MockGPIO:
     IN = 1
     OUT = 0
+
 
 sys.modules["RPi"] = MagicMock()
 sys.modules["RPi.GPIO"] = MockGPIO()
@@ -40,15 +43,12 @@ sys.modules["gpiozero.pins.mock"] = MagicMock()
 
 
 # Now safe to import device modules
-from common.devices.sensor import Sensor
+from asset_subsystem.devices.accelerometer_sensor import MockAccelerometerSensor
+from asset_subsystem.devices.buzzer import BuzzerActuator, MockBuzzer
+from asset_subsystem.devices.gps_sensor import MockGPSSensor
 from common.devices.actuator import Actuator
 from common.devices.device_controller import DeviceController
-
-from asset_subsystem.devices.AccelerometerSensor import MockAccelerometerSensor
-from asset_subsystem.devices.gps_sensor import MockGPSSensor
-from asset_subsystem.devices.buzzer import MockBuzzer, BuzzerActuator
-from common.devices.actuator import Action
-
+from common.devices.sensor import Sensor
 
 
 @pytest.fixture

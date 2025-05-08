@@ -27,9 +27,10 @@
 import json
 import logging
 from pathlib import Path
-from dotenv import dotenv_values
-from azure.iot.device.aio import IoTHubDeviceClient
+
 from azure.iot.device import Message
+from azure.iot.device.aio import IoTHubDeviceClient
+from dotenv import dotenv_values
 
 from common.devices.sensor import Reading
 from common.iot import IOTDeviceClient

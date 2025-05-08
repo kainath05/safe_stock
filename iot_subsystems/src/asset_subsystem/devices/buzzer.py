@@ -2,8 +2,8 @@ import contextlib
 import logging
 import time
 
-from common.devices.actuator import Action, Command
 from asset_subsystem.devices.toggle_actuator import ToggleActuator
+from common.devices.actuator import Action, Command
 
 logger = logging.getLogger(__name__)
 

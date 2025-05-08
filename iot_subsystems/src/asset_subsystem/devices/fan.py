@@ -27,10 +27,10 @@
 import contextlib
 from time import sleep
 
+from example_system.devices.toggle_actuator import ToggleActuator
 from gpiozero import OutputDevice
 
 from common.devices.actuator import Action, Command
-from example_system.devices.toggle_actuator import ToggleActuator
 
 
 class FanActuator(ToggleActuator):

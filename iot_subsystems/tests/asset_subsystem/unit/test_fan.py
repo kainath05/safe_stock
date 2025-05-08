@@ -24,8 +24,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-from common.devices.actuator import Action, Command
 from asset_subsystem.devices.fan import FanActuator
+from common.devices.actuator import Action, Command
 
 
 def test_control_actuator_return_true_off_to_on(fan_actuator: FanActuator):

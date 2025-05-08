@@ -1,5 +1,5 @@
-from common.devices.sensor import Measurement
 from asset_subsystem.devices.gps_sensor import MockGPSSensor
+from common.devices.sensor import Measurement
 
 
 def test_mock_gps_returns_valid_coords():

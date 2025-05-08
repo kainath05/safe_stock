@@ -24,9 +24,9 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-from common.devices.sensor import Reading
 from asset_subsystem.interfaces.system_interface import SystemInterface
 from asset_subsystem.iot.azure_device_client import AzureDeviceClient
+from common.devices.sensor import Reading
 
 
 class MockInterface(SystemInterface):
