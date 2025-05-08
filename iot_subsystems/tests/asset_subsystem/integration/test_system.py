@@ -2,8 +2,8 @@
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
-# Modified By: Kainath Ahmed
-# Changes made: Kainath Ahmed
+# Modified By: Brayden Fournier
+# Changes made: Brayden Fournier
 # -----
 # This software is intended for educational use by students and teachers in the
 # the Computer Science department at John Abbott College.
