@@ -46,7 +46,7 @@ from common.iot import IOTDeviceClient
 # ---------------------------------------------------------------------------
 # Sensor & actuator imports
 # ---------------------------------------------------------------------------
-from climate_subsystem.devices.aht20 import (  # type: ignore
+from climate_subsystem.devices.aht20 import (  
     MockGroveTemperatureHumidityAHT20,
     TemperatureSensor,
     HumiditySensor,
@@ -56,10 +56,6 @@ from climate_subsystem.devices.sound_detector import (
     SoundDetectorSensor,
 )
 from climate_subsystem.devices.fan import FanActuator
-
-# ---------------------------------------------------------------------------
-# Light-weight interface mock
-# ---------------------------------------------------------------------------
 
 
 class MockInterface(Interface):
@@ -73,23 +69,21 @@ class MockInterface(Interface):
     def __init__(self) -> None:
         self._callbacks: dict[str, Any] = {}
 
-    # ----- Interface API -----
-    def register_callback(self, name: str, func):  # noqa: D401, ANN001
+    def register_callback(self, name: str, func):  
         self._callbacks[name] = func
 
-    async def event_loop(self):  # noqa: D401
+    async def event_loop(self):  
         """
         Forever loop that waits for self.mock_event() and forwards the result to
         the registered 'control_actuator' callback.  In tests self.mock_event()
         is monkey-patched to deterministic AsyncMock objects.
         """
         while True:
-            event = await self.mock_event()  # type: ignore[attr-defined]
+            event = await self.mock_event()  
             if "control_actuator" in self._callbacks:
                 self._callbacks["control_actuator"](event)
-
-    # ----- to be monkey-patched inside tests -----
-    async def mock_event(self):  # pragma: no cover
+-
+    async def mock_event(self):  
         """Will get replaced with AsyncMock in individual tests."""
         await asyncio.sleep(0.1)
         return {}
@@ -98,7 +92,7 @@ class MockInterface(Interface):
 class MockIOTDeviceClient(IOTDeviceClient):
     """Dummy IoT client that simply ignores telemetry."""
 
-    async def send_readings(self, readings):  # noqa: D401, ANN001
+    async def send_readings(self, readings): 
         return
 
 
