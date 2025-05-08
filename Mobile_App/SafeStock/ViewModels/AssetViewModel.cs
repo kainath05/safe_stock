@@ -20,7 +20,7 @@ namespace SafeStock.ViewModels
     public class AssetViewModel : INotifyPropertyChanged
     {
         private readonly FirebaseService _firebaseService;
-        private readonly string _userRole;
+        private readonly IoTHubService _iotHubService;
 
         /// <summary>
         /// A collection of all available assets loaded from the repository.
@@ -31,15 +31,52 @@ namespace SafeStock.ViewModels
         public event EventHandler<string>? UnknownErrorOccurred;
 
         /// <summary>
-        /// constructor to use the firebase for assets and loads the assets from the database.
+        /// 
         /// </summary>
-        /// <param name="firebaseService">Uses firebase service to do CRUD operations.</param>
-        public AssetViewModel(FirebaseService firebaseService)
+        /// <param name="firebaseService"></param>
+        /// <param name="iotHubService"></param>
+        public AssetViewModel(FirebaseService firebaseService, IoTHubService iotHubService)
         {
             _firebaseService = firebaseService;
-            _userRole = _firebaseService.CurrentUser?.Role ?? "unknown";
+            _iotHubService = iotHubService;
+
+            _iotHubService.OnSensorUpdate += HandleSensorUpdate;
+            iotHubService.OnGpsUpdate += HandleGpsUpdate;
+
             LoadAssets();
+
+            iotHubService.StartListeningAsync(CancellationToken.None);
         }
+
+
+        private void HandleSensorUpdate(string measurement, bool value)
+        {
+            if (SelectedAsset == null) return;
+
+            if (measurement == "MOVEMENT")
+            {
+                SelectedAsset.MovementDetected = value;
+            }
+
+            SelectedAsset.LastTracked = DateTime.Now;
+
+            OnPropertyChanged(nameof(SelectedAsset));
+            OnPropertyChanged(nameof(SelectedAssetStatus));
+        }
+
+        private void HandleGpsUpdate(double latitude, double longitude)
+        {
+            if (SelectedAsset == null) return;
+
+            SelectedAsset.Latitude = latitude;
+            SelectedAsset.Longitude = longitude;
+            SelectedAsset.LastTracked = DateTime.Now;
+
+            OnPropertyChanged(nameof(SelectedAsset));
+            OnPropertyChanged(nameof(SelectedAssetStatus));
+        }
+
+
 
         /// <summary>
         /// Loads assets asynchronously from Firebase and adds them to the Assets collection.
@@ -121,13 +158,6 @@ namespace SafeStock.ViewModels
         /// <returns>A task representing the asynchronous operation.</returns>
         public async Task AddNewAssetAsync(Asset newAsset)
         {
-            if (_userRole != "manager")
-            {
-                UnknownErrorOccurred?.Invoke(this, "You do not have permission to add assets.");
-                return;
-            }
-
-
             try
             {
                 await _firebaseService.AddOrUpdateAssetAsync(newAsset);

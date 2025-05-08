@@ -11,6 +11,7 @@ namespace SafeStock.Services
         private EventHubConsumerClient _consumer;
 
         public event Action<string, bool>? OnSensorUpdate;
+        public event Action<double, double>? OnGpsUpdate;
 
         /// <summary>
         /// Initializes the IoTHubService with the provided settings.
@@ -27,7 +28,7 @@ namespace SafeStock.Services
 
         /// <summary>
         /// Starts listening for events from the Azure Event Hub.
-        /// Processes the incoming events and triggers the OnSensorUpdate event when relevant data is received.
+        /// Processes the incoming events and triggers the events when relevant data is received.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to allow for the operation to be canceled.</param>
         /// <returns>A task that represents the asynchronous operation.</returns>
@@ -39,19 +40,36 @@ namespace SafeStock.Services
 
                 if (_settings.DeviceIds.Contains(deviceId))
                 {
-                    var payload = Encoding.UTF8.GetString(partitionEvent.Data.Body.ToArray()); //convert the event payload to a UTF-8 string.
-
+                    var payload = Encoding.UTF8.GetString(partitionEvent.Data.Body.ToArray());
                     var json = JsonDocument.Parse(payload);
-                    var measurement = json.RootElement.GetProperty("measurement").GetProperty("name").GetString();
-                    var value = json.RootElement.GetProperty("value").GetString();
 
-                    bool parsed = bool.TryParse(value, out bool boolValue);
-                    if (parsed && measurement != null)
+                    var measurement = json.RootElement.GetProperty("measurement").GetProperty("name").GetString();
+
+                    if (measurement == "GPS" && json.RootElement.GetProperty("value").ValueKind == JsonValueKind.Array)
                     {
-                        OnSensorUpdate?.Invoke(measurement, boolValue);
+                        var coords = json.RootElement.GetProperty("value");
+                        if (coords.GetArrayLength() == 2)
+                        {
+                            double lat = coords[0].GetDouble();
+                            double lon = coords[1].GetDouble();
+                            OnGpsUpdate?.Invoke(lat, lon);
+                            await Task.Delay(2000, cancellationToken);
+                        }
+                    }
+                    else
+                    {
+                        // fallback: motion, door, etc.
+                        var valueStr = json.RootElement.GetProperty("value").GetString();
+                        if (bool.TryParse(valueStr, out bool boolValue))
+                        {
+                            OnSensorUpdate?.Invoke(measurement, boolValue);
+                            await Task.Delay(500, cancellationToken);
+                        }
                     }
                 }
             }
+
         }
     }
 }
+

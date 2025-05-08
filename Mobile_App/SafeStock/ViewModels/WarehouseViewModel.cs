@@ -31,6 +31,8 @@ namespace SafeStock.ViewModels
             LoadAssets();
 
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
+
+            iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
         /// <summary>

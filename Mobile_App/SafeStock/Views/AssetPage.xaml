@@ -36,6 +36,10 @@
                 </StackLayout>
             </Frame>
 
+            <Label Text="{Binding SelectedAsset.Latitude, StringFormat='Latitude: {0:F6}'}" TextColor="White"/>
+            <Label Text="{Binding SelectedAsset.Longitude, StringFormat='Longitude: {0:F6}'}" TextColor="White"/>
+
+
             <Frame BackgroundColor="#45462A"
                    Padding="15"
                    CornerRadius="10">

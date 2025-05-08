@@ -15,8 +15,8 @@ namespace SafeStock
             MainPage = new NavigationPage(new Views.LoginPage());
             ApplyTheme();
 
-            //Start listening for sensor updates
-            _ioTHubService.StartListeningAsync(CancellationToken.None);
+            ////Start listening for sensor updates
+            //_ioTHubService.StartListeningAsync(CancellationToken.None);
         }
 
         private void ApplyTheme()

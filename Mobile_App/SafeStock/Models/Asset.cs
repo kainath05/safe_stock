@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Runtime.CompilerServices;
 
 namespace SafeStock.Models
 {
@@ -11,35 +13,58 @@ namespace SafeStock.Models
     /// Represents a physical asset being tracked in the warehouse.
     /// Contains geolocation, movement, and geofence data.
     /// </summary>
-    public class Asset
+    public class Asset : INotifyPropertyChanged
     {
         [Key]
         public int AssetId { get; set; }
 
         [Required]
         public required string AssetName { get; set; }
+        private double _latitude;
+        public double Latitude
+        {
+            get => _latitude;
+            set { _latitude = value; OnPropertyChanged(); }
+        }
 
-        [Required]
-        public double Latitude { get; set; }
+        private double _longitude;
+        public double Longitude
+        {
+            get => _longitude;
+            set { _longitude = value; OnPropertyChanged(); }
+        }
 
-        [Required]
-        public double Longitude { get; set; }
 
 
         /// <summary>
         /// Indicates whether the asset is currently within the defined geofence.
         /// </summary>
-        public bool IsWithinGeofence { get; set; }
+        private bool _isWithinGeofence;
+        public bool IsWithinGeofence
+        {
+            get => _isWithinGeofence;
+            set { _isWithinGeofence = value; OnPropertyChanged(); OnPropertyChanged(nameof(Status)); }
+        }
 
         /// <summary>
         /// Indicates whether the asset has had any recent movement.
         /// </summary>
-        public bool MovementDetected { get; set; }
+        private bool _movementDetected;
+        public bool MovementDetected
+        {
+            get => _movementDetected;
+            set { _movementDetected = value; OnPropertyChanged(); OnPropertyChanged(nameof(Status)); }
+        }
 
         /// <summary>
         /// The last time the asset's data was updated.
         /// </summary>
-        public DateTime LastTracked { get; set; }
+        private DateTime _lastTracked;
+        public DateTime LastTracked
+        {
+            get => _lastTracked;
+            set { _lastTracked = value; OnPropertyChanged(); }
+        }
 
 
         /// <summary>
@@ -50,21 +75,23 @@ namespace SafeStock.Models
         /// <summary>
         /// The radius (in meters) of the geofenced area assigned to this asset.
         /// </summary>
-        public double GeoFenceRadius { get; set; } = 50.0;
+        private double _geoFenceRadius = 50.0;
+        public double GeoFenceRadius
+        {
+            get => _geoFenceRadius;
+            set { _geoFenceRadius = value; OnPropertyChanged(); }
+        }
 
 
         /// <summary>
         /// Returns a human-readable status based on geofence and movement detection.
         /// </summary>
-        public string Status
-        {
-            get
-            {
-                if (!IsWithinGeofence) return "Out of Geofenced area";
-                if (MovementDetected) return "Movement Detected";
-                return "Secure within the Geofenced area";
-            }
-        }
+        public string Status =>
+           !IsWithinGeofence ? "Out of Geofenced area" :
+           MovementDetected ? "Movement Detected" :
+           "Secure within the Geofenced area";
+
+        public string? DeviceId { get; set; } // Match with Azure IoT Hub device ID
 
 
 
@@ -98,6 +125,12 @@ namespace SafeStock.Models
             MovementDetected = movementDetected;
             IsWithinGeofence = isWithinGeofence;
             LastTracked = DateTime.Now;
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string? name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }
