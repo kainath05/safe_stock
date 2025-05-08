@@ -53,13 +53,6 @@ from climate_subsystem.iot.azure_device_client import AzureDeviceClient
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
-# https://www.gnu.org/licenses/gpl-3.0.html#howto
-LICENSE_NOTICE = """
-climate_subsystem: Copyright (C) 2025 michaelhaaf
-This program comes with ABSOLUTELY NO WARRANTY.
-This is free software, and you are welcome to redistribute it
-under certain conditions; for details see LICENSE packaged with source code.
-"""
 
 def main() -> None:
     """Routine for running climate subsystem from CLI."""
@@ -97,7 +90,7 @@ def main() -> None:
         print(LICENSE_NOTICE)
         asyncio.run(system.loop())
     except StopAsyncIteration as e:
-        logger.error(e)  # noqa: TRY400
+        logger.error(e)  
 
 if __name__ == "__main__":
     with contextlib.suppress(KeyboardInterrupt):

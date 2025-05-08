@@ -38,15 +38,11 @@ def test_read_sensor_returns_string_value_and_correct_measurement():
 
     reading: Reading = sensor.read_sensor()
 
-    # 1) ensure we always get a Reading instance
     assert isinstance(reading, Reading)
 
-    # 2) value is *string* (see sensor implementation)
     assert isinstance(reading.value, str)
 
-    # 3) measurement matches the sensor's own Measurement enum entry
     assert reading.measurement == sensor.measurement
 
-    # 4) sanity-check that the numeric content is within ADC range
     numeric_value = int(reading.value)
     assert 0 <= numeric_value <= 1023
