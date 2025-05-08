@@ -25,7 +25,7 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 from common.devices.actuator import Action, Command
-from example_system.devices.fan import FanActuator
+from asset_subsystem.devices.fan import FanActuator
 
 
 def test_control_actuator_return_true_off_to_on(fan_actuator: FanActuator):

@@ -1,15 +1,13 @@
-# File: tests/example_system/conftest.py
-# Project: final-project-upstream
-# Creation date: 29 Apr 2025
-# Author: michaelhaaf <michael.haaf@gmail.com>
-# Modified By: N/A
-# Changes made: N/A
+# File: tests/asset_subsystem/unit/conftest.py
+# Project: final-project-kab-innovations
+# Creation date: 05 May 2025
+# Author: braydenfournier
 # -----
 # This software is intended for educational use by students and teachers in the
 # the Computer Science department at John Abbott College.
 # See the license disclaimer below and the project LICENSE file for more information.
 # -----
-# Copyright (C) 2025 michaelhaaf
+# Copyright (C) 2025 braydenfournier
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,75 +22,65 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+import sys
+from unittest.mock import MagicMock
 import pytest
-from gpiozero import OutputDevice
-from gpiozero.pins.mock import MockFactory
-from grove.grove_temperature_humidity_aht20 import GroveTemperatureHumidityAHT20
 
+# Mock GPIO-related modules
+class MockGPIO:
+    IN = 1
+    OUT = 0
+
+sys.modules["RPi"] = MagicMock()
+sys.modules["RPi.GPIO"] = MockGPIO()
+sys.modules["grove"] = MagicMock()
+sys.modules["grove.gpio"] = MagicMock()
+sys.modules["gpiozero"] = MagicMock()
+sys.modules["gpiozero.pins.mock"] = MagicMock()
+
+
+# Now safe to import device modules
+from common.devices.sensor import Sensor
 from common.devices.actuator import Actuator
 from common.devices.device_controller import DeviceController
-from common.devices.sensor import Sensor
-from example_system.devices.aht20 import (
-    HumiditySensor,
-    MockGroveTemperatureHumidityAHT20,
-    TemperatureSensor,
-)
-from example_system.devices.fan import FanActuator
 
+from asset_subsystem.devices.AccelerometerSensor import MockAccelerometerSensor
+from asset_subsystem.devices.gps_sensor import MockGPSSensor
+from asset_subsystem.devices.buzzer import MockBuzzer, BuzzerActuator
+from common.devices.actuator import Action
 
-@pytest.fixture
-def mock_aht20() -> GroveTemperatureHumidityAHT20:
-    """Fixture mocking a GroveTemperatureHumidityAHT20 device connected to i2c bus 4 of the reTerminal."""
-    return MockGroveTemperatureHumidityAHT20(address=0x38, bus=4)
 
 
 @pytest.fixture
-def mock_fan() -> OutputDevice:
-    """Fixture mocking a Fan connected to GPIO 16 on the grove base hat."""
-    return OutputDevice(pin=16, pin_factory=MockFactory())
+def mock_accelerometer() -> Sensor:
+    return MockAccelerometerSensor()
 
 
 @pytest.fixture
-def temperature_sensor(mock_aht20: GroveTemperatureHumidityAHT20) -> TemperatureSensor:
-    """Fixture sensor for the TEMPERATURE measurement."""
-    device = mock_aht20
-    return TemperatureSensor(device=device)
+def mock_gps() -> Sensor:
+    return MockGPSSensor()
 
 
 @pytest.fixture
-def humidity_sensor(mock_aht20: GroveTemperatureHumidityAHT20) -> HumiditySensor:
-    """Fixture sensor for the HUMIDITY measurement."""
-    device = mock_aht20
-    return HumiditySensor(device=device)
+def mock_buzzer() -> MockBuzzer:
+    return MockBuzzer()
 
 
 @pytest.fixture
-def fan_actuator(mock_fan: OutputDevice) -> FanActuator:
-    """Fixture actuator for the FAN_TOGGLE action."""
-    fan = mock_fan
-    return FanActuator(device=fan)
+def buzzer_actuator(mock_buzzer) -> BuzzerActuator:
+    return BuzzerActuator(device=mock_buzzer)
 
 
 @pytest.fixture
-def all_actuators(
-    fan_actuator: FanActuator,
-) -> list[Actuator]:
-    """A list of all available actuator fixtures."""
-    return [fan_actuator]
+def all_test_sensors(mock_accelerometer, mock_gps) -> list[Sensor]:
+    return [mock_accelerometer, mock_gps]
 
 
 @pytest.fixture
-def all_sensors(
-    temperature_sensor: TemperatureSensor,
-    humidity_sensor: HumiditySensor,
-) -> list[Sensor]:
-    """A list of all available sensor fixtures."""
-    return [temperature_sensor, humidity_sensor]
+def all_test_actuators(buzzer_actuator) -> list[Actuator]:
+    return [buzzer_actuator]
 
 
 @pytest.fixture
-def device_controller(
-    all_actuators: list[Actuator], all_sensors: list[Sensor]
-) -> DeviceController:
-    """Fixture DeviceController instantiated with all available actuators and sensors."""
-    return DeviceController(actuators=all_actuators, sensors=all_sensors)
+def device_controller(all_test_actuators, all_test_sensors) -> DeviceController:
+    return DeviceController(actuators=all_test_actuators, sensors=all_test_sensors)

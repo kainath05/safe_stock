@@ -46,6 +46,10 @@ class Measurement(dict, Enum):
     TEMPERATURE = {"unit": "°C", "description": "temperature in degrees celsius"}
     HUMIDITY = {"unit": "%RH", "description": "relative measurement of humidity"}
 
+    # Adding GPS measurement, and movement from the accelerometer
+    GPS = {"unit": "°", "description": "GPS latitude and longitude coordinates"}
+    MOVEMENT = {"unit": "bool", "description": "True if movement detected, else False"}
+
     def __init__(self, items: dict[str, str]) -> None:
         """Initialize the Measurement instance.
 

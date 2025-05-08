@@ -68,6 +68,8 @@ class Action(dict, Enum):
         "description": "Command to set the brightness of the LED",
     }
 
+    BUZZER_TOGGLE = {"min_value": 0, "max_value": 1, "description": "Toggle buzzer on or off"}
+
     def __init__(self, items: dict) -> None:
         """Initialize the Action instance.
 

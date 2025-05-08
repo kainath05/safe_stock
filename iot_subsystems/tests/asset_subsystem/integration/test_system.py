@@ -1,9 +1,9 @@
-# File: tests/example_system/integration/test_system.py
+# File: tests/security_subsystem/integration/test_system.py
 # Project: final-project-upstream
 # Creation date: 29 Apr 2025
 # Author: michaelhaaf <michael.haaf@gmail.com>
-# Modified By: N/A
-# Changes made: N/A
+# Modified By: Kainath Ahmed
+# Changes made: Kainath Ahmed
 # -----
 # This software is intended for educational use by students and teachers in the
 # the Computer Science department at John Abbott College.
@@ -24,23 +24,29 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-import asyncio
+# File: tests/asset_subsystem/integration/test_system.py
 
+import asyncio
 import pytest
 from asyncmock import AsyncMock
 from logot import Logot, logged
-
 from common.devices.device_controller import DeviceController
-from example_system.devices.fan import FanActuator
-from example_system.example_system import ExampleSystem
-from example_system.interfaces import ExampleSystemInterface, Interface
-from example_system.iot.azure_device_client import AzureDeviceClient
+from common.interfaces import Interface
+
+from asset_subsystem.system import System
+from asset_subsystem.devices.buzzer import BuzzerActuator
+from asset_subsystem.devices.gps_sensor import GPSSensor
+from asset_subsystem.devices.AccelerometerSensor import AccelerometerSensor
+from asset_subsystem.interfaces.system_interface import SystemInterface
+from asset_subsystem.iot.azure_device_client import AzureDeviceClient
 
 from .conftest import MockInterface, MockIOTDeviceClient
 
 
+# ──────────────────────────────── fixtures ──────────────────────────────── #
+
 @pytest.fixture
-def mock_interface() -> ExampleSystemInterface:
+def mock_interface() -> SystemInterface:
     return MockInterface()
 
 
@@ -54,73 +60,77 @@ def system(
     device_controller: DeviceController,
     mock_interface: Interface,
     mock_iot_device_client: AzureDeviceClient,
-) -> ExampleSystem:
-    return ExampleSystem(device_controller, mock_interface, mock_iot_device_client)
+) -> System:
+    return System(device_controller, mock_interface, mock_iot_device_client)
 
+
+# ───────────────────────── sensor-logging checks ───────────────────────── #
 
 @pytest.mark.asyncio
-async def test_loop_all_sensor_readings_logged_with_correct_units(
-    system: ExampleSystem, logot: Logot
-):
+async def test_gps_reading_logged(system: System, logot: Logot):
+    """GPS sensor should emit a log message that contains the string “GPS”."""
     system.telemetry_interval = 0.1
-    async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
-        await logot.await_for(logged.info("%s%f%sRH%s"), timeout=0.2)
-        await logot.await_for(logged.info("%s%f%s°C%s"), timeout=0.2)
-        test_task.cancel()
+    async with asyncio.TaskGroup() as tg:
+        task = tg.create_task(system.loop())
+        await logot.await_for(logged.info("GPS"), timeout=1.0)
+        task.cancel()
 
 
 @pytest.mark.asyncio
-async def test_loop_f1_press_turns_fan_on(
-    mocker, system: ExampleSystem, fan_actuator: FanActuator, logot: Logot
+async def test_movement_reading_logged(system: System, logot: Logot):
+    """Accelerometer sensor should emit a log message that contains “MOVEMENT”."""
+    system.telemetry_interval = 0.1
+    async with asyncio.TaskGroup() as tg:
+        task = tg.create_task(system.loop())
+        await logot.await_for(logged.info("MOVEMENT"), timeout=1.0)
+        task.cancel()
+
+
+# ──────────────────────────── buzzer controls ──────────────────────────── #
+
+@pytest.mark.asyncio
+async def test_f1_press_turns_buzzer_on(
+    mocker,
+    system: System,
+    buzzer_actuator: BuzzerActuator,
+    logot: Logot,
 ):
-    mock_key_press = {"value": 1, "key": "F1"}
     mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
+        MockInterface,
+        "mock_event",
+        AsyncMock(return_value={"value": 1, "key": "F1"}),
     )
-    fan_actuator.device.value = 0
-    async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
-        await logot.await_for(logged.info("%sFAN_TOGGLE%sON%s"))
-        test_task.cancel()
-    assert fan_actuator.device.value == 1
+    buzzer_actuator.device.off()  # ensure starting state
+
+    async with asyncio.TaskGroup() as tg:
+        task = tg.create_task(system.loop())
+        await logot.await_for(
+            logged.info("BUZZER_TOGGLE: TURNING DEVICE ON"), timeout=1.0
+        )
+        task.cancel()
+
+    assert buzzer_actuator.device.value == 1
 
 
 @pytest.mark.asyncio
-async def test_loop_f1_release_turns_fan_off(
-    mocker, system: ExampleSystem, fan_actuator: FanActuator, logot: Logot
+async def test_s_release_turns_buzzer_off(
+    mocker,
+    system: System,
+    buzzer_actuator: BuzzerActuator,
+    logot: Logot,
 ):
-    mock_key_release = {"value": 0, "key": "F1"}
     mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
+        MockInterface,
+        "mock_event",
+        AsyncMock(return_value={"value": 0, "key": "F1"}),
     )
-    fan_actuator.device.value = 1
-    async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
-        await logot.await_for(logged.info("%sFAN_TOGGLE%sOFF%s"))
-        test_task.cancel()
-    assert fan_actuator.device.value == 0
+    buzzer_actuator.device.on()  # ensure starting state
 
+    async with asyncio.TaskGroup() as tg:
+        task = tg.create_task(system.loop())
+        await logot.await_for(
+            logged.info("BUZZER_TOGGLE: TURNING DEVICE OFF"), timeout=1.0
+        )
+        task.cancel()
 
-@pytest.mark.asyncio
-async def test_loop_f2_press_gets_logged(mocker, system: ExampleSystem, logot: Logot):
-    mock_key_press = {"value": 1, "key": "F2"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
-    async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
-        await logot.await_for(logged.debug("F2 pressed"))
-        test_task.cancel()
-
-
-@pytest.mark.asyncio
-async def test_loop_f2_release_gets_logged(mocker, system: ExampleSystem, logot: Logot):
-    mock_key_release = {"value": 0, "key": "F2"}
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
-    async with asyncio.TaskGroup() as tasks:
-        test_task = tasks.create_task(system.loop())
-        await logot.await_for(logged.debug("F2 released"))
-        test_task.cancel()
+    assert buzzer_actuator.device.value == 0
