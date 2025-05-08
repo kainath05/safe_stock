@@ -6,6 +6,6 @@ This directory contains the individual subsystems for the project. Each subsyste
 
 - [Kainath Ahmed's Security Subsystem](src/security_subsystem/README.md) - Manages the security devices such as motion sensors, door sensors, and alarm actuators for the warehouse security system.
 - [Amaan Afzal's Climate Subsystem](src/climate_subsystem/README.md) - Details for Student 2’s specific IoT subsystem.
-- [Brayden Fournier's Asset Subsystem](src/asset_subsystem/README.md) - Details for Student 3’s specific IoT subsystem.
+- [Brayden Fournier's Asset Subsystem](src/asset_subsystem/README.md) - Manages the asset devices such as the accelerometer, gps sensor and buzzer for the asset tracking.
 
 **IOT HUB:** `lab6`

@@ -1,3 +1,4 @@
+[project]
 name = "final-project-safestock"
 version = "0.1.0"
 description = "SafeStock: Smart Warehouse & Inventory Management System"
@@ -16,7 +17,7 @@ dependencies = [
     "lgpio; sys_platform == 'linux'",
     "evdev; sys_platform == 'linux'",
     "Seeed-grove.py @ git+https://github.com/Seeed-Studio/grove.py.git",
-    "seeed-python-rpi @ git+https://github.com/Seeed-Studio/Seeed_Python_RPi.git; sys_platform == 'linux",
+    "seeed-python-rpi @ git+https://github.com/Seeed-Studio/Seeed_Python_RPi.git",
     "seeed-python-reterminal; sys_platform == 'linux'",
     "mock==5.2.0",
     "gpiod; sys_platform == 'linux'"
