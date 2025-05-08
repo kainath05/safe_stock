@@ -39,14 +39,14 @@ from gpiozero import OutputDevice
 from gpiozero.pins.mock import MockFactory
 
 from common.devices.device_controller import DeviceController
-from common.devices.sensor import Measurement, Sensor
+from common.devices.sensor import Sensor
 from common.interfaces import Interface
 from common.iot import IOTDeviceClient
 
 # ---------------------------------------------------------------------------
 # Sensor & actuator imports
 # ---------------------------------------------------------------------------
-from climate_subsystem.devices.aht20 import (  
+from climate_subsystem.devices.aht20 import (
     MockGroveTemperatureHumidityAHT20,
     TemperatureSensor,
     HumiditySensor,
@@ -69,21 +69,21 @@ class MockInterface(Interface):
     def __init__(self) -> None:
         self._callbacks: dict[str, Any] = {}
 
-    def register_callback(self, name: str, func):  
+    def register_callback(self, name: str, func):
         self._callbacks[name] = func
 
-    async def event_loop(self):  
+    async def event_loop(self):
         """
         Forever loop that waits for self.mock_event() and forwards the result to
         the registered 'control_actuator' callback.  In tests self.mock_event()
         is monkey-patched to deterministic AsyncMock objects.
         """
         while True:
-            event = await self.mock_event()  
+            event = await self.mock_event()
             if "control_actuator" in self._callbacks:
                 self._callbacks["control_actuator"](event)
 
-    async def mock_event(self):  
+    async def mock_event(self):
         """Will get replaced with AsyncMock in individual tests."""
         await asyncio.sleep(0.1)
         return {}
@@ -92,7 +92,7 @@ class MockInterface(Interface):
 class MockIOTDeviceClient(IOTDeviceClient):
     """Dummy IoT client that simply ignores telemetry."""
 
-    async def send_readings(self, readings): 
+    async def send_readings(self, readings):
         return
 
 
@@ -162,8 +162,6 @@ def all_sensors(
 
 
 @pytest.fixture
-def device_controller(
-    all_sensors: list[Sensor], fan_actuator: FanActuator
-) -> DeviceController:
+def device_controller(all_sensors: list[Sensor], fan_actuator: FanActuator) -> DeviceController:
     """DeviceController containing every sensor and the single fan actuator."""
     return DeviceController(sensors=all_sensors, actuators=[fan_actuator])

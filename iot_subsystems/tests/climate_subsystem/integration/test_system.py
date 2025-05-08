@@ -25,7 +25,6 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
-
 from __future__ import annotations
 
 import asyncio
@@ -47,6 +46,7 @@ from .conftest import MockInterface, MockIOTDeviceClient
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def mock_interface() -> Interface:
@@ -72,10 +72,9 @@ def system(
 # Tests
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.asyncio
-async def test_loop_all_sensor_readings_logged_with_correct_units(
-    system: System, logot: Logot
-):
+async def test_loop_all_sensor_readings_logged_with_correct_units(system: System, logot: Logot):
     """
     The system should log both humidity (RH) and temperature (°C) readings
     within two telemetry intervals.
@@ -91,14 +90,10 @@ async def test_loop_all_sensor_readings_logged_with_correct_units(
 
 
 @pytest.mark.asyncio
-async def test_loop_f1_press_turns_fan_on(
-    mocker, system: System, fan_actuator: FanActuator, logot: Logot
-):
+async def test_loop_f1_press_turns_fan_on(mocker, system: System, fan_actuator: FanActuator, logot: Logot):
     mock_key_press = {"value": 1, "key": "F1"}  # Interface event payload
 
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_press))
 
     fan_actuator.device.value = 0  # Ensure fan is initially off
     async with asyncio.TaskGroup() as tasks:
@@ -110,14 +105,10 @@ async def test_loop_f1_press_turns_fan_on(
 
 
 @pytest.mark.asyncio
-async def test_loop_f1_release_turns_fan_off(
-    mocker, system: System, fan_actuator: FanActuator, logot: Logot
-):
+async def test_loop_f1_release_turns_fan_off(mocker, system: System, fan_actuator: FanActuator, logot: Logot):
     mock_key_release = {"value": 0, "key": "F1"}
 
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_release))
 
     fan_actuator.device.value = 1  # Fan starts ON
     async with asyncio.TaskGroup() as tasks:
@@ -132,9 +123,7 @@ async def test_loop_f1_release_turns_fan_off(
 async def test_loop_f2_press_gets_logged(mocker, system: System, logot: Logot):
     mock_key_press = {"value": 1, "key": "F2"}
 
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_press)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_press))
 
     async with asyncio.TaskGroup() as tasks:
         running = tasks.create_task(system.loop())
@@ -146,9 +135,7 @@ async def test_loop_f2_press_gets_logged(mocker, system: System, logot: Logot):
 async def test_loop_f2_release_gets_logged(mocker, system: System, logot: Logot):
     mock_key_release = {"value": 0, "key": "F2"}
 
-    mocker.patch.object(
-        MockInterface, "mock_event", AsyncMock(return_value=mock_key_release)
-    )
+    mocker.patch.object(MockInterface, "mock_event", AsyncMock(return_value=mock_key_release))
 
     async with asyncio.TaskGroup() as tasks:
         running = tasks.create_task(system.loop())

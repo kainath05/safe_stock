@@ -33,6 +33,7 @@ from common.interfaces.reterminal import ReterminalInterface
 
 logger = logging.getLogger(__name__)
 
+
 class SystemInterface(Interface):
     """Common logic for all example_system interfaces."""
 
@@ -74,8 +75,10 @@ class SystemInterface(Interface):
         else:
             logger.debug(f"{key} released")
 
+
 class SystemReterminalInterface(SystemInterface, ReterminalInterface):
     """Reterminal button-listener interface for the example_system reterminal."""
+
 
 class SystemKeyboardInterface(SystemInterface, KeyboardInterface):
     """Keyboard button-listener interface for the example_system in development."""
