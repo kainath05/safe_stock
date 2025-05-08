@@ -19,11 +19,10 @@
 
 | Device | Status | Issue-tracker Link |
 |--------|--------|--------------------|
-| GPS Sensor | ✅ Implemented | [#101](https://github.com/your-org/your-repo/issues/101) |
-| Accelerometer | ✅ Implemented | [#102](https://github.com/your-org/your-repo/issues/102) |
+| GPS Sensor | ⚠️ Mock only / not production | [#101](https://github.com/your-org/your-repo/issues/101) |
+| Accelerometer | ⚠️ Mock only / not production | [#102](https://github.com/your-org/your-repo/issues/102) |
 | Buzzer Actuator | ✅ Implemented | [#103](https://github.com/your-org/your-repo/issues/103) |
 | **Azure IoT Hub integration** | ✅ Implemented | [#104](https://github.com/your-org/your-repo/issues/104) |
-
 
 
 ---
