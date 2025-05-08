@@ -82,7 +82,7 @@ class MockInterface(Interface):
             event = await self.mock_event()  
             if "control_actuator" in self._callbacks:
                 self._callbacks["control_actuator"](event)
--
+
     async def mock_event(self):  
         """Will get replaced with AsyncMock in individual tests."""
         await asyncio.sleep(0.1)
