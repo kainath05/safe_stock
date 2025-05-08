@@ -1,11 +1,12 @@
-[project]
-name = "final-project-kab-innovations"
+name = "final-project-safestock"
 version = "0.1.0"
 description = "SafeStock: Smart Warehouse & Inventory Management System"
 authors = [
     { name = "michaelhaaf", email = "michael.haaf@gmail.com" },
-    { name = "Kainath", email = "kainath_ahmed@hotmail.com" }
+    { name = "Kainath", email = "kainath_ahmed@hotmail.com" },
+     { name = "brayden", email = "braydenafournier@gmail.com" }
 ]
+
 dependencies = [
     "gpiozero==2.0.1",
     "python-dotenv==1.1.0",
@@ -28,6 +29,7 @@ license = "GPL-3.0-or-later"
 dev = [
     "pytest",
     "ruff",
+    "mypy",
     "pytest-asyncio",
     "pytest-mock",
     "asyncmock"

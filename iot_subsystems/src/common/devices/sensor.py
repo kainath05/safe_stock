@@ -51,6 +51,10 @@ class Measurement(dict, Enum):
         "description": "Magnetic reed switch door open/close status",
     }
 
+    # Adding GPS measurement, and movement from the accelerometer
+    GPS = {"unit": "°", "description": "GPS latitude and longitude coordinates"}
+    MOVEMENT = {"unit": "bool", "description": "True if movement detected, else False"}
+
     def __init__(self, items: dict[str, str]) -> None:
         """Initialize the Measurement instance.
 
