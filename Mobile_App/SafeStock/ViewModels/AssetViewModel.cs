@@ -45,7 +45,7 @@ namespace SafeStock.ViewModels
 
             LoadAssets();
 
-            iotHubService.StartListeningAsync(CancellationToken.None);
+            _iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
 

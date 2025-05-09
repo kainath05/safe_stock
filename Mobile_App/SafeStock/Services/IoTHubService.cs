@@ -54,10 +54,6 @@ namespace SafeStock.Services
             {
                 await _processor.StopProcessingAsync();
             }
-            catch
-            {
-
-            }
             finally
             {
                 // To prevent leaks, the handlers should be removed when processing is complete.
