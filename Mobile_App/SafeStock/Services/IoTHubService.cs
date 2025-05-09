@@ -17,6 +17,8 @@ namespace SafeStock.Services
 
         public event Action<string, bool>? OnSensorUpdate;
         public event Action<double, double>? OnGpsUpdate;
+        public event Action<string, double>? OnClimateUpdate;
+        public event Action<string, int>? OnLoudnessUpdate;
 
         public IoTHubService(Settings settings)
         {
@@ -83,6 +85,23 @@ namespace SafeStock.Services
                         OnGpsUpdate?.Invoke(lat, lon);
                     }
                 }
+                else if (measurement == "TEMPERATURE" || measurement == "HUMIDITY")
+                {
+                    var valueStr = json.RootElement.GetProperty("value").GetDouble();
+                    OnClimateUpdate?.Invoke(measurement, valueStr);
+                }
+                else if (measurement == "LOUDNESS")
+                {
+                    var valueStr = json.RootElement.GetProperty("value").GetString();
+                    if (int.TryParse(valueStr, out int parsedInt))
+                    {
+                        OnLoudnessUpdate?.Invoke(measurement, parsedInt);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Unsupported value format for measurement: {measurement}");
+                    }
+                }
                 else
                 {
                     try
@@ -93,7 +112,6 @@ namespace SafeStock.Services
                     }
                     catch (InvalidOperationException)
                     {
-                        // If not boolean, try parsing as a string
                         var valueStr = json.RootElement.GetProperty("value").GetString();
                         if (bool.TryParse(valueStr, out bool parsedBool))
                         {

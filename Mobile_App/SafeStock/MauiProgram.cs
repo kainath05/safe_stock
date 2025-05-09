@@ -42,6 +42,8 @@ namespace SafeStock
             builder.Services.AddSingleton<WarehouseViewModel>();
             builder.Services.AddSingleton<WarehousePage>();
             builder.Services.AddSingleton<DashboardPage>();
+            builder.Services.AddSingleton<ClimateViewModel>();
+            builder.Services.AddSingleton<ClimatePage>();
 
 
             return builder.Build();

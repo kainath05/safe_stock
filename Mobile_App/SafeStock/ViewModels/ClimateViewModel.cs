@@ -2,6 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using SafeStock.Models;
+using SafeStock.Services;
 
 namespace SafeStock.ViewModels
 {
@@ -21,6 +22,8 @@ namespace SafeStock.ViewModels
         public double Humidity => _climateData.Humidity;
         public bool FanStatus => _climateData.FanStatus;
 
+        public bool NoiseDetected => _climateData.NoiseDetected;
+
         private double _temperatureThreshold;
         public double TemperatureThreshold
         {
@@ -38,36 +41,44 @@ namespace SafeStock.ViewModels
             }
         }
 
-        private bool _noiseDetected;
-        public bool NoiseDetected
-        {
-            get => _noiseDetected;
-            set
-            {
-                if (_noiseDetected != value)
-                {
-                    _noiseDetected = value;
-                    _climateData.UpdateClimateData(_climateData.Temperature, _climateData.Humidity, _climateData.NoiseDetected);
-                    OnPropertyChanged();
-                    if (_noiseDetected)
-                    {
-                        ShowNoiseAlertCommand.Execute(null);
-                    }
-                }
-            }
-        }
         public ICommand ShowNoiseAlertCommand { get; }
 
         /// <summary>
         /// Constructor to use the model data
         /// </summary>
         /// <param name="climateData">Model data to use</param>
-        public ClimateViewModel(ClimateData climateData)
+        public ClimateViewModel(ClimateData climateData, IoTHubService iotHubService)
         {
             _climateData = climateData;
             _temperatureThreshold = climateData.TemperatureThreshold;
-            _noiseDetected = climateData.NoiseDetected;
             ShowNoiseAlertCommand = new Command(ShowNoiseAlert);
+            iotHubService.OnClimateUpdate += HandleClimateUpdate;
+            iotHubService.OnLoudnessUpdate += HandleLoudnessUpdate;
+            iotHubService.StartListeningAsync(CancellationToken.None);
+        }
+
+        private void HandleClimateUpdate(string measurement, double value)
+        {
+            if (measurement == "HUMIDITY")
+            {
+                _climateData.Humidity = value;
+                OnPropertyChanged(nameof(Humidity));
+            }
+            else if (measurement == "TEMPERATURE")
+            {
+                _climateData.Temperature = value;
+                OnPropertyChanged(nameof(Temperature));
+            }
+
+            _climateData.FanStatus = _climateData.Temperature > _climateData.TemperatureThreshold;
+            OnPropertyChanged(nameof(FanStatus));
+        }
+
+        private void HandleLoudnessUpdate(string measurement, int value)
+        {
+            bool isNoiseDetected = value > 50;
+            _climateData.NoiseDetected = isNoiseDetected;
+            OnPropertyChanged(nameof(NoiseDetected));
         }
 
         /// <summary>
