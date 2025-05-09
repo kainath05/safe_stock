@@ -9,6 +9,9 @@ class MockGPIO:
     OUT = 0
 
 
+mock_grove_module = MagicMock()
+sys.modules["grove"] = mock_grove_module
+sys.modules["grove.grove_mini_pir_motion_sensor"] = MagicMock()
 sys.modules["RPi"] = MagicMock()
 sys.modules["RPi.GPIO"] = MockGPIO()
 with patch("grove.gpio.GPIO", new=MockGPIO):

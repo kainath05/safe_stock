@@ -16,25 +16,9 @@ namespace SafeStock.ViewModels
     {
         private bool _isDarkMode;
         private bool _pushNotifications;
-        private string _userRole;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public List<string> Roles { get; } = new List<string> { "Warehouse Manager", "Security Officer" };
-
-        public string UserRole
-        {
-            get => _userRole;
-            set
-            {
-                if (_userRole != value)
-                {
-                    _userRole = value;
-                    OnPropertyChanged();
-                    SaveSettings();
-                }
-            }
-        }
 
         public bool IsDarkMode
         {
@@ -92,17 +76,6 @@ namespace SafeStock.ViewModels
             }
             OnPropertyChanged(nameof(IsDarkMode));
 
-            // Load and set the user role preference
-            if (Preferences.ContainsKey("UserRole"))
-            {
-                _userRole = Preferences.Get("UserRole", "Warehouse Manager");
-            }
-            else
-            {
-                _userRole = "Warehouse Manager";
-                Preferences.Set("UserRole", _userRole);
-            }
-            OnPropertyChanged(nameof(UserRole));
 
             // Load and set the push notifications preference
             if (Preferences.ContainsKey("PushNotifications"))
@@ -123,7 +96,6 @@ namespace SafeStock.ViewModels
         /// </summary>
         private void SaveSettings()
         {
-            Preferences.Set("UserRole", UserRole);
             Preferences.Set("IsDarkMode", IsDarkMode);
             Preferences.Set("PushNotifications", PushNotifications);
         }

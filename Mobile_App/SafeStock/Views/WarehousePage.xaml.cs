@@ -5,11 +5,22 @@ namespace SafeStock.Views;
 
 public partial class WarehousePage : ContentPage
 {
-    public WarehousePage()
+    public WarehousePage(WarehouseViewModel viewModel)
     {
         InitializeComponent();
+        BindingContext = viewModel;
 
-        var warehouses = WarehouseRepository.GetWarehouses();
-        BindingContext = new WarehouseViewModel(warehouses);
+        viewModel.DataLoadFailed += OnDataLoadFailed;
+        viewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
+    }
+
+    private void OnDataLoadFailed(object sender, string message)
+    {
+        DisplayAlert("Error", message, "OK");
+    }
+
+    private void OnUnknownErrorOccurred(object sender, string message)
+    {
+        DisplayAlert("Unknown Error", message, "OK");
     }
 }

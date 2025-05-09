@@ -1,8 +1,10 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using SafeStock.Models;
 using SafeStock.Repos;
+using SafeStock.Services;
 
 namespace SafeStock.ViewModels
 {
@@ -17,14 +19,115 @@ namespace SafeStock.ViewModels
     /// </summary>
     public class AssetViewModel : INotifyPropertyChanged
     {
+        private readonly IoTHubService _iotHubService;
+        private readonly AssetRepositoryService _assetRepositoryService;
 
         /// <summary>
         /// A collection of all available assets loaded from the repository.
         /// </summary>
-        public ObservableCollection<Asset> Assets { get; set; }
+        public ObservableCollection<Asset> Assets { get; set; } = new();
+
+        public event EventHandler<string>? DataLoadFailed;
+        public event EventHandler<string>? UnknownErrorOccurred;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AssetViewModel"/> class.
+        /// This constructor sets up the necessary services for asset management and IoT hub communication.
+        /// It also subscribes to the events for handling sensor and GPS updates from the IoT hub.
+        /// </summary>
+        /// <param name="assetRepositoryService">
+        /// The service responsible for managing assets in the repository (e.g., Firebase). 
+        /// This service is used for loading assets from and saving assets to the database.
+        /// </param>
+        /// <param name="iotHubService">
+        /// The service responsible for handling IoT hub events, such as receiving sensor and GPS updates from devices.
+        /// This service is used to monitor asset movement and location updates from IoT sensors.
+        /// </param>
+        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService)
+        {
+            _assetRepositoryService = assetRepositoryService;
+            _iotHubService = iotHubService;
+
+            _iotHubService.OnSensorUpdate += HandleSensorUpdate;
+            iotHubService.OnGpsUpdate += HandleGpsUpdate;
+
+            LoadAssets();
+            _iotHubService.StartListeningAsync(CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Handles incoming sensor updates from IoT devices, such as movement detection.
+        /// </summary>
+        /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
+        /// <param name="value">Boolean value representing the sensor state.</param>
+        private void HandleSensorUpdate(string measurement, bool value)
+        {
+            try
+            {
+                if (SelectedAsset == null) return;
+
+                if (measurement == "MOVEMENT")
+                {
+                    SelectedAsset.MovementDetected = value;
+                }
+
+                SelectedAsset.LastTracked = DateTime.Now;
+
+                OnPropertyChanged(nameof(SelectedAsset));
+                OnPropertyChanged(nameof(SelectedAssetStatus));
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling movement update: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Handles GPS updates for the selected asset, updating its location.
+        /// </summary>
+        /// <param name="latitude">Latitude of the asset's current location.</param>
+        /// <param name="longitude">Longitude of the asset's current location.</param>
+        private void HandleGpsUpdate(double latitude, double longitude)
+        {
+            try
+            {
+                if (SelectedAsset == null) return;
+
+                SelectedAsset.Latitude = latitude;
+                SelectedAsset.Longitude = longitude;
+                SelectedAsset.LastTracked = DateTime.Now;
+
+                OnPropertyChanged(nameof(SelectedAsset));
+                OnPropertyChanged(nameof(SelectedAssetStatus));
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling GPS update: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Loads assets asynchronously from Firebase and adds them to the Assets collection.
+        /// Sets the first asset as the selected asset if assets are found.
+        /// </summary>
+        private async void LoadAssets()
+        {
+            try
+            {
+                var assetsFromDb = await _assetRepositoryService.GetAssetsAsync();
+                foreach (var asset in assetsFromDb)
+                    Assets.Add(asset);
+
+                if (Assets.Count > 0)
+                    SelectedAsset = Assets[0];
+            }
+            catch (Exception ex)
+            {
+                DataLoadFailed?.Invoke(this, "Failed to load asset data. Please check your connection.");
+            }
+        }
 
         private Asset _selectedAsset;
-
 
         /// <summary>
         /// The currently selected asset shown in the UI.
@@ -48,34 +151,25 @@ namespace SafeStock.ViewModels
         public string SelectedAssetStatus => SelectedAsset != null ? SelectedAsset.Status : "Select an asset";
 
         /// <summary>
-        /// Gets or sets the geofence radius of the selected asset.
-        /// Updates dynamically when changed in the UI.
+        /// Adds a new asset to the Firebase and updates the Assets collection.
+        /// Sets the newly added asset as the selected asset.
         /// </summary>
-        public double GeoFenceRadius
+        /// <param name="newAsset">The new asset to be added.</param>
+        /// <returns>A task representing the asynchronous operation.</returns>
+        public async Task AddNewAssetAsync(Asset newAsset)
         {
-            get => SelectedAsset?.GeoFenceRadius ?? 50.0;
-            set
+            try
             {
-                if (SelectedAsset != null)
-                {
-                    SelectedAsset.GeoFenceRadius = value;
-                    OnPropertyChanged();
-                }
+                await _assetRepositoryService.AddOrUpdateAssetAsync(newAsset);
+                Assets.Add(newAsset);
+                SelectedAsset = newAsset;
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, "Could not add new asset. Please try again.");
             }
         }
 
-        /// <summary>
-        /// Initializes the ViewModel with mock asset data.
-        /// Selects the first asset by default.
-        /// </summary>
-        public AssetViewModel()
-        {
-            Assets = new ObservableCollection<Asset>(AssetRepository.GetAssets());
-            if (Assets.Count > 0)
-            {
-                SelectedAsset = Assets[0];
-            }
-        }
 
         public event PropertyChangedEventHandler PropertyChanged;
 

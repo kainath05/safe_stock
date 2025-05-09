@@ -18,6 +18,7 @@ Warehouses face significant challenges in tracking inventory, maintaining optima
    git clone https://github.com/yourrepo/SafeStock.git
 2. **Open Visual Studio and ensure you have .NET MAUI**
 3. setup hardware todo
+4. TESTING THE APP: **security@gmail.com** PASSWORD: security OR **manager@gmail.com** PASSWORD: manager
 
 
 Your team will continuously update this README as your project takes shape over the course of the semester.

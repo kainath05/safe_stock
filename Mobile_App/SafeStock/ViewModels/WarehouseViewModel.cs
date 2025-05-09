@@ -1,9 +1,10 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Windows.Input;
+using Firebase.Database;
 using SafeStock.Models;
-using SafeStock.Views;
+using SafeStock.Repos;
+using SafeStock.Services;
 
 namespace SafeStock.ViewModels
 {
@@ -13,26 +14,80 @@ namespace SafeStock.ViewModels
     //Description: View model to show data of warehouse 
     public class WarehouseViewModel : INotifyPropertyChanged
     {
+        private readonly WarehouseRepositoryService _warehouseRepositoryService;
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
 
+        public event EventHandler<string>? DataLoadFailed;
+        public event EventHandler<string>? UnknownErrorOccurred;
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="WarehouseViewModel"/> class.
+        /// Constructor for WarehouseViewModel.
+        /// Initializes the view model with the necessary services and loads the initial data.
         /// </summary>
-        /// <param name="warehouses">
-        /// A list of <see cref="Warehouse"/> objects to initialize the view model with.
-        /// </param>
-        public WarehouseViewModel(List<Warehouse> warehouses)
+        /// <param name="warehouseRepositoryService">Service responsible for interacting with Firebase for data retrieval.</param>
+        /// <param name="iotHubService">Service responsible for receiving sensor updates from IoT Hub.</param>
+        public WarehouseViewModel(WarehouseRepositoryService warehouseRepositoryService, IoTHubService iotHubService)
         {
-            if (warehouses != null)
+            _warehouseRepositoryService = warehouseRepositoryService;
+            LoadAssets();
+
+            iotHubService.OnSensorUpdate += HandleSensorUpdate;
+            iotHubService.StartListeningAsync(CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Handles sensor updates from the IoT Hub.
+        /// Updates the relevant warehouse based on sensor type and new value.
+        /// </summary>
+        /// <param name="sensorType">Type of sensor</param>
+        /// <param name="value">The new value of the sensor</param>
+        private void HandleSensorUpdate(string sensorType, bool value)
+        {
+            try
             {
-                foreach (var warehouse in warehouses)
+                var warehouse = Warehouses.FirstOrDefault();
+                if (warehouse != null)
+                {
+                    if (sensorType == "MOTION")
+                        warehouse.MotionSensorStatus = value;
+                    else if (sensorType == "DOOR")
+                        warehouse.DoorSensorStatus = value;
+
+                    warehouse.UpdateSecurityStatus(warehouse.DoorSensorStatus, warehouse.MotionSensorStatus);
+                    OnPropertyChanged(nameof(Warehouses));
+                }
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"An unknown error occurred: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Loads the list of warehouses from Firebase asynchronously.
+        /// Adds each warehouse to the ObservableCollection for the UI to display.
+        /// </summary>
+        private async void LoadAssets()
+        {
+            try
+            {
+                var fromDb = await _warehouseRepositoryService.GetWarehousesAsync();
+                foreach (var warehouse in fromDb)
                 {
                     Warehouses.Add(warehouse);
                 }
             }
+            catch (FirebaseException ex)
+            {
+                DataLoadFailed?.Invoke(this, $"Error loading warehouse data: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"An unknown error occurred: {ex.Message}");
+            }
         }
 
-public event PropertyChangedEventHandler? PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }

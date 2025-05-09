@@ -1,20 +1,27 @@
 using SafeStock.Repos;
+using SafeStock.Services;
 using SafeStock.ViewModels;
 
 namespace SafeStock.Views;
 
 public partial class DashboardPage : ContentPage
 {
-    public DashboardPage()
+    private readonly WarehouseViewModel _warehouseViewModel;
+    private readonly DashboardViewModel _dashboardViewModel;
+
+    public DashboardPage(WarehouseRepositoryService warehouseService, IoTHubService iotHubService)
     {
         InitializeComponent();
 
-        var warehouses = WarehouseRepository.GetWarehouses();
-        BindingContext = new DashboardViewModel(warehouses);
+        //this will listen to IoT sensor updates
+        _warehouseViewModel = new WarehouseViewModel(warehouseService, iotHubService);
+        _dashboardViewModel = new DashboardViewModel(_warehouseViewModel);
+        BindingContext = _dashboardViewModel;
+        _dashboardViewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
     }
 
-    private async void OnNavigateToWarehousePageClicked(object sender, EventArgs e)
+    private async void OnUnknownErrorOccurred(object? sender, string message)
     {
-        await Navigation.PushAsync(new WarehousePage());
+        await DisplayAlert("Error", message, "OK");
     }
 }
