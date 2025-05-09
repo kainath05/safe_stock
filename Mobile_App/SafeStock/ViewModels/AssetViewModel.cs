@@ -76,8 +76,6 @@ namespace SafeStock.ViewModels
             OnPropertyChanged(nameof(SelectedAssetStatus));
         }
 
-
-
         /// <summary>
         /// Loads assets asynchronously from Firebase and adds them to the Assets collection.
         /// Sets the first asset as the selected asset if assets are found.
@@ -98,17 +96,6 @@ namespace SafeStock.ViewModels
                 DataLoadFailed?.Invoke(this, "Failed to load asset data. Please check your connection.");
             }
         }
-
-        ///// <summary>
-        ///// Saves the selected asset asynchronously to Firebase. 
-        ///// If the selected asset is not null, it is added or updated in Firebase.
-        ///// </summary>
-        ///// <returns>A task representing the asynchronous operation.</returns>
-        //public async Task SaveSelectedAssetAsync()
-        //{
-        //    if (SelectedAsset != null)
-        //        await _firebaseService.AddOrUpdateAssetAsync(SelectedAsset);
-        //}
 
         private Asset _selectedAsset;
 
@@ -133,22 +120,6 @@ namespace SafeStock.ViewModels
         /// </summary>
         public string SelectedAssetStatus => SelectedAsset != null ? SelectedAsset.Status : "Select an asset";
 
-        /// <summary>
-        /// Gets or sets the geofence radius of the selected asset.
-        /// Updates dynamically when changed in the UI.
-        /// </summary>
-        public double GeoFenceRadius
-        {
-            get => SelectedAsset?.GeoFenceRadius ?? 50.0;
-            set
-            {
-                if (SelectedAsset != null)
-                {
-                    SelectedAsset.GeoFenceRadius = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
 
         /// <summary>
         /// Adds a new asset to the Firebase and updates the Assets collection.

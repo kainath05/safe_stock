@@ -28,7 +28,7 @@ namespace SafeStock.Services
             _processor = new EventProcessorClient(
                 blobClient,
                 _settings.ConsumerGroup,
-                _settings.EventHubsConnectionString // Removed EventHubName to prevent conflict
+                _settings.EventHubsConnectionString
             );
 
             _processor.ProcessEventAsync += ProcessEventHandler;
@@ -85,10 +85,24 @@ namespace SafeStock.Services
                 }
                 else
                 {
-                    var valueStr = json.RootElement.GetProperty("value").GetString();
-                    if (bool.TryParse(valueStr, out bool boolValue))
+                    try
                     {
+                        //attempt to read as boolean directly
+                        bool boolValue = json.RootElement.GetProperty("value").GetBoolean();
                         OnSensorUpdate?.Invoke(measurement, boolValue);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // If not boolean, try parsing as a string
+                        var valueStr = json.RootElement.GetProperty("value").GetString();
+                        if (bool.TryParse(valueStr, out bool parsedBool))
+                        {
+                            OnSensorUpdate?.Invoke(measurement, parsedBool);
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Unsupported value format for measurement: {measurement}");
+                        }
                     }
                 }
             }

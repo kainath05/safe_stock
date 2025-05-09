@@ -34,18 +34,6 @@ namespace SafeStock.Models
             set { _longitude = value; OnPropertyChanged(); }
         }
 
-
-
-        /// <summary>
-        /// Indicates whether the asset is currently within the defined geofence.
-        /// </summary>
-        private bool _isWithinGeofence;
-        public bool IsWithinGeofence
-        {
-            get => _isWithinGeofence;
-            set { _isWithinGeofence = value; OnPropertyChanged(); OnPropertyChanged(nameof(Status)); }
-        }
-
         /// <summary>
         /// Indicates whether the asset has had any recent movement.
         /// </summary>
@@ -72,58 +60,19 @@ namespace SafeStock.Models
         /// </summary>
         public int WarehouseId { get; set; }
 
-        /// <summary>
-        /// The radius (in meters) of the geofenced area assigned to this asset.
-        /// </summary>
-        private double _geoFenceRadius = 50.0;
-        public double GeoFenceRadius
-        {
-            get => _geoFenceRadius;
-            set { _geoFenceRadius = value; OnPropertyChanged(); }
-        }
-
 
         /// <summary>
         /// Returns a human-readable status based on geofence and movement detection.
         /// </summary>
         public string Status =>
-           !IsWithinGeofence ? "Out of Geofenced area" :
            MovementDetected ? "Movement Detected" :
-           "Secure within the Geofenced area";
-
-        public string? DeviceId { get; set; } // Match with Azure IoT Hub device ID
-
-
+           "Secure within the area";
 
         /// <summary>
         /// Initializes the asset with the current timestamp for tracking.
         /// </summary>
         public Asset()
         {
-            LastTracked = DateTime.Now;
-        }
-
-
-        /// <summary>
-        /// Updates the asset's GPS location, movement status, and geofence status.
-        /// Also updates the LastTracked timestamp.
-        /// </summary>
-        /// <param name="latitude">Latitude coordinate</param>
-        /// <param name="longitude">Longitude coordinate</param>
-        /// <param name="movementDetected">Whether movement was detected</param>
-        /// <param name="isWithinGeofence">Whether the asset is within geofence</param>
-        /// <exception cref="ArgumentException">Thrown when coordinates are invalid</exception>
-        public void UpdateLocation(double latitude, double longitude, bool movementDetected, bool isWithinGeofence)
-        {
-            if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
-            {
-                throw new ArgumentException("Invalid GPS coordinates.");
-            }
-
-            Latitude = latitude;
-            Longitude = longitude;
-            MovementDetected = movementDetected;
-            IsWithinGeofence = isWithinGeofence;
             LastTracked = DateTime.Now;
         }
 

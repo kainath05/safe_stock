@@ -39,7 +39,6 @@
             <Label Text="{Binding SelectedAsset.Latitude, StringFormat='Latitude: {0:F6}'}" TextColor="White"/>
             <Label Text="{Binding SelectedAsset.Longitude, StringFormat='Longitude: {0:F6}'}" TextColor="White"/>
 
-
             <Frame BackgroundColor="#45462A"
                    Padding="15"
                    CornerRadius="10">
@@ -50,25 +49,6 @@
                     <Label Text="{Binding SelectedAsset.LastTracked, StringFormat='{0:MM/dd/yyyy HH:mm}'}"
                            FontSize="16"
                            TextColor="White" />
-                </StackLayout>
-            </Frame>
-
-            <Frame BackgroundColor="#45462A"
-                   Padding="15"
-                   CornerRadius="10">
-                <StackLayout>
-                    <Label Text="Geofence Radius (meters):"
-                           FontSize="18"
-                           TextColor="#DC851F"/>
-                    <Slider Minimum="10"
-                            Maximum="500"
-                            Value="{Binding GeoFenceRadius}"
-                            MinimumTrackColor="#FFA737"
-                            MaximumTrackColor="#DC851F"/>
-                    <Label Text="{Binding GeoFenceRadius, StringFormat='{0:F0} meters'}"
-                           FontSize="16"
-                           TextColor="White"
-                           HorizontalOptions="Center"/>
                 </StackLayout>
             </Frame>
 
