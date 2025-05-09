@@ -16,5 +16,9 @@ namespace SafeStock.Config
         public string EventHubsConnectionString { get; set; }
         public string ConsumerGroup { get; set; }
         public List<string> DeviceIds { get; set; }
+        public string StorageConnectionString { get; set; }
+        public string BlobContainerName { get; set; }
+
+        public string EventHubName { get; set; }
     }
 }

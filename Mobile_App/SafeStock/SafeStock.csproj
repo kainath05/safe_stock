@@ -116,6 +116,10 @@
 		<EmbeddedResource Include="appsettings.json" />
 	</ItemGroup>
 
+	<PropertyGroup>
+		<NullabilityInfoContextSupport>true</NullabilityInfoContextSupport>
+	</PropertyGroup>
+
 	<ItemGroup>
 	  <Compile Update="SecurityShell.xaml.cs">
 	    <DependentUpon>SecurityShell.xaml</DependentUpon>
