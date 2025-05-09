@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 using SafeStock.Models;
 
@@ -15,35 +16,64 @@ namespace SafeStock.ViewModels
     /// </summary>
     public class DashboardViewModel : BindableObject
     {
-        public ObservableCollection<WarehouseSummary> WarehouseSummaries { get; set; }
+        private readonly WarehouseViewModel _warehouseViewModel;
+        private WarehouseSummary _warehouseSummary;
+
+        public WarehouseSummary WarehouseSummary
+        {
+            get => _warehouseSummary;
+            set
+            {
+                _warehouseSummary = value;
+                OnPropertyChanged();
+            }
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DashboardViewModel"/> class.
         /// </summary>
-        /// <param name="warehouses">
-        /// A list of <see cref="Warehouse"/> objects representing the warehouses.
-        /// </param>
-        /// <param name="climateData">
-        /// A list of <see cref="ClimateData"/> objects containing temperature information for each warehouse.
-        /// </param>
-        public DashboardViewModel(List<Warehouse> warehouses)
+        /// <param name="warehouseViewModel">The WarehouseViewModel to observe.</param>
+        public DashboardViewModel(WarehouseViewModel warehouseViewModel)
         {
-            WarehouseSummaries = new ObservableCollection<WarehouseSummary>(
-                warehouses.Select(w => new WarehouseSummary
-                {
-                    WarehouseId = w.WarehouseId,
-                    AssetCount = w.Assets?.Count ?? 0,
-                    Temperature = w.ClimateData?.Temperature ?? 0,
-                    SecurityStatus = w.SecurityAlert ? "Breach" : "Secure"
-                })
-            );
+            _warehouseViewModel = warehouseViewModel;
+            _warehouseViewModel.PropertyChanged += WarehouseViewModel_PropertyChanged;
+            LoadDashboardData();
         }
 
+        /// <summary>
+        /// Loads dashboard data initially and whenever Warehouse data is updated.
+        /// </summary>
+        private void LoadDashboardData()
+        {
+            var warehouse = _warehouseViewModel.Warehouses.FirstOrDefault();
+            if (warehouse != null)
+            {
+                WarehouseSummary = new WarehouseSummary
+                {
+                    WarehouseId = warehouse.WarehouseId,
+                    AssetCount = warehouse.Assets?.Count ?? 0,
+                    Temperature = warehouse.ClimateData?.Temperature ?? 0,
+                    SecurityStatus = warehouse.SecurityAlert ? "Breach" : "Secure"
+                };
+            }
+            else
+            {
+                WarehouseSummary = null; //no warehouse available
+            }
+        }
+
+        /// <summary>
+        /// Handles warehouse data updates and refreshes the dashboard.
+        /// </summary>
+        private void WarehouseViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(_warehouseViewModel.Warehouses))
+            {
+                LoadDashboardData();
+            }
+        }
     }
 
-    /// <summary>
-    /// Class for the dashboard to take in warehouse summary without all of the warehouses properties
-    /// </summary>
     public class WarehouseSummary
     {
         public int WarehouseId { get; set; }

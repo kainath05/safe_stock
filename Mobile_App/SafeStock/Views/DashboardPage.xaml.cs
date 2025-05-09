@@ -5,26 +5,16 @@ namespace SafeStock.Views;
 
 public partial class DashboardPage : ContentPage
 {
-    private readonly FirebaseService _warehouseService;
+    private readonly WarehouseViewModel _warehouseViewModel;
+    private readonly DashboardViewModel _dashboardViewModel;
 
-    public DashboardPage(FirebaseService warehouseService)
+    public DashboardPage(FirebaseService warehouseService, IoTHubService iotHubService)
     {
         InitializeComponent();
-        _warehouseService = warehouseService;
 
-        LoadDataAsync();
-    }
-
-    private async void LoadDataAsync()
-    {
-        var warehouses = await _warehouseService.GetWarehousesAsync();
-
-        if (warehouses == null || warehouses.Count == 0)
-        {
-            await DisplayAlert("Notice", "No warehouses found in the database.", "OK");
-            warehouses = new List<Models.Warehouse>();
-        }
-
-        BindingContext = new DashboardViewModel(warehouses);
+        //this will listen to IoT sensor updates
+        _warehouseViewModel = new WarehouseViewModel(warehouseService, iotHubService);
+        _dashboardViewModel = new DashboardViewModel(_warehouseViewModel);
+        BindingContext = _dashboardViewModel;
     }
 }

@@ -3,12 +3,12 @@
              xmlns:viewmodels="clr-namespace:SafeStock.ViewModels"
              xmlns:converters="clr-namespace:SafeStock.Converters"
              x:Class="SafeStock.Views.DashboardPage"
-             BackgroundColor="#343330">
+             BackgroundColor="#2E2D2A">
 
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="HeaderStyle" TargetType="Label">
-                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="FontSize" Value="24"/>
                 <Setter Property="FontAttributes" Value="Bold"/>
                 <Setter Property="TextColor" Value="#FFA737"/>
                 <Setter Property="Margin" Value="0,10"/>
@@ -19,43 +19,27 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <ScrollView>
-        <Grid RowDefinitions="*,Auto">
-            <StackLayout Padding="20" Spacing="20" Grid.Row="0">
-                <Label Text="Dashboard"
-                   FontSize="28"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   TextColor="#FFA737"/>
+    <StackLayout Padding="25" Spacing="25">
+        <Label Text="Dashboard"
+               Style="{StaticResource HeaderStyle}"
+               HorizontalOptions="Center"/>
+        <Frame BackgroundColor="#3C3B37" Padding="20" CornerRadius="16" HasShadow="True">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Warehouse ID:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                <Label Text="{Binding WarehouseSummary.WarehouseId}" TextColor="#FFA737" FontSize="18"/>
 
-                <CollectionView ItemsSource="{Binding WarehouseSummaries}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
-                    </CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="12">
-                                <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*,*">
-                                    <Label Text="Warehouse ID:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
-                                    <Label Text="{Binding WarehouseId}" TextColor="#FFA737" FontSize="18" Grid.Column="1"/>
+                <Label Text="Total Assets:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                <Label Text="{Binding WarehouseSummary.AssetCount}" TextColor="#FFA737" FontSize="18"/>
 
-                                    <Label Text="Total Assets:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="1"/>
-                                    <Label Text="{Binding AssetCount}" TextColor="#FFA737" FontSize="18" Grid.Row="1" Grid.Column="1"/>
+                <Label Text="Temperature:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                <Label Text="{Binding WarehouseSummary.Temperature, StringFormat='{0:F1}°C'}" TextColor="#FFA737" FontSize="18"/>
 
-                                    <Label Text="Temperature:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="2"/>
-                                    <Label Text="{Binding Temperature, StringFormat='{0:F1}°C'}" TextColor="#FFA737" FontSize="18" Grid.Row="2" Grid.Column="1"/>
-
-                                    <Label Text="Security Status:" TextColor="White" FontSize="18" FontAttributes="Bold" Grid.Row="3"/>
-                                    <StackLayout Orientation="Horizontal" Grid.Row="3" Grid.Column="1">
-                                        <Label Text="{Binding SecurityStatus}" TextColor="#FFA737" FontSize="18"/>
-                                        <Label Text="{Binding SecurityStatus, Converter={StaticResource SecurityStatusToEmojiConverter}}" FontSize="18" Margin="5,0,0,0"/>
-                                    </StackLayout>
-                                </Grid>
-                            </Frame>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </StackLayout>
-        </Grid>
-    </ScrollView>
+                <Label Text="Security Status:" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="{Binding WarehouseSummary.SecurityStatus}" TextColor="#FFA737" FontSize="18"/>
+                    <Label Text="{Binding WarehouseSummary.SecurityStatus, Converter={StaticResource SecurityStatusToEmojiConverter}}" FontSize="18"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+    </StackLayout>
 </ContentPage>
