@@ -24,7 +24,12 @@
 
 import sys
 from unittest.mock import MagicMock
-
+from asset_subsystem.devices.accelerometer_sensor import MockAccelerometerSensor
+from asset_subsystem.devices.buzzer import BuzzerActuator, MockBuzzer
+from asset_subsystem.devices.gps_sensor import MockGPSSensor
+from common.devices.actuator import Actuator
+from common.devices.device_controller import DeviceController
+from common.devices.sensor import Sensor
 import pytest
 
 
