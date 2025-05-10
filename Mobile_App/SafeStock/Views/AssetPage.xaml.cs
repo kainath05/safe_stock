@@ -29,6 +29,12 @@ namespace SafeStock.Views
             AddAssetForm.IsVisible = !AddAssetForm.IsVisible;
         }
 
+        /// <summary>
+        /// Handles the save asset button click event.
+        /// Validates the input and adds a new asset to the database.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event.</param>
+        /// <param name="e">Event arguments associated with the event.</param>
         private async void OnSaveAssetClicked(object sender, EventArgs e)
         {
             if (BindingContext is AssetViewModel viewModel)

@@ -20,6 +20,11 @@ namespace SafeStock.Services
         public event Action<string, double>? OnClimateUpdate;
         public event Action<string, int>? OnLoudnessUpdate;
 
+        /// <summary>
+        /// Initializes a new instance of the IoTHubService class with specified settings.
+        /// Configures the EventProcessorClient for receiving data from Azure IoT Hub.
+        /// </summary>
+        /// <param name="settings">Configuration settings for Azure IoT Hub and Blob Storage.</param>
         public IoTHubService(Settings settings)
         {
             _settings = settings;
@@ -37,6 +42,11 @@ namespace SafeStock.Services
             _processor.ProcessErrorAsync += ProcessErrorHandler;
         }
 
+        /// <summary>
+        /// Starts listening for events from Azure IoT Hub using the EventProcessorClient.
+        /// </summary>
+        /// <param name="cancellationToken">A token to cancel the listening operation.</param>
+        /// <returns>A Task representing the asynchronous operation.</returns>
         public async Task StartListeningAsync(CancellationToken cancellationToken)
         {
             await _processor.StartProcessingAsync();
@@ -58,13 +68,16 @@ namespace SafeStock.Services
             }
             finally
             {
-                // To prevent leaks, the handlers should be removed when processing is complete.
-
                 _processor.ProcessEventAsync -= ProcessEventHandler;
                 _processor.ProcessErrorAsync -= ProcessErrorHandler;
             }
         }
 
+        /// <summary>
+        /// Handles incoming events from Azure IoT Hub, processes the data, and triggers relevant events.
+        /// </summary>
+        /// <param name="eventArgs">Event arguments containing the event data.</param>
+        /// <returns>A Task representing the asynchronous operation.</returns>
         private async Task ProcessEventHandler(ProcessEventArgs eventArgs)
         {
             var deviceId = eventArgs.Data?.SystemProperties["iothub-connection-device-id"]?.ToString();
@@ -106,7 +119,6 @@ namespace SafeStock.Services
                 {
                     try
                     {
-                        //attempt to read as boolean directly
                         bool boolValue = json.RootElement.GetProperty("value").GetBoolean();
                         OnSensorUpdate?.Invoke(measurement, boolValue);
                     }
@@ -128,12 +140,21 @@ namespace SafeStock.Services
             await eventArgs.UpdateCheckpointAsync();
         }
 
+        /// <summary>
+        /// Handles any errors encountered during event processing.
+        /// </summary>
+        /// <param name="eventArgs">Error arguments containing details about the error.</param>
+        /// <returns>A Task representing the completion of error handling.</returns>
         private Task ProcessErrorHandler(ProcessErrorEventArgs eventArgs)
         {
             Console.WriteLine($"Error in Event Processor: {eventArgs.Exception.Message}");
             return Task.CompletedTask;
         }
 
+        /// <summary>
+        /// Stops listening for events from Azure IoT Hub.
+        /// </summary>
+        /// <returns>A Task representing the asynchronous operation.</returns>
         public async Task StopListeningAsync()
         {
             await _processor.StopProcessingAsync();

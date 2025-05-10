@@ -48,7 +48,11 @@ namespace SafeStock.ViewModels
             _iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
-
+        /// <summary>
+        /// Handles incoming sensor updates from IoT devices, such as movement detection.
+        /// </summary>
+        /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
+        /// <param name="value">Boolean value representing the sensor state.</param>
         private void HandleSensorUpdate(string measurement, bool value)
         {
             if (SelectedAsset == null) return;
@@ -64,6 +68,11 @@ namespace SafeStock.ViewModels
             OnPropertyChanged(nameof(SelectedAssetStatus));
         }
 
+        /// <summary>
+        /// Handles GPS updates for the selected asset, updating its location.
+        /// </summary>
+        /// <param name="latitude">Latitude of the asset's current location.</param>
+        /// <param name="longitude">Longitude of the asset's current location.</param>
         private void HandleGpsUpdate(double latitude, double longitude)
         {
             if (SelectedAsset == null) return;
@@ -119,7 +128,6 @@ namespace SafeStock.ViewModels
         /// Returns the current status of the selected asset (e.g., "Movement Detected").
         /// </summary>
         public string SelectedAssetStatus => SelectedAsset != null ? SelectedAsset.Status : "Select an asset";
-
 
         /// <summary>
         /// Adds a new asset to the Firebase and updates the Assets collection.

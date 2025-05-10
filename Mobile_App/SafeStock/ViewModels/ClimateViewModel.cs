@@ -44,9 +44,10 @@ namespace SafeStock.ViewModels
         public ICommand ShowNoiseAlertCommand { get; }
 
         /// <summary>
-        /// Constructor to use the model data
+        /// Initializes a new instance of the ClimateViewModel class with specified climate data and IoT service.
         /// </summary>
-        /// <param name="climateData">Model data to use</param>
+        /// <param name="climateData">Climate data model for tracking temperature and humidity.</param>
+        /// <param name="iotHubService">IoT Hub service for receiving real-time climate updates.</param>
         public ClimateViewModel(ClimateData climateData, IoTHubService iotHubService)
         {
             _climateData = climateData;
@@ -57,6 +58,11 @@ namespace SafeStock.ViewModels
             iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
+        /// <summary>
+        /// Handles climate update events, updating temperature and humidity.
+        /// </summary>
+        /// <param name="measurement">String that holds measurement.</param>
+        /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleClimateUpdate(string measurement, double value)
         {
             if (measurement == "HUMIDITY")
@@ -74,6 +80,11 @@ namespace SafeStock.ViewModels
             OnPropertyChanged(nameof(FanStatus));
         }
 
+        /// <summary>
+        /// Handles loudness update events, detecting noise levels.
+        /// </summary>
+        /// <param name="measurement">String that holds measurement.</param>
+        /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleLoudnessUpdate(string measurement, int value)
         {
             bool isNoiseDetected = value > 50;

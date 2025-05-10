@@ -23,6 +23,11 @@ public class LoginViewModel : INotifyPropertyChanged
     public event EventHandler<string>? InternetDisconnected;
     public event EventHandler? LogoutSuccessful;
 
+    /// <summary>
+    /// Initializes a new instance of the LoginViewModel with specified authentication and settings services.
+    /// </summary>
+    /// <param name="authService">Authentication service for user login.</param>
+    /// <param name="settings">Application settings configuration.</param>
     public LoginViewModel(AuthService authService, Settings settings)
     {
         _authService = authService;
@@ -65,6 +70,9 @@ public class LoginViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Attempts to authenticate the user using provided credentials.
+    /// </summary>
     private async Task OnLoginButtonClicked()
     {
         bool result = await AuthenticateUser(Username, Password);
@@ -74,6 +82,12 @@ public class LoginViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    /// Authenticates the user with the specified email and password.
+    /// </summary>
+    /// <param name="email">Email user entered.</param>
+    /// <param name="password">Password user entered.</param>
+    /// <returns></returns>
     private async Task<bool> AuthenticateUser(string email, string password)
     {
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)

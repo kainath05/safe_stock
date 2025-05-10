@@ -45,7 +45,6 @@ namespace SafeStock
             builder.Services.AddSingleton<ClimateViewModel>();
             builder.Services.AddSingleton<ClimatePage>();
 
-
             return builder.Build();
         }
     }

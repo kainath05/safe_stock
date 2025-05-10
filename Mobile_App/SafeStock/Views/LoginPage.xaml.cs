@@ -28,6 +28,11 @@ public partial class LoginPage : ContentPage
         BindingContext = viewModel;
     }
 
+    /// <summary>
+    /// Handles the login success event. Retrieves user information from the Firebase service, determines the user's role, and navigates to the appropriate shell.
+    /// </summary>
+    /// <param name="sender">The event sender, typically the LoginViewModel.</param>
+    /// <param name="e">Event arguments.</param>
     private async void OnLoginSuccessful(object? sender, EventArgs e)
     {
         var viewModel = (LoginViewModel)BindingContext;
