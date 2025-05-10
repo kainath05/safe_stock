@@ -4,9 +4,8 @@ version = "0.1.0"
 description = "SafeStock: Smart Warehouse & Inventory Management System"
 authors = [
     { name = "michaelhaaf", email = "michael.haaf@gmail.com" },
-    { name = "Amaan", email = "aafzal6868@gmail.com" },
-    { name = "Kainath", email = "kainath_ahmed@hotmail.com" },
-    { name = "brayden", email = "braydenafournier@gmail.com" }
+    { name = "brayden", email = "braydenafournier@gmail.com" },
+    {name = "kainath"}
 ]
 
 dependencies = [
