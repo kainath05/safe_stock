@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Firebase.Database;
 using SafeStock.Models;
+using SafeStock.Repos;
 using SafeStock.Services;
 
 namespace SafeStock.ViewModels
@@ -13,7 +14,7 @@ namespace SafeStock.ViewModels
     //Description: View model to show data of warehouse 
     public class WarehouseViewModel : INotifyPropertyChanged
     {
-        private readonly FirebaseService _firebaseService;
+        private readonly WarehouseRepositoryService _warehouseRepositoryService;
         public ObservableCollection<Warehouse> Warehouses { get; } = new();
 
         public event EventHandler<string>? DataLoadFailed;
@@ -23,15 +24,14 @@ namespace SafeStock.ViewModels
         /// Constructor for WarehouseViewModel.
         /// Initializes the view model with the necessary services and loads the initial data.
         /// </summary>
-        /// <param name="firebaseService">Service responsible for interacting with Firebase for data retrieval.</param>
+        /// <param name="warehouseRepositoryService">Service responsible for interacting with Firebase for data retrieval.</param>
         /// <param name="iotHubService">Service responsible for receiving sensor updates from IoT Hub.</param>
-        public WarehouseViewModel(FirebaseService firebaseService, IoTHubService iotHubService)
+        public WarehouseViewModel(WarehouseRepositoryService warehouseRepositoryService, IoTHubService iotHubService)
         {
-            _firebaseService = firebaseService;
+            _warehouseRepositoryService = warehouseRepositoryService;
             LoadAssets();
 
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
-
             iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
@@ -43,16 +43,23 @@ namespace SafeStock.ViewModels
         /// <param name="value">The new value of the sensor</param>
         private void HandleSensorUpdate(string sensorType, bool value)
         {
-            var warehouse = Warehouses.FirstOrDefault();
-            if (warehouse != null)
+            try
             {
-                if (sensorType == "MOTION")
-                    warehouse.MotionSensorStatus = value;
-                else if (sensorType == "DOOR")
-                    warehouse.DoorSensorStatus = value;
+                var warehouse = Warehouses.FirstOrDefault();
+                if (warehouse != null)
+                {
+                    if (sensorType == "MOTION")
+                        warehouse.MotionSensorStatus = value;
+                    else if (sensorType == "DOOR")
+                        warehouse.DoorSensorStatus = value;
 
-                warehouse.UpdateSecurityStatus(warehouse.DoorSensorStatus, warehouse.MotionSensorStatus);
-                OnPropertyChanged(nameof(Warehouses));
+                    warehouse.UpdateSecurityStatus(warehouse.DoorSensorStatus, warehouse.MotionSensorStatus);
+                    OnPropertyChanged(nameof(Warehouses));
+                }
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"An unknown error occurred: {ex.Message}");
             }
         }
 
@@ -64,7 +71,7 @@ namespace SafeStock.ViewModels
         {
             try
             {
-                var fromDb = await _firebaseService.GetWarehousesAsync();
+                var fromDb = await _warehouseRepositoryService.GetWarehousesAsync();
                 foreach (var warehouse in fromDb)
                 {
                     Warehouses.Add(warehouse);

@@ -5,6 +5,7 @@ using SafeStock.ViewModels;
 using SafeStock.Config;
 using System.Reflection;
 using SafeStock.Views;
+using SafeStock.Repos;
 
 namespace SafeStock
 {
@@ -44,6 +45,8 @@ namespace SafeStock
             builder.Services.AddSingleton<DashboardPage>();
             builder.Services.AddSingleton<ClimateViewModel>();
             builder.Services.AddSingleton<ClimatePage>();
+            builder.Services.AddSingleton<AssetRepositoryService>();
+            builder.Services.AddSingleton<WarehouseRepositoryService>();
 
             return builder.Build();
         }

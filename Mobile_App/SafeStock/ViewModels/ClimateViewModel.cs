@@ -17,6 +17,8 @@ namespace SafeStock.ViewModels
         //App Dev 3
         //Description: View model for the climate data of the warehouse 
 
+        public event EventHandler<string>? UnknownErrorOccurred;
+
         private ClimateData _climateData;
         public double Temperature => _climateData.Temperature;
         public double Humidity => _climateData.Humidity;
@@ -53,9 +55,17 @@ namespace SafeStock.ViewModels
             _climateData = climateData;
             _temperatureThreshold = climateData.TemperatureThreshold;
             ShowNoiseAlertCommand = new Command(ShowNoiseAlert);
-            iotHubService.OnClimateUpdate += HandleClimateUpdate;
-            iotHubService.OnLoudnessUpdate += HandleLoudnessUpdate;
-            iotHubService.StartListeningAsync(CancellationToken.None);
+
+            try
+            {
+                iotHubService.OnClimateUpdate += HandleClimateUpdate;
+                iotHubService.OnLoudnessUpdate += HandleLoudnessUpdate;
+                iotHubService.StartListeningAsync(CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Failed to initialize IoT Hub service: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -65,19 +75,26 @@ namespace SafeStock.ViewModels
         /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleClimateUpdate(string measurement, double value)
         {
-            if (measurement == "HUMIDITY")
+            try
             {
-                _climateData.Humidity = value;
-                OnPropertyChanged(nameof(Humidity));
-            }
-            else if (measurement == "TEMPERATURE")
-            {
-                _climateData.Temperature = value;
-                OnPropertyChanged(nameof(Temperature));
-            }
+                if (measurement == "HUMIDITY")
+                {
+                    _climateData.Humidity = value;
+                    OnPropertyChanged(nameof(Humidity));
+                }
+                else if (measurement == "TEMPERATURE")
+                {
+                    _climateData.Temperature = value;
+                    OnPropertyChanged(nameof(Temperature));
+                }
 
-            _climateData.FanStatus = _climateData.Temperature > _climateData.TemperatureThreshold;
-            OnPropertyChanged(nameof(FanStatus));
+                _climateData.FanStatus = _climateData.Temperature > _climateData.TemperatureThreshold;
+                OnPropertyChanged(nameof(FanStatus));
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling climate update: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -87,9 +104,16 @@ namespace SafeStock.ViewModels
         /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleLoudnessUpdate(string measurement, int value)
         {
-            bool isNoiseDetected = value > 50;
-            _climateData.NoiseDetected = isNoiseDetected;
-            OnPropertyChanged(nameof(NoiseDetected));
+            try
+            {
+                bool isNoiseDetected = value > 50;
+                _climateData.NoiseDetected = isNoiseDetected;
+                OnPropertyChanged(nameof(NoiseDetected));
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling loudness update: {ex.Message}");
+            }
         }
 
         /// <summary>

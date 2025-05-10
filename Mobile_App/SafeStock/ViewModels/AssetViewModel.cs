@@ -19,8 +19,8 @@ namespace SafeStock.ViewModels
     /// </summary>
     public class AssetViewModel : INotifyPropertyChanged
     {
-        private readonly FirebaseService _firebaseService;
         private readonly IoTHubService _iotHubService;
+        private readonly AssetRepositoryService _assetRepositoryService;
 
         /// <summary>
         /// A collection of all available assets loaded from the repository.
@@ -31,20 +31,27 @@ namespace SafeStock.ViewModels
         public event EventHandler<string>? UnknownErrorOccurred;
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of the <see cref="AssetViewModel"/> class.
+        /// This constructor sets up the necessary services for asset management and IoT hub communication.
+        /// It also subscribes to the events for handling sensor and GPS updates from the IoT hub.
         /// </summary>
-        /// <param name="firebaseService"></param>
-        /// <param name="iotHubService"></param>
-        public AssetViewModel(FirebaseService firebaseService, IoTHubService iotHubService)
+        /// <param name="assetRepositoryService">
+        /// The service responsible for managing assets in the repository (e.g., Firebase). 
+        /// This service is used for loading assets from and saving assets to the database.
+        /// </param>
+        /// <param name="iotHubService">
+        /// The service responsible for handling IoT hub events, such as receiving sensor and GPS updates from devices.
+        /// This service is used to monitor asset movement and location updates from IoT sensors.
+        /// </param>
+        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService)
         {
-            _firebaseService = firebaseService;
+            _assetRepositoryService = assetRepositoryService;
             _iotHubService = iotHubService;
 
             _iotHubService.OnSensorUpdate += HandleSensorUpdate;
             iotHubService.OnGpsUpdate += HandleGpsUpdate;
 
             LoadAssets();
-
             _iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
@@ -55,17 +62,24 @@ namespace SafeStock.ViewModels
         /// <param name="value">Boolean value representing the sensor state.</param>
         private void HandleSensorUpdate(string measurement, bool value)
         {
-            if (SelectedAsset == null) return;
-
-            if (measurement == "MOVEMENT")
+            try
             {
-                SelectedAsset.MovementDetected = value;
+                if (SelectedAsset == null) return;
+
+                if (measurement == "MOVEMENT")
+                {
+                    SelectedAsset.MovementDetected = value;
+                }
+
+                SelectedAsset.LastTracked = DateTime.Now;
+
+                OnPropertyChanged(nameof(SelectedAsset));
+                OnPropertyChanged(nameof(SelectedAssetStatus));
             }
-
-            SelectedAsset.LastTracked = DateTime.Now;
-
-            OnPropertyChanged(nameof(SelectedAsset));
-            OnPropertyChanged(nameof(SelectedAssetStatus));
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling movement update: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -75,14 +89,21 @@ namespace SafeStock.ViewModels
         /// <param name="longitude">Longitude of the asset's current location.</param>
         private void HandleGpsUpdate(double latitude, double longitude)
         {
-            if (SelectedAsset == null) return;
+            try
+            {
+                if (SelectedAsset == null) return;
 
-            SelectedAsset.Latitude = latitude;
-            SelectedAsset.Longitude = longitude;
-            SelectedAsset.LastTracked = DateTime.Now;
+                SelectedAsset.Latitude = latitude;
+                SelectedAsset.Longitude = longitude;
+                SelectedAsset.LastTracked = DateTime.Now;
 
-            OnPropertyChanged(nameof(SelectedAsset));
-            OnPropertyChanged(nameof(SelectedAssetStatus));
+                OnPropertyChanged(nameof(SelectedAsset));
+                OnPropertyChanged(nameof(SelectedAssetStatus));
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling GPS update: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -93,7 +114,7 @@ namespace SafeStock.ViewModels
         {
             try
             {
-                var assetsFromDb = await _firebaseService.GetAssetsAsync();
+                var assetsFromDb = await _assetRepositoryService.GetAssetsAsync();
                 foreach (var asset in assetsFromDb)
                     Assets.Add(asset);
 
@@ -139,7 +160,7 @@ namespace SafeStock.ViewModels
         {
             try
             {
-                await _firebaseService.AddOrUpdateAssetAsync(newAsset);
+                await _assetRepositoryService.AddOrUpdateAssetAsync(newAsset);
                 Assets.Add(newAsset);
                 SelectedAsset = newAsset;
             }
@@ -148,6 +169,7 @@ namespace SafeStock.ViewModels
                 UnknownErrorOccurred?.Invoke(this, "Could not add new asset. Please try again.");
             }
         }
+
 
         public event PropertyChangedEventHandler PropertyChanged;
 

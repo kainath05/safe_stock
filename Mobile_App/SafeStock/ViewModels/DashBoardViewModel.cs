@@ -16,6 +16,7 @@ namespace SafeStock.ViewModels
     /// </summary>
     public class DashboardViewModel : BindableObject
     {
+        public event EventHandler<string>? UnknownErrorOccurred;
         private readonly WarehouseViewModel _warehouseViewModel;
         private WarehouseSummary _warehouseSummary;
 
@@ -45,20 +46,27 @@ namespace SafeStock.ViewModels
         /// </summary>
         private void LoadDashboardData()
         {
-            var warehouse = _warehouseViewModel.Warehouses.FirstOrDefault();
-            if (warehouse != null)
+            try
             {
-                WarehouseSummary = new WarehouseSummary
+                var warehouse = _warehouseViewModel.Warehouses.FirstOrDefault();
+                if (warehouse != null)
                 {
-                    WarehouseId = warehouse.WarehouseId,
-                    AssetCount = warehouse.Assets?.Count ?? 0,
-                    Temperature = warehouse.ClimateData?.Temperature ?? 0,
-                    SecurityStatus = warehouse.SecurityAlert ? "Breach" : "Secure"
-                };
+                    WarehouseSummary = new WarehouseSummary
+                    {
+                        WarehouseId = warehouse.WarehouseId,
+                        AssetCount = warehouse.Assets?.Count ?? 0,
+                        Temperature = warehouse.ClimateData?.Temperature ?? 0,
+                        SecurityStatus = warehouse.SecurityAlert ? "Breach" : "Secure"
+                    };
+                }
+                else
+                {
+                    WarehouseSummary = null; //no warehouse available
+                }
             }
-            else
+            catch (Exception ex)
             {
-                WarehouseSummary = null; //no warehouse available
+                UnknownErrorOccurred?.Invoke(this, $"{ex.Message}");
             }
         }
 

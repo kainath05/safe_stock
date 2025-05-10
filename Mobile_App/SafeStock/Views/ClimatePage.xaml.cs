@@ -13,6 +13,12 @@ public partial class ClimatePage : ContentPage
         var climateData = ClimateRepository.GetClimateData().FirstOrDefault();
         var viewModel = new ClimateViewModel(climateData ?? new ClimateData(), iotHubService);
         BindingContext = viewModel;
+        viewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
+    }
+
+    private async void OnUnknownErrorOccurred(object? sender, string message)
+    {
+        await DisplayAlert("Error", message, "OK");
     }
 
 }

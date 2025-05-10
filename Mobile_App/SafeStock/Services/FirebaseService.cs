@@ -78,17 +78,6 @@ namespace SafeStock.Services
         }
 
         /// <summary>
-        /// Adds or updates a warehouse in Firebase Realtime Database.
-        /// </summary>
-        /// <param name="warehouse">The warehouse to be added or updated.</param>
-        /// <returns>An asynchronous task.</returns>
-        public async Task AddOrUpdateWarehouseAsync(Warehouse warehouse)
-        {
-            string key = $"warehouse_{warehouse.WarehouseId}";
-            await _httpClient.PutAsJsonAsync($"{_dbUrl}/warehouses/{key}.json", warehouse);
-        }
-
-        /// <summary>
         /// Retrieves the role of a user from Firebase by their UID.
         /// </summary>
         /// <param name="uid">The unique identifier (UID) of the user.</param>
@@ -101,24 +90,6 @@ namespace SafeStock.Services
 
             var user = await response.Content.ReadFromJsonAsync<UserData>();
             return user?.Role;
-        }
-
-        /// <summary>
-        /// Adds or updates the user's role in Firebase Realtime Database.
-        /// </summary>
-        /// <param name="uid">The unique identifier (UID) of the user.</param>
-        /// <param name="email">The user's email address.</param>
-        /// <param name="role">The role to be assigned to the user.</param>
-        /// <returns>An asynchronous task.</returns>
-        public async Task AddUserRoleAsync(string uid, string email, string role)
-        {
-            var userData = new UserData
-            {
-                Email = email,
-                Role = role
-            };
-
-            await _httpClient.PutAsJsonAsync($"{_dbUrl}/users/{uid}.json", userData);
         }
 
         /// <summary>
