@@ -52,18 +52,19 @@
                 </StackLayout>
             </Frame>
 
-            <Label Text="Map Preview TODO"
+            <Label Text="Map Preview"
                    FontSize="18"
                    TextColor="#FFA737"
                    FontAttributes="Bold"
                    HorizontalOptions="Center"/>
 
             <Frame BackgroundColor="#45462A"
-                   Padding="15"
-                   CornerRadius="10">
-                <Image Source="pexels_map.jpg"
-                       Aspect="AspectFill"
-                       AutomationId="MapPreviewImage" />
+       Padding="0"
+       CornerRadius="10"
+       HeightRequest="300">
+                <WebView x:Name="mapWebView"
+             HeightRequest="300"
+             WidthRequest="400"/>
             </Frame>
 
             <Button Text="Add New Asset"

@@ -93,12 +93,23 @@ namespace SafeStock.ViewModels
             {
                 if (SelectedAsset == null) return;
 
-                SelectedAsset.Latitude = latitude;
-                SelectedAsset.Longitude = longitude;
-                SelectedAsset.LastTracked = DateTime.Now;
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    try
+                    {
+                        SelectedAsset.Latitude = latitude;
+                        SelectedAsset.Longitude = longitude;
+                        SelectedAsset.LastTracked = DateTime.Now;
 
-                OnPropertyChanged(nameof(SelectedAsset));
-                OnPropertyChanged(nameof(SelectedAssetStatus));
+                        // Only update properties that need refreshing
+                        OnPropertyChanged(nameof(SelectedAsset));
+                        OnPropertyChanged(nameof(SelectedAssetStatus));
+                    }
+                    catch (Exception ex)
+                    {
+                        UnknownErrorOccurred?.Invoke(this, $"Error handling GPS update: {ex.Message}");
+                    }
+                });
             }
             catch (Exception ex)
             {
