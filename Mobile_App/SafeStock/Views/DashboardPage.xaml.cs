@@ -9,13 +9,12 @@ public partial class DashboardPage : ContentPage
     private readonly WarehouseViewModel _warehouseViewModel;
     private readonly DashboardViewModel _dashboardViewModel;
 
-    public DashboardPage(WarehouseRepositoryService warehouseService, IoTHubService iotHubService)
+    public DashboardPage(WarehouseViewModel warehouseViewModel)
     {
         InitializeComponent();
 
         //this will listen to IoT sensor updates
-        _warehouseViewModel = new WarehouseViewModel(warehouseService, iotHubService);
-        _dashboardViewModel = new DashboardViewModel(_warehouseViewModel);
+        _dashboardViewModel = new DashboardViewModel(warehouseViewModel);
         BindingContext = _dashboardViewModel;
         _dashboardViewModel.UnknownErrorOccurred += OnUnknownErrorOccurred;
     }

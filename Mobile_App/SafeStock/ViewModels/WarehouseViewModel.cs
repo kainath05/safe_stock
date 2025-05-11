@@ -29,8 +29,7 @@ namespace SafeStock.ViewModels
         public WarehouseViewModel(WarehouseRepositoryService warehouseRepositoryService, IoTHubService iotHubService)
         {
             _warehouseRepositoryService = warehouseRepositoryService;
-            LoadAssets();
-
+            _ = LoadAssets();
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
             iotHubService.StartListeningAsync(CancellationToken.None);
         }
@@ -67,7 +66,7 @@ namespace SafeStock.ViewModels
         /// Loads the list of warehouses from Firebase asynchronously.
         /// Adds each warehouse to the ObservableCollection for the UI to display.
         /// </summary>
-        private async void LoadAssets()
+        private async Task LoadAssets()
         {
             try
             {

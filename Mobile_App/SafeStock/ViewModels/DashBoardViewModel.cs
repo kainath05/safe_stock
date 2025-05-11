@@ -33,16 +33,17 @@
         {
             _warehouseViewModel = warehouseViewModel;
             _warehouseViewModel.PropertyChanged += WarehouseViewModel_PropertyChanged;
-            LoadDashboardData();
+            _ = LoadDashboardData();
         }
 
         /// <summary>
         /// Loads dashboard data initially and whenever Warehouse data is updated.
         /// </summary>
-        private void LoadDashboardData()
+        private async Task LoadDashboardData()
         {
             try
             {
+                await Task.Delay(500);
                 var warehouse = _warehouseViewModel.Warehouses.FirstOrDefault();
                 if (warehouse != null)
                 {
@@ -56,7 +57,13 @@
                 }
                 else
                 {
-                    WarehouseSummary = null; //no warehouse available
+                    WarehouseSummary = new WarehouseSummary
+                    {
+                        WarehouseId = 0,
+                        AssetCount = 0,
+                        Temperature = 0,
+                        SecurityStatus = "No Data"
+                    };
                 }
             }
             catch (Exception ex)
@@ -72,7 +79,7 @@
         {
             if (e.PropertyName == nameof(_warehouseViewModel.Warehouses))
             {
-                LoadDashboardData();
+                _ = LoadDashboardData();
             }
         }
     }
