@@ -29,12 +29,17 @@ namespace SafeStock.ViewModels
         public WarehouseViewModel(WarehouseRepositoryService warehouseRepositoryService, IoTHubService iotHubService)
         {
             _warehouseRepositoryService = warehouseRepositoryService;
-            _ = LoadAssets();
+            LoadAssets();
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
             iotHubService.OnClimateUpdate += HandleClimateUpdate;
             iotHubService.StartListeningAsync(CancellationToken.None);
         }
 
+        /// <summary>
+        /// Handles climate update events, updating temperature to show in dashboard.
+        /// </summary>
+        /// <param name="measurement">String that holds measurement.</param>
+        /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleClimateUpdate(string measurement, double value)
         {
             try

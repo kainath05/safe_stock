@@ -2,6 +2,8 @@
 using Azure.Messaging.EventHubs.Processor;
 using Azure.Storage.Blobs;
 using SafeStock.Config;
+using SafeStock.Handlers;
+using SafeStock.Interfaces;
 using System.Text;
 using System.Text.Json;
 
@@ -10,6 +12,7 @@ namespace SafeStock.Services
     public class IoTHubService
     {
         private readonly Settings _settings;
+        private readonly Dictionary<string, ISensorHandler> _sensorHandlers;
         private EventProcessorClient _processor;
 
         public event Action<string, bool>? OnSensorUpdate;
@@ -25,6 +28,7 @@ namespace SafeStock.Services
         public IoTHubService(Settings settings)
         {
             _settings = settings;
+            _sensorHandlers = InitializeSensorHandlers();
 
             var blobClient = new BlobContainerClient(_settings.StorageConnectionString, _settings.BlobContainerName);
             blobClient.CreateIfNotExists();
@@ -37,6 +41,25 @@ namespace SafeStock.Services
 
             _processor.ProcessEventAsync += ProcessEventHandler;
             _processor.ProcessErrorAsync += ProcessErrorHandler;
+        }
+
+        /// <summary>
+        /// Initializes a dictionary of sensor handlers, mapping measurement types (such as "GPS", "TEMPERATURE", etc.) to corresponding sensor handler objects.
+        /// This dictionary is used to route sensor data to the correct handler based on the measurement type in the event payload.
+        /// </summary>
+        /// <returns>A dictionary where the keys are measurement types (e.g., "GPS", "TEMPERATURE"), and the values are instances of the respective sensor handlers.</returns>
+        private Dictionary<string, ISensorHandler> InitializeSensorHandlers()
+        {
+            return new Dictionary<string, ISensorHandler>
+            {
+                { "GPS", new GpsSensorHandler((lat, lon) => OnGpsUpdate?.Invoke(lat, lon)) },
+                { "TEMPERATURE", new ClimateSensorHandler((measurement, value) => OnClimateUpdate?.Invoke(measurement, value)) },
+                { "HUMIDITY", new ClimateSensorHandler((measurement, value) => OnClimateUpdate?.Invoke(measurement, value)) },
+                { "LOUDNESS", new LoudnessSensorHandler((measurement, value) => OnLoudnessUpdate?.Invoke(measurement, value)) },
+                { "MOTION", new BooleanSensorHandler((measurement, value) => OnSensorUpdate?.Invoke(measurement, value)) },
+                { "DOOR", new BooleanSensorHandler((measurement, value) => OnSensorUpdate?.Invoke(measurement, value)) },
+                {"MOVEMENT", new BooleanSensorHandler((measurement, value) => OnSensorUpdate?.Invoke(measurement, value)) }
+            };
         }
 
         /// <summary>
@@ -71,66 +94,27 @@ namespace SafeStock.Services
         }
 
         /// <summary>
-        /// Handles incoming events from Azure IoT Hub, processes the data, and triggers relevant events.
+        /// Asynchronously processes an event when new sensor data is received. The event is expected to contain JSON data, which is parsed and handled based on the measurement type.
+        /// The method identifies the device by its ID and invokes the appropriate sensor handler based on the measurement type in the payload.
         /// </summary>
-        /// <param name="eventArgs">Event arguments containing the event data.</param>
-        /// <returns>A Task representing the asynchronous operation.</returns>
+        /// <param name="eventArgs">The event arguments containing the event data to be processed.</param>
+        /// <returns>The task completes when the event has been processed and the checkpoint is updated.</returns>
         private async Task ProcessEventHandler(ProcessEventArgs eventArgs)
         {
             var deviceId = eventArgs.Data?.SystemProperties["iothub-connection-device-id"]?.ToString();
-
             if (_settings.DeviceIds.Contains(deviceId))
             {
                 var payload = Encoding.UTF8.GetString(eventArgs.Data.Body.ToArray());
-                var json = JsonDocument.Parse(payload);
-                var measurement = json.RootElement.GetProperty("measurement").GetProperty("name").GetString();
+                var json = JsonDocument.Parse(payload).RootElement;
 
-                if (measurement == "GPS")
+                var measurement = json.GetProperty("measurement").GetProperty("name").GetString();
+                if (measurement != null && _sensorHandlers.ContainsKey(measurement))
                 {
-                    var coords = json.RootElement.GetProperty("value");
-                    if (coords.GetArrayLength() == 2)
-                    {
-                        double lat = coords[0].GetDouble();
-                        double lon = coords[1].GetDouble();
-                        OnGpsUpdate?.Invoke(lat, lon);
-                    }
-                }
-                else if (measurement == "TEMPERATURE" || measurement == "HUMIDITY")
-                {
-                    var valueStr = json.RootElement.GetProperty("value").GetDouble();
-                    OnClimateUpdate?.Invoke(measurement, valueStr);
-                }
-                else if (measurement == "LOUDNESS")
-                {
-                    var valueStr = json.RootElement.GetProperty("value").GetString();
-                    if (int.TryParse(valueStr, out int parsedInt))
-                    {
-                        OnLoudnessUpdate?.Invoke(measurement, parsedInt);
-                    }
-                    else
-                    {
-                        Console.WriteLine($"Unsupported value format for measurement: {measurement}");
-                    }
+                    _sensorHandlers[measurement].HandleSensorData(json);
                 }
                 else
                 {
-                    try
-                    {
-                        bool boolValue = json.RootElement.GetProperty("value").GetBoolean();
-                        OnSensorUpdate?.Invoke(measurement, boolValue);
-                    }
-                    catch (InvalidOperationException)
-                    {
-                        var valueStr = json.RootElement.GetProperty("value").GetString();
-                        if (bool.TryParse(valueStr, out bool parsedBool))
-                        {
-                            OnSensorUpdate?.Invoke(measurement, parsedBool);
-                        }
-                        else
-                        {
-                            Console.WriteLine($"Unsupported value format for measurement: {measurement}");
-                        }
-                    }
+                    Console.WriteLine($"Unsupported measurement: {measurement}");
                 }
             }
 
