@@ -31,7 +31,28 @@ namespace SafeStock.ViewModels
             _warehouseRepositoryService = warehouseRepositoryService;
             _ = LoadAssets();
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
+            iotHubService.OnClimateUpdate += HandleClimateUpdate;
             iotHubService.StartListeningAsync(CancellationToken.None);
+        }
+
+        private void HandleClimateUpdate(string measurement, double value)
+        {
+            try
+            {
+                if (measurement == "TEMPERATURE")
+                {
+                    var warehouse = Warehouses.FirstOrDefault();
+                    if (warehouse?.ClimateData != null)
+                    {
+                        warehouse.ClimateData.Temperature = value;
+                        OnPropertyChanged(nameof(Warehouses));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this, $"Error handling climate update: {ex.Message}");
+            }
         }
 
         /// <summary>
