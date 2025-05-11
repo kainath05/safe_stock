@@ -10,9 +10,7 @@ namespace SafeStock.Config
     {
         public string FireBaseApiKey { get; set; }
         public string FireBaseAuthDomain { get; set; }
-
         public string FireBaseDbUrl { get; set; }
-
         public string EventHubsConnectionString { get; set; }
         public string ConsumerGroup { get; set; }
         public List<string> DeviceIds { get; set; }

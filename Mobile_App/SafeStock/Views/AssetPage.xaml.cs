@@ -76,7 +76,6 @@ namespace SafeStock.Views
 </body>
 </html>";
 
-                // Ensure UI thread execution
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     try

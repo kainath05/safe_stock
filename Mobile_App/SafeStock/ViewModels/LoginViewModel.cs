@@ -38,7 +38,6 @@ public class LoginViewModel : INotifyPropertyChanged
     }
 
     public AuthService AuthService => _authService;
-    public Settings Settings => _settings;
 
     public string Username
     {

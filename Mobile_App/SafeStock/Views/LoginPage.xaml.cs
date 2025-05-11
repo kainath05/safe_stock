@@ -69,5 +69,4 @@ public partial class LoginPage : ContentPage
     {
         await DisplayAlert("Connection Error", message, "OK");
     }
-
 }

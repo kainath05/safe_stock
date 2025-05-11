@@ -1,4 +1,3 @@
-using SafeStock.Repos;
 using SafeStock.ViewModels;
 
 namespace SafeStock.Views;

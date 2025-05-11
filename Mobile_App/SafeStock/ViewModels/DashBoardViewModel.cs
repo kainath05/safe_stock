@@ -1,9 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.Linq;
-using System.Windows.Input;
-using SafeStock.Models;
-
-namespace SafeStock.ViewModels
+﻿namespace SafeStock.ViewModels
 {
     //KAB Innovations 
     //Winter 2025
