@@ -20,6 +20,7 @@ namespace SafeStock.ViewModels
     {
         private readonly IoTHubService _iotHubService;
         private readonly AssetRepositoryService _assetRepositoryService;
+        private readonly FirebaseNotificationService _notificationService;
 
         /// <summary>
         /// A collection of all available assets loaded from the repository.
@@ -42,16 +43,18 @@ namespace SafeStock.ViewModels
         /// The service responsible for handling IoT hub events, such as receiving sensor and GPS updates from devices.
         /// This service is used to monitor asset movement and location updates from IoT sensors.
         /// </param>
-        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService)
+        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService, FirebaseNotificationService notificationService)
         {
             _assetRepositoryService = assetRepositoryService;
             _iotHubService = iotHubService;
+            _notificationService = notificationService;
 
             _iotHubService.OnSensorUpdate += HandleSensorUpdate;
-            iotHubService.OnGpsUpdate += HandleGpsUpdate;
+            _iotHubService.OnGpsUpdate += HandleGpsUpdate;
 
             LoadAssets();
             _iotHubService.StartListeningAsync(CancellationToken.None);
+ 
         }
 
         /// <summary>
@@ -59,7 +62,7 @@ namespace SafeStock.ViewModels
         /// </summary>
         /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
         /// <param name="value">Boolean value representing the sensor state.</param>
-        private void HandleSensorUpdate(string measurement, bool value)
+        private async void HandleSensorUpdate(string measurement, bool value)
         {
             try
             {
@@ -74,6 +77,11 @@ namespace SafeStock.ViewModels
 
                 OnPropertyChanged(nameof(SelectedAsset));
                 OnPropertyChanged(nameof(SelectedAssetStatus));
+
+                string deviceToken = "TARGET_DEVICE_TOKEN_HERE"; // Replace with your device token logic
+                await _notificationService.SendPushNotificationAsync(deviceToken,
+                    $"Movement Detected: {SelectedAsset.AssetName}",
+                    $"Your asset {SelectedAsset.AssetName} has detected movement.");
             }
             catch (Exception ex)
             {
