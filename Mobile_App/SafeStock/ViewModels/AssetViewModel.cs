@@ -21,7 +21,6 @@ namespace SafeStock.ViewModels
     {
         private readonly IoTHubService _iotHubService;
         private readonly AssetRepositoryService _assetRepositoryService;
-        private readonly FirebaseNotificationService _notificationService;
 
         /// <summary>
         /// A collection of all available assets loaded from the repository.
@@ -44,11 +43,10 @@ namespace SafeStock.ViewModels
         /// The service responsible for handling IoT hub events, such as receiving sensor and GPS updates from devices.
         /// This service is used to monitor asset movement and location updates from IoT sensors.
         /// </param>
-        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService, FirebaseNotificationService notificationService)
+        public AssetViewModel(AssetRepositoryService assetRepositoryService, IoTHubService iotHubService)
         {
             _assetRepositoryService = assetRepositoryService;
             _iotHubService = iotHubService;
-            _notificationService = notificationService;
 
             _iotHubService.OnSensorUpdate += HandleSensorUpdate;
             _iotHubService.OnGpsUpdate += HandleGpsUpdate;

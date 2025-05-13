@@ -40,7 +40,6 @@ namespace SafeStock
             builder.Services.AddSingleton<IoTHubService>();
             builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<FirebaseService>();
-            builder.Services.AddSingleton<FirebaseNotificationService>();
 
             builder.Services.AddSingleton<AssetViewModel>();
             builder.Services.AddSingleton<WarehouseViewModel>();

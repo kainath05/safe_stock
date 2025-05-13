@@ -1,7 +1,6 @@
 ﻿using Android.App;
 using Android.OS;
 using Android.Runtime;
-using Plugin.FirebasePushNotification;
 
 namespace SafeStock
 {
@@ -14,13 +13,5 @@ namespace SafeStock
         }
 
         protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
-
-        public override void OnCreate()
-        {
-            base.OnCreate();
-
-            // Initialize Firebase Push Notification
-            FirebasePushNotificationManager.Initialize(this, true);
-        }
     }
 }

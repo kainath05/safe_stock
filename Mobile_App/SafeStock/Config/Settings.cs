@@ -16,6 +16,5 @@ namespace SafeStock.Config
         public List<string> DeviceIds { get; set; }
         public string StorageConnectionString { get; set; }
         public string BlobContainerName { get; set; }
-        public string FireBaseFcmServerKey { get; set; }
     }
 }
