@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using SafeStock.Helpers;
 using SafeStock.Models;
 using SafeStock.Repos;
 using SafeStock.Services;
@@ -71,17 +72,18 @@ namespace SafeStock.ViewModels
                 if (measurement == "MOVEMENT")
                 {
                     SelectedAsset.MovementDetected = value;
+
+                    // Trigger local push notification for movement detection
+                    NotificationHelper.SendLocalNotification(
+                        $"Movement Detected: {SelectedAsset.AssetName}",
+                        $"Your asset {SelectedAsset.AssetName} has detected movement."
+                    );
                 }
 
                 SelectedAsset.LastTracked = DateTime.Now;
 
                 OnPropertyChanged(nameof(SelectedAsset));
                 OnPropertyChanged(nameof(SelectedAssetStatus));
-
-                string deviceToken = "TARGET_DEVICE_TOKEN_HERE"; // Replace with your device token logic
-                await _notificationService.SendPushNotificationAsync(deviceToken,
-                    $"Movement Detected: {SelectedAsset.AssetName}",
-                    $"Your asset {SelectedAsset.AssetName} has detected movement.");
             }
             catch (Exception ex)
             {
