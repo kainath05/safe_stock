@@ -6,6 +6,8 @@ using SafeStock.Handlers;
 using SafeStock.Interfaces;
 using System.Text;
 using System.Text.Json;
+using Microsoft.Azure.Devices;
+using Microsoft.Azure.Devices.Shared;
 
 namespace SafeStock.Services
 {
@@ -139,6 +141,42 @@ namespace SafeStock.Services
         public async Task StopListeningAsync()
         {
             await _processor.StopProcessingAsync();
+        }
+
+        public async Task InvokeDirectMethodAsync(string deviceId, string methodName, object payload)
+        {
+            using var serviceClient = ServiceClient.CreateFromConnectionString(_settings.IoTHubConnectionString);
+            var methodInvocation = new CloudToDeviceMethod(methodName)
+            {
+                ResponseTimeout = TimeSpan.FromSeconds(10)
+            };
+            methodInvocation.SetPayloadJson(JsonSerializer.Serialize(payload));
+
+            var response = await serviceClient.InvokeDeviceMethodAsync(deviceId, methodInvocation);
+            Console.WriteLine($"Response from device: {response.Status}, payload: {response.GetPayloadAsJson()}");
+        }
+
+        public async Task<Twin> GetDeviceTwinAsync(string deviceId)
+        {
+            using var registryManager = RegistryManager.CreateFromConnectionString(_settings.IoTHubConnectionString);
+            return await registryManager.GetTwinAsync(deviceId);
+        }
+
+        public async Task UpdateDeviceTwinAsync(string deviceId, Dictionary<string, object> desiredProperties)
+        {
+            using var registryManager = RegistryManager.CreateFromConnectionString(_settings.IoTHubConnectionString);
+            var twin = await registryManager.GetTwinAsync(deviceId);
+
+            var patch = new
+            {
+                properties = new
+                {
+                    desired = desiredProperties
+                }
+            };
+
+            var patchJson = JsonSerializer.Serialize(patch);
+            await registryManager.UpdateTwinAsync(deviceId, patchJson, twin.ETag);
         }
     }
 }
