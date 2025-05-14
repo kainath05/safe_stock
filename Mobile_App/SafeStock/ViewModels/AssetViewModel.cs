@@ -61,7 +61,7 @@ namespace SafeStock.ViewModels
         /// </summary>
         /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
         /// <param name="value">Boolean value representing the sensor state.</param>
-        private void HandleSensorUpdate(string measurement, bool value)
+        private async void HandleSensorUpdate(string measurement, bool value)
         {
             try
             {
@@ -70,6 +70,23 @@ namespace SafeStock.ViewModels
                 if (measurement == "MOVEMENT")
                 {
                     SelectedAsset.MovementDetected = value;
+
+                    if (SelectedAsset.MovementDetected)
+                    {
+                        await _iotHubService.InvokeDirectMethodAsync("asset", "control_actuator", new
+                        {
+                            action = "BUZZER-Toggle",
+                            value = 1
+                        });
+                    }
+                    else
+                    {
+                        await _iotHubService.InvokeDirectMethodAsync("asset", "control_actuator", new
+                        {
+                            action = "BUZZER-Toggle",
+                            value = 0.0
+                        });
+                    }
 
                     // Trigger local push notification for movement detection
                     //NotificationHelper.SendLocalNotification(

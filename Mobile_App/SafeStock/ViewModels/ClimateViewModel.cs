@@ -18,7 +18,7 @@ namespace SafeStock.ViewModels
         //Description: View model for the climate data of the warehouse 
 
         public event EventHandler<string>? UnknownErrorOccurred;
-
+        private IoTHubService _service;
         private ClimateData _climateData;
         public double Temperature => _climateData.Temperature;
         public double Humidity => _climateData.Humidity;
@@ -53,6 +53,7 @@ namespace SafeStock.ViewModels
         public ClimateViewModel(ClimateData climateData, IoTHubService iotHubService)
         {
             _climateData = climateData;
+            _service = iotHubService;
             _temperatureThreshold = climateData.TemperatureThreshold;
             ShowNoiseAlertCommand = new Command(ShowNoiseAlert);
 
@@ -73,7 +74,7 @@ namespace SafeStock.ViewModels
         /// </summary>
         /// <param name="measurement">String that holds measurement.</param>
         /// <param name="value">Double that holds value of which measurement.</param>
-        private void HandleClimateUpdate(string measurement, double value)
+        private async void HandleClimateUpdate(string measurement, double value)
         {
             try
             {
@@ -89,6 +90,23 @@ namespace SafeStock.ViewModels
                 }
 
                 _climateData.FanStatus = _climateData.Temperature > _climateData.TemperatureThreshold;
+
+                if (_climateData.FanStatus == true)
+                {
+                    await _service.InvokeDirectMethodAsync("climate", "control_actuator", new
+                    {
+                        action = "FAN-Toggle",
+                        value = 1.0
+                    });
+                }
+                else
+                {
+                    await _service.InvokeDirectMethodAsync("climate", "control_actuator", new
+                    {
+                        action = "FAN-Toggle",
+                        value = 0.0
+                    });
+                }
                 OnPropertyChanged(nameof(FanStatus));
             }
             catch (Exception ex)
