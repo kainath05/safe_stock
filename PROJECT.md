@@ -102,7 +102,7 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 1. **Clone the repo**
 
    ```bash
-   git clone https://github.com/yourorg/SafeStock.git
+   git clone https://github.com/420-6A6-6P3-W25/final-project-safestock.git
    ```
 
 2. **Configure Firebase**
