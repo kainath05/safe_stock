@@ -1,6 +1,4 @@
-﻿using Plugin.LocalNotification;
-using Plugin.LocalNotification.EventArgs;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace SafeStock.ViewModels
@@ -46,7 +44,7 @@ namespace SafeStock.ViewModels
                     _pushNotifications = value;
                     OnPropertyChanged();
                     SaveSettings();
-                    UpdateNotificationState();
+                    //UpdateNotificationState();
                 }
             }
         }
@@ -83,28 +81,28 @@ namespace SafeStock.ViewModels
         /// <summary>
         /// Enables or disables push notifications based on the user's setting.
         /// </summary>
-        private void UpdateNotificationState()
-        {
-            if (PushNotifications)
-            {
-                // Register for notifications (enable)
-                LocalNotificationCenter.Current.NotificationReceived += HandleNotificationReceived;
-            }
-            else
-            {
-                // Unregister notifications (disable)
-                LocalNotificationCenter.Current.ClearAll();
-                LocalNotificationCenter.Current.NotificationReceived -= HandleNotificationReceived;
-            }
-        }
+        //private void UpdateNotificationState()
+        //{
+        //    if (PushNotifications)
+        //    {
+        //        // Register for notifications (enable)
+        //        LocalNotificationCenter.Current.NotificationReceived += HandleNotificationReceived;
+        //    }
+        //    else
+        //    {
+        //        // Unregister notifications (disable)
+        //        LocalNotificationCenter.Current.ClearAll();
+        //        LocalNotificationCenter.Current.NotificationReceived -= HandleNotificationReceived;
+        //    }
+        //}
 
-        /// <summary>
-        /// Handles the notification received event for testing.
-        /// </summary>
-        private void HandleNotificationReceived(NotificationEventArgs e)
-        {
-            // Handle notification received if needed
-        }
+        ///// <summary>
+        ///// Handles the notification received event for testing.
+        ///// </summary>
+        //private void HandleNotificationReceived(NotificationEventArgs e)
+        //{
+        //    // Handle notification received if needed
+        //}
 
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
