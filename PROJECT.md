@@ -52,6 +52,7 @@ The SafeStock .NET MAUI mobile app serves as the interface for real-time monitor
 
 * Monitors temperature/humidity.
 * Activates fan automatically or via app.
+* Monitors noise.
 
 ### **Subsystem 3: Asset Tracking & Geofencing**
 
