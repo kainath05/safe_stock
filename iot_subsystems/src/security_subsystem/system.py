@@ -107,4 +107,3 @@ class System:
     def update_telemetry_interval(self, new_interval: int):
         logger.info(f"System telemetry interval updated to {new_interval}")
         self.telemetry_interval = new_interval
-
