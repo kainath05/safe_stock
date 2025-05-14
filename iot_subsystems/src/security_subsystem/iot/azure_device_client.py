@@ -43,8 +43,8 @@ class AzureDeviceClient(IOTDeviceClient):
     def __init__(self) -> None:
         self.connection_string = dotenv_values(".env")["IOTHUB_DEVICE_CONNECTION_STRING"]
         self.client: IoTHubDeviceClient | None = None
-        self.telemetry_interval = 5 
-        self.on_telemetry_interval_updated = None 
+        self.telemetry_interval = 5
+        self.on_telemetry_interval_updated = None
         self.control_actuator_callback = None
 
     async def connect(self) -> None:
@@ -57,44 +57,43 @@ class AzureDeviceClient(IOTDeviceClient):
 
     async def handle_methods(self) -> None:
         async def method_handler(method_request: MethodRequest):
-                if method_request.name == "is_online":
-                    logger.info("Received direct method: is_online")
-                    payload = None
-                    status = 200
+            if method_request.name == "is_online":
+                logger.info("Received direct method: is_online")
+                payload = None
+                status = 200
 
-                elif method_request.name == "control_actuator":
-                    try:
-                        body = method_request.payload
-                        action = body.get("action")
-                        value = body.get("value")
+            elif method_request.name == "control_actuator":
+                try:
+                    body = method_request.payload
+                    action = body.get("action")
+                    value = body.get("value")
 
-                        if action in ["LED-Toggle", "BUZZER-Toggle"] and isinstance(value, (int, float)):
-                            logger.info(f"Actuator Command Received - Action: {action}, Value: {value}")
-                            if self.control_actuator_callback:
-                                from common.devices.actuator import Action, Command
-                                cmd_action = Action.LED_TOGGLE if action == "LED-Toggle" else Action.BUZZER_TOGGLE
-                                command = Command(cmd_action, value)
-                                self.control_actuator_callback(command)
-                            payload = { "result": "executed" }
-                            status = 200
-                        else:
-                            logger.warning(f"Invalid actuator command or missing value: action={action}, value={value}")
-                            payload = { "error": "Invalid command format" }
-                            status = 400
+                    if action in ["LED-Toggle", "BUZZER-Toggle"] and isinstance(value, (int, float)):
+                        logger.info(f"Actuator Command Received - Action: {action}, Value: {value}")
+                        if self.control_actuator_callback:
+                            from common.devices.actuator import Action, Command
 
-                    except Exception as e:
-                        logger.error(f"Exception in control_actuator method: {e}")
-                        payload = { "error": "Exception occurred", "details": str(e) }
-                        status = 500
-                else:
-                    logger.warning(f"Unknown direct method: {method_request.name}")
-                    payload = { "details": "method name unknown" }
-                    status = 400
+                            cmd_action = Action.LED_TOGGLE if action == "LED-Toggle" else Action.BUZZER_TOGGLE
+                            command = Command(cmd_action, value)
+                            self.control_actuator_callback(command)
+                        payload = {"result": "executed"}
+                        status = 200
+                    else:
+                        logger.warning(f"Invalid actuator command or missing value: action={action}, value={value}")
+                        payload = {"error": "Invalid command format"}
+                        status = 400
 
-                method_response = MethodResponse.create_from_method_request(
-                    method_request, status, payload
-                )
-                await self.client.send_method_response(method_response)
+                except Exception as e:
+                    logger.error(f"Exception in control_actuator method: {e}")
+                    payload = {"error": "Exception occurred", "details": str(e)}
+                    status = 500
+            else:
+                logger.warning(f"Unknown direct method: {method_request.name}")
+                payload = {"details": "method name unknown"}
+                status = 400
+
+            method_response = MethodResponse.create_from_method_request(method_request, status, payload)
+            await self.client.send_method_response(method_response)
 
         self.client.on_method_request_received = method_handler
 
@@ -109,7 +108,7 @@ class AzureDeviceClient(IOTDeviceClient):
     async def send_readings(self, readings: list[Reading]) -> None:
         for reading in readings:
             await self.send_reading(reading)
-    
+
     async def sync_telemetry_interval(self) -> None:
         twin = await self.client.get_twin()
         desired_props = twin.get("desired", {})
@@ -117,7 +116,7 @@ class AzureDeviceClient(IOTDeviceClient):
 
     async def handle_desired_property_patch(self, patch: dict) -> None:
         await self.update_telemetry_interval(patch)
-    
+
     async def update_telemetry_interval(self, props: dict) -> None:
         if "telemetryInterval" in props:
             try:
@@ -132,6 +131,3 @@ class AzureDeviceClient(IOTDeviceClient):
                     logger.warning("telemetryInterval must be a positive integer.")
             except (ValueError, TypeError):
                 logger.error("Invalid telemetryInterval format received.")
-
-
-
