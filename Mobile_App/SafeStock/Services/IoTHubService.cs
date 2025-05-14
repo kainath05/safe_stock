@@ -140,8 +140,15 @@ namespace SafeStock.Services
         /// <returns>A Task representing the asynchronous operation.</returns>
         public async Task StopListeningAsync()
         {
-            await _processor.StopProcessingAsync();
+            if (_processor != null)
+            {
+                await _processor.StopProcessingAsync();
+                _processor.ProcessEventAsync -= ProcessEventHandler;
+                _processor.ProcessErrorAsync -= ProcessErrorHandler;
+                Console.WriteLine("Stopped listening to IoT Hub.");
+            }
         }
+
 
         public async Task InvokeDirectMethodAsync(string deviceId, string methodName, object payload)
         {

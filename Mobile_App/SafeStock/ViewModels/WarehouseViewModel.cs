@@ -35,6 +35,11 @@ namespace SafeStock.ViewModels
             iotHubService.OnSensorUpdate += HandleSensorUpdate;
             iotHubService.OnClimateUpdate += HandleClimateUpdate;
             iotHubService.StartListeningAsync(CancellationToken.None);
+
+             if (iotHubService == null)
+            {
+                StopIoTHubServiceAsync();
+            }
         }
 
         /// <summary>
@@ -76,28 +81,57 @@ namespace SafeStock.ViewModels
                 if (warehouse != null)
                 {
                     if (sensorType == "MOTION")
+                    {
                         warehouse.MotionSensorStatus = value;
 
+                        if (warehouse.MotionSensorStatus == true)
+                        {
+                            await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
+                            {
+                                action = "LED-Toggle",
+                                value = 1.0
+                            });
+
+                            //await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
+                            //{
+                            //    action = "BUZZER-Toggle",
+                            //    value = 1
+                            //});
+                        }
+                        else
+                        {
+                            await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
+                            {
+                                action = "LED-Toggle",
+                                value = 0.0
+                            });
+                        }
+
+                    }
                     else if (sensorType == "DOOR")
+                    {
                         warehouse.DoorSensorStatus = value;
+
+                        if (warehouse.DoorSensorStatus == true)
+                        {
+                            await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
+                            {
+                                action = "BUZZER-Toggle",
+                                value = 1
+                            });
+                        }
+                        else
+                        {
+                            await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
+                            {
+                                action = "BUZZER-Toggle",
+                                value = 0.0
+                            });
+                        }
+                    }
 
                     warehouse.UpdateSecurityStatus(warehouse.DoorSensorStatus, warehouse.MotionSensorStatus);
                     OnPropertyChanged(nameof(Warehouses));
-
-                    if (value == true)
-                    {
-                        await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
-                        {
-                            action = "LED-Toggle",
-                            value = 1
-                        });
-
-                        //await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
-                        //{
-                        //    action = "BUZZER-Toggle",
-                        //    value = 1
-                        //});
-                    }
                 }
             }
             catch (Exception ex)
@@ -105,6 +139,12 @@ namespace SafeStock.ViewModels
                 UnknownErrorOccurred?.Invoke(this, $"An unknown error occurred: {ex.Message}");
             }
         }
+
+        public async Task StopIoTHubServiceAsync()
+        {
+            await _service.StopListeningAsync();
+        }
+
 
         /// <summary>
         /// Loads the list of warehouses from Firebase asynchronously.
