@@ -91,12 +91,6 @@ namespace SafeStock.ViewModels
                                 action = "LED-Toggle",
                                 value = 1.0
                             });
-
-                            //await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
-                            //{
-                            //    action = "BUZZER-Toggle",
-                            //    value = 1
-                            //});
                         }
                         else
                         {
@@ -112,7 +106,7 @@ namespace SafeStock.ViewModels
                     {
                         warehouse.DoorSensorStatus = value;
 
-                        if (warehouse.DoorSensorStatus == true)
+                        if (warehouse.DoorSensorStatus)
                         {
                             await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
                             {
