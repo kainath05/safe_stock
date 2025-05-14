@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# Replace with your actual IoT Hub name and device ID
 IOTHUB_NAME="lab6"
 DEVICE_ID="lab6-device"
 
