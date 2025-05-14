@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-//using SafeStock.Helpers;
+using Plugin.LocalNotification;
 using SafeStock.Models;
 using SafeStock.Repos;
 using SafeStock.Services;
@@ -53,7 +53,13 @@ namespace SafeStock.ViewModels
 
             LoadAssets();
             _iotHubService.StartListeningAsync(CancellationToken.None);
- 
+
+
+            if (_iotHubService == null)
+            {
+                StopIoTHubServiceAsync();
+            }
+
         }
 
         /// <summary>
@@ -78,6 +84,15 @@ namespace SafeStock.ViewModels
                             action = "BUZZER-Toggle",
                             value = 1
                         });
+
+                        var request = new NotificationRequest
+                        {
+                            NotificationId = 12345,
+                            Title = $"{SelectedAsset.AssetName}: Movement Detected",
+                            Description = "Asset is moving",
+                            BadgeNumber = 10
+                        };
+                        LocalNotificationCenter.Current.Show(request);
                     }
                     else
                     {
@@ -87,12 +102,6 @@ namespace SafeStock.ViewModels
                             value = 0.0
                         });
                     }
-
-                    // Trigger local push notification for movement detection
-                    //NotificationHelper.SendLocalNotification(
-                    //    $"Movement Detected: {SelectedAsset.AssetName}",
-                    //    $"Your asset {SelectedAsset.AssetName} has detected movement."
-                    //);
                 }
 
                 SelectedAsset.LastTracked = DateTime.Now;
@@ -160,6 +169,11 @@ namespace SafeStock.ViewModels
             {
                 DataLoadFailed?.Invoke(this, "Failed to load asset data. Please check your connection.");
             }
+        }
+
+        public async Task StopIoTHubServiceAsync()
+        {
+            await _iotHubService.StopListeningAsync();
         }
 
         private Asset _selectedAsset;

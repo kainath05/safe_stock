@@ -19,13 +19,6 @@
                 </StackLayout>
             </Frame>
 
-            <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
-                <StackLayout Spacing="10">
-                    <Label Text="Push Notifications:" FontSize="20" TextColor="#DC851F" />
-                    <Switch IsToggled="{Binding PushNotifications}" ThumbColor="#7E5920" OnColor="#FFA737" />
-                </StackLayout>
-            </Frame>
-
         </StackLayout>
     </ScrollView>
 

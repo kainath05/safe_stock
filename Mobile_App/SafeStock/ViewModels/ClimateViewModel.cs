@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using Plugin.LocalNotification;
 using SafeStock.Models;
 using SafeStock.Services;
 
@@ -127,6 +128,16 @@ namespace SafeStock.ViewModels
                 bool isNoiseDetected = value > 50;
                 _climateData.NoiseDetected = isNoiseDetected;
                 OnPropertyChanged(nameof(NoiseDetected));
+
+
+                var request = new NotificationRequest
+                {
+                    NotificationId = 12345,
+                    Title = $"Noise detected.",
+                    Description = "Check warehouse.",
+                    BadgeNumber = 10
+                };
+                LocalNotificationCenter.Current.Show(request);
             }
             catch (Exception ex)
             {
