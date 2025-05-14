@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using SafeStock.Helpers;
+//using SafeStock.Helpers;
 using SafeStock.Models;
 using SafeStock.Repos;
 using SafeStock.Services;
@@ -72,10 +72,10 @@ namespace SafeStock.ViewModels
                     SelectedAsset.MovementDetected = value;
 
                     // Trigger local push notification for movement detection
-                    NotificationHelper.SendLocalNotification(
-                        $"Movement Detected: {SelectedAsset.AssetName}",
-                        $"Your asset {SelectedAsset.AssetName} has detected movement."
-                    );
+                    //NotificationHelper.SendLocalNotification(
+                    //    $"Movement Detected: {SelectedAsset.AssetName}",
+                    //    $"Your asset {SelectedAsset.AssetName} has detected movement."
+                    //);
                 }
 
                 SelectedAsset.LastTracked = DateTime.Now;

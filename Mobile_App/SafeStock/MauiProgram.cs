@@ -6,7 +6,6 @@ using SafeStock.Config;
 using System.Reflection;
 using SafeStock.Views;
 using SafeStock.Repos;
-using Plugin.LocalNotification;
 
 namespace SafeStock
 {
@@ -17,7 +16,6 @@ namespace SafeStock
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
-                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
