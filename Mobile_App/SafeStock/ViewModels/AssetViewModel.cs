@@ -61,7 +61,7 @@ namespace SafeStock.ViewModels
         /// </summary>
         /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
         /// <param name="value">Boolean value representing the sensor state.</param>
-        private async void HandleSensorUpdate(string measurement, bool value)
+        private void HandleSensorUpdate(string measurement, bool value)
         {
             try
             {
