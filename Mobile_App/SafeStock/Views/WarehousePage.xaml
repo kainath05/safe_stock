@@ -57,7 +57,7 @@
                                 </Frame>
 
                                 <Grid Padding="5">
-                                    <Label Text="{Binding DoorSensorStatus, StringFormat='Door Unlocked: {0}'}"
+                                    <Label Text="{Binding DoorSensorStatus, StringFormat='Door: {0}'}"
                                            FontSize="16"
                                            TextColor="#FFA737"
                                            HorizontalOptions="Start"/>

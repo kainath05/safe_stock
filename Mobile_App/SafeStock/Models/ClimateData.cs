@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-
 namespace SafeStock.Models
 {
     //KAB Innovations 
@@ -13,8 +12,6 @@ namespace SafeStock.Models
     /// </summary>
     public class ClimateData
     {
-        [Key]
-        public int DataId { get; set; }
         [Required]
         public double Temperature { get; set; }
         [Required]
@@ -22,9 +19,10 @@ namespace SafeStock.Models
         public bool FanStatus { get; set; }
         public bool NoiseDetected { get; set; }
         public DateTime RecordedAt { get; set; }
-        public double TemperatureThreshold { get; set; } = 25.0; 
+        public double TemperatureThreshold { get; set; } = 25.0;
 
         //foreign key 
+        [Key]
         public int WarehouseId { get; set; }
 
         /// <summary>

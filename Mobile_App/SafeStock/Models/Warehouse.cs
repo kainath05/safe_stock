@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.ComponentModel.DataAnnotations;
 
 namespace SafeStock.Models
 {
@@ -10,19 +12,70 @@ namespace SafeStock.Models
     /// <summary>
     /// Represents a warehouse containing assets and security monitoring.
     /// </summary>
-    public class Warehouse
+    public class Warehouse : INotifyPropertyChanged
     {
+        private bool _doorSensorStatus;
+        private bool _motionSensorStatus;
+        private bool _securityAlert;
+        private DateTime _lastUpdated;
+
         [Key]
         public int WarehouseId { get; set; }
 
-        public bool DoorSensorStatus { get; set; } 
-        public bool MotionSensorStatus { get; set; }
+        public bool DoorSensorStatus
+        {
+            get => _doorSensorStatus;
+            set
+            {
+                if (_doorSensorStatus != value)
+                {
+                    _doorSensorStatus = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
-        public bool SecurityAlert { get; set; } 
-        public DateTime LastUpdated { get; set; }
+        public bool MotionSensorStatus
+        {
+            get => _motionSensorStatus;
+            set
+            {
+                if (_motionSensorStatus != value)
+                {
+                    _motionSensorStatus = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool SecurityAlert
+        {
+            get => _securityAlert;
+            set
+            {
+                if (_securityAlert != value)
+                {
+                    _securityAlert = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public DateTime LastUpdated
+        {
+            get => _lastUpdated;
+            set
+            {
+                if (_lastUpdated != value)
+                {
+                    _lastUpdated = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public List<Asset> Assets { get; set; } = new List<Asset>();
-        public List<ClimateData> ClimateData { get; set; } = new List<ClimateData>();
+        public ClimateData ClimateData { get; set; } = new ClimateData();
 
         /// <summary>
         /// Updates the security status based on door and motion sensor inputs
@@ -35,6 +88,13 @@ namespace SafeStock.Models
             MotionSensorStatus = motionStatus;
             SecurityAlert = doorStatus || motionStatus;
             LastUpdated = DateTime.Now;
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

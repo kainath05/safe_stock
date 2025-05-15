@@ -60,26 +60,14 @@ def main() -> None:
         $ PYTHONPATH=src:${PYTHONPATH} python src/security_subsystem/devices/motion.py
     """
     # mock_device = MockGroveMiniPIRMotionSensor(pin=17)
-    # sensor = MotionSensor(device=GroveMiniPIRMotionSensor(pin=23))
-
-    # while True:
-    #     # if random() < 0.33:
-    #     sensor.read_sensor()
-    #     #     mock_device.simulate_motion()
-    #     # logger.info(sensor.read_sensor())
-    #     sleep(1)
-
-    pir = GroveMiniPIRMotionSensor(16)
-
-    def callback():
-        print("Motion detected.")
-
-    pir.on_detect = callback
+    sensor = MotionSensor(device=GroveMiniPIRMotionSensor(pin=16))
 
     while True:
-        sleep(1)
-
+        reading = sensor.read_sensor()
+        logger.info(reading)
+        sleep(5)
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
     with contextlib.suppress(KeyboardInterrupt):
         main()

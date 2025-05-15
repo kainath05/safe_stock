@@ -36,6 +36,9 @@
                 </StackLayout>
             </Frame>
 
+            <Label Text="{Binding SelectedAsset.Latitude, StringFormat='Latitude: {0:F6}'}" TextColor="White"/>
+            <Label Text="{Binding SelectedAsset.Longitude, StringFormat='Longitude: {0:F6}'}" TextColor="White"/>
+
             <Frame BackgroundColor="#45462A"
                    Padding="15"
                    CornerRadius="10">
@@ -49,38 +52,54 @@
                 </StackLayout>
             </Frame>
 
-            <Frame BackgroundColor="#45462A"
-                   Padding="15"
-                   CornerRadius="10">
-                <StackLayout>
-                    <Label Text="Geofence Radius (meters):"
-                           FontSize="18"
-                           TextColor="#DC851F"/>
-                    <Slider Minimum="10"
-                            Maximum="500"
-                            Value="{Binding GeoFenceRadius}"
-                            MinimumTrackColor="#FFA737"
-                            MaximumTrackColor="#DC851F"/>
-                    <Label Text="{Binding GeoFenceRadius, StringFormat='{0:F0} meters'}"
-                           FontSize="16"
-                           TextColor="White"
-                           HorizontalOptions="Center"/>
-                </StackLayout>
-            </Frame>
-
-            <Label Text="Map Preview TODO"
+            <Label Text="Map Preview"
                    FontSize="18"
                    TextColor="#FFA737"
                    FontAttributes="Bold"
                    HorizontalOptions="Center"/>
 
             <Frame BackgroundColor="#45462A"
-                   Padding="15"
-                   CornerRadius="10">
-                <Image Source="pexels_map.jpg"
-                       Aspect="AspectFill"
-                       AutomationId="MapPreviewImage" />
+       Padding="0"
+       CornerRadius="10"
+       HeightRequest="300">
+                <WebView x:Name="mapWebView"
+             HeightRequest="300"
+             WidthRequest="400"/>
             </Frame>
+
+            <Button Text="Add New Asset"
+        BackgroundColor="#FFA737"
+        TextColor="White"
+        Clicked="OnAddAssetClicked"
+        CornerRadius="10"
+        FontSize="16"
+        Padding="10" />
+
+            <Frame x:Name="AddAssetForm"
+       IsVisible="False"
+       BackgroundColor="#45462A"
+       Padding="15"
+       CornerRadius="10">
+                <StackLayout Spacing="10">
+
+                    <Entry Placeholder="Asset Name"
+               x:Name="AssetNameEntry"
+               BackgroundColor="White"
+               TextColor="Black" />
+                    <Entry Placeholder="Warehouse Id"
+       x:Name="WarehouseId"
+       Keyboard="Numeric"
+       BackgroundColor="White"
+       TextColor="Black" />
+                    <Button Text="Save Asset"
+                BackgroundColor="#DC851F"
+                TextColor="White"
+                Clicked="OnSaveAssetClicked"
+                CornerRadius="10"
+                Padding="10"/>
+                </StackLayout>
+            </Frame>
+
         </StackLayout>
     </ScrollView>
 </ContentPage>

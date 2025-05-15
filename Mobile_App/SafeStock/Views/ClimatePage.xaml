@@ -14,10 +14,10 @@
             <Frame BackgroundColor="#45462A" Padding="15" CornerRadius="15">
                 <StackLayout Spacing="10">
                     <Label Text="Temperature:" FontSize="20" TextColor="#DC851F" />
-                    <Label Text="{Binding Temperature, StringFormat='{0} °C'}" FontSize="18" TextColor="#FFA737" />
+                    <Label Text="{Binding Temperature, StringFormat='{0:F2} °C'}" FontSize="18" TextColor="#FFA737" />
 
                     <Label Text="Humidity:" FontSize="20" TextColor="#DC851F" />
-                    <Label Text="{Binding Humidity, StringFormat='{0} %'}" FontSize="18" TextColor="#FFA737" />
+                    <Label Text="{Binding Humidity, StringFormat='{0:F2} %'}" FontSize="18" TextColor="#FFA737" />
                 </StackLayout>
             </Frame>
 
