@@ -123,7 +123,7 @@ def main() -> None:
     sensors = [
         TemperatureSensor(device=aht20),
         HumiditySensor(device=aht20),
-        SoundDetectorSensor(device=sound_detector),
+        sound_detector,
     ]
 
     actuators = [FanActuator(device=fan)]
