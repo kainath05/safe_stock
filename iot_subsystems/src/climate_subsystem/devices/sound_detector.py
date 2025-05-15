@@ -24,190 +24,145 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+"""
+Sound-Detector sensor driver for Grove Loudness Sensor.
+
+• Works with either the real `grove.adc.ADC` object or the built-in
+  `MockGroveADC` when hardware is absent.
+• `read_sensor()` always returns a `Reading` whose `value` is *str*
+  (0-1023) and whose `measurement` is `Measurement.LOUDNESS`.
+"""
+
+from __future__ import annotations
+
 import contextlib
 import logging
 import random
 from time import sleep
+from typing import Optional
 
-# Attempt to import the real ADC, handle ImportError for systems without it
+# --------------------------------------------------------------------------- #
+# Attempt to import the real Grove ADC.  Fall back to a shim if unavailable.  #
+# --------------------------------------------------------------------------- #
 try:
-    from grove.adc import ADC
-except ImportError:
-    print("Warning: 'grove.adc' not found. Using MockGroveADC.")
+    from grove.adc import ADC  # type: ignore
+except ImportError:  # pragma: no cover
+    print("Warning: 'grove.adc' not found.  Using dummy ADC base-class.")
 
-    # Define a placeholder if ADC cannot be imported,
-    # MockGroveADC will be used primarily anyway.
-    class ADC:
-        def read(self, channel):
-            raise NotImplementedError("Real ADC not available.")
+    class ADC:  # noqa: D101  (simple shim, no extensive docs needed)
+        def read(self, channel: int) -> int:  # noqa: D401
+            raise NotImplementedError("Real ADC not available on this system.")
 
 
-# Make sure this import path matches your project structure
-from common.devices.sensor import Measurement, Reading, Sensor  # Adapt path as needed
+# --------------------------------------------------------------------------- #
+# Internal / project imports                                                  #
+# --------------------------------------------------------------------------- #
+from common.devices.sensor import Measurement, Reading, Sensor  # keep path as-is
 
 logger = logging.getLogger(__name__)
 
 
-# --- Mock Device ---
+# --------------------------------------------------------------------------- #
+# Mock implementation for development & tests                                 #
+# --------------------------------------------------------------------------- #
 class MockGroveADC(ADC):
-    """Mock implementation of the grove.adc.ADC for testing."""
+    """
+    Stand-in for grove.adc.ADC.
 
-    def __init__(self) -> None:
-        """Initializes the mock ADC."""
-        pass  # No specific hardware init needed for mock
+    It returns pseudo-random values in the same range (0-1023) to allow
+    unit-testing without hardware.
+    """
 
-    def read(self, channel: int) -> int:
-        """
-        Returns a random reading simulating loudness.
-        The range 0-1023 is typical for many ADCs. Adjust if needed based on expected sensor values.
-        """
-        # Simulate occasional loud noises and general ambient sound
-        if random.random() < 0.1:  # 10% chance of a 'loud' noise
+    def read(self, channel: int) -> int:  # noqa: D401
+        # 10 % chance of registering a louder sound
+        if random.random() < 0.10:
             return random.randint(150, 700)
-        else:  # Otherwise, simulate lower ambient noise
-            return random.randint(5, 100)
+        return random.randint(5, 100)
 
 
-# --- Sensor Implementation ---
+# --------------------------------------------------------------------------- #
+# Concrete sensor class                                                       #
+# --------------------------------------------------------------------------- #
 class SoundDetectorSensor(Sensor):
-    """Implementation of Sensor for taking Loudness measurements."""
+    """
+    Concrete implementation of the generic `Sensor` interface.
 
-    # Specify the type hint using the base ADC class
+    Parameters
+    ----------
+    device :
+        Instance of `grove.adc.ADC` or `MockGroveADC`.  If *None* a new
+        `ADC()` object is instantiated (succeeds only when the hardware
+        driver is available).
+    channel :
+        Analog channel number (A0 → 0, A1 → 1, …).
+    """
+
     device: ADC
     measurement: Measurement
     channel: int
 
-    def __init__(self, device: ADC, channel: int = 0) -> None:
-        """
-        SoundDetectorSensor constructor.
+    def __init__(self, device: Optional[ADC] = None, channel: int = 0) -> None:
+        # Provide a sensible default that attempts to use real hardware.
+        self.device = device or ADC()
 
-        Args:
-            device (ADC): An instance compatible with grove.adc.ADC (real or mock).
-            channel (int): The ADC channel the sensor is connected to (default: 0 for A0).
-        """
-        if not isinstance(device, (ADC, MockGroveADC)):
-            raise TypeError("Device must be an instance of ADC or MockGroveADC")
+        if not isinstance(self.device, (ADC, MockGroveADC)):
+            raise TypeError("device must be an instance of grove.adc.ADC or MockGroveADC")
 
-        self.device = device
         self.channel = channel
-        # Ensure LOUDNESS is defined in your Measurement Enum
-        try:
-            self.measurement = Measurement.LOUDNESS
-        except AttributeError:
-            # Provide a more informative error if LOUDNESS is missing
-            raise AttributeError(
-                "Measurement.LOUDNESS is not defined in the Measurement Enum. Please add it in common/devices/sensor.py"
-            )
+        self.measurement = Measurement.LOUDNESS
 
+    # --------------------------------------------------------------------- #
+    # Public API                                                            #
+    # --------------------------------------------------------------------- #
     def read_sensor(self) -> Reading:
         """
-        Reads the loudness value from the connected ADC channel.
+        Read the current loudness value from the ADC.
 
-        Returns:
-            Reading: A Reading object containing the loudness value (as a string)
-                     and measurement type.
+        Returns
+        -------
+        Reading
+            `Reading(value=<str>, measurement=Measurement.LOUDNESS)`
+            where *value* ∈ ``"0" … "1023"``.
         """
         try:
-            loudness_value = self.device.read(self.channel)
-            # Basic validation: ADC values are typically non-negative
-            if loudness_value < 0:
-                logger.warning(f"Received unexpected negative ADC value: {loudness_value}. Clamping to 0.")
-                loudness_value = 0
+            raw_value = self.device.read(self.channel)
 
-            # --- MODIFIED HERE ---
-            # Convert the integer ADC value to string for the Reading dataclass
-            reading = Reading(value=str(loudness_value), measurement=self.measurement)
-            # --------------------
+            # Guard against absurd negative values
+            if raw_value < 0:
+                logger.warning("ADC returned negative value %s, clamping to 0", raw_value)
+                raw_value = 0
 
-            logger.info(reading)  # Log the Reading object
+            # Convert to string as per project convention.
+            reading = Reading(value=str(raw_value), measurement=self.measurement)
+            logger.debug("Sound-detector reading: %s", reading)
             return reading
-        except Exception as e:
-            logger.error(f"Error reading sound sensor on channel {self.channel}: {e}")
-            # Return a default Reading with a string value
+
+        except Exception as exc:  # pragma: no cover
+            logger.error("Failed to read sound sensor on channel %s: %s", self.channel, exc)
             return Reading(value="0", measurement=self.measurement)
 
 
-# --- Main Function for Standalone Testing ---
-def main(use_mock: bool = True) -> None:
-    """
-    Routine for testing the sound detector sensor when this file is run as a script.
+# --------------------------------------------------------------------------- #
+# Stand-alone manual test:                                                    #
+#   $ PYTHONPATH=src python sound_detector.py --real                          #
+# --------------------------------------------------------------------------- #
+def _main(use_mock: bool = True) -> None:  # pragma: no cover
+    print(f"--- Sound Detector Demo (mock={use_mock}) ---")
 
-    Args:
-        use_mock (bool): If True, uses MockGroveADC. If False, tries to use the real ADC.
-                         Defaults to True for safety without hardware.
+    adc_dev: ADC = MockGroveADC() if use_mock else ADC()
+    sensor = SoundDetectorSensor(device=adc_dev, channel=0)
 
-    Usage:
-        # Using Mock Device (Default)
-        $ PYTHONPATH=src:${PYTHONPATH} python path/to/sound_detector.py
-
-        # Attempting to use Real Device (Requires hardware and grove.py installed)
-        $ PYTHONPATH=src:${PYTHONPATH} python path/to/sound_detector.py --real
-    """
-    print(f"--- Running Sound Detector Test (Mock: {use_mock}) ---")
-
-    adc_device: ADC
-    if use_mock:
-        print("Using Mock Grove ADC.")
-        adc_device = MockGroveADC()
-    else:
-        try:
-            print("Attempting to use Real Grove ADC on channel 0.")
-            # Ensure the correct bus/setup is handled by ADC() if needed,
-            # The basic grove.adc.ADC() might suffice for default setups.
-            adc_device = ADC()
-        except NameError:
-            print("Real ADC class not available (ImportError). Aborting.")
-            return
-        except Exception as e:
-            print(f"Error initializing real ADC: {e}. Aborting.")
-            # This might catch errors like missing smbus or hardware issues
-            return
-
-    # Assuming the sensor is connected to A0, which corresponds to channel 0
-    sound_sensor = SoundDetectorSensor(device=adc_device, channel=0)
-
-    print("Detecting sound levels... Press Ctrl+C to stop.")
+    print("Press Ctrl-C to stop.")
     while True:
-        reading = sound_sensor.read_sensor()
-        # Access the string value for comparisons/logic
-        current_value_str = reading.value
-        try:
-            # Convert back to number if needed for logic, handle potential errors
-            current_value_num = int(current_value_str)
-            if current_value_num > 100:  # Example threshold for "loud"
-                print(f"LOUD Detected! Value: {current_value_num}")
-            else:
-                print(f"Ambient sound level: {current_value_num}")
-        except ValueError:
-            # Handle cases where the string value might not be a valid integer (e.g., the default "0")
-            print(f"Received non-numeric reading: {current_value_str}")
-
-        sleep(0.5)  # Read every half second
+        print(sensor.read_sensor())
+        sleep(0.5)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     import argparse
 
-    # Basic logging configuration for standalone testing
-    # Adjust the path based on where your 'common' module actually is relative to project root
-    # E.g., if common is in iot_subsystems/src/common:
-    log_format = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-    logging.basicConfig(level=logging.INFO, format=log_format)
-
-    parser = argparse.ArgumentParser(description="Run Sound Detector Sensor Test")
-    parser.add_argument("--real", action="store_true", help="Attempt to use real hardware instead of mock device.")
-    args = parser.parse_args()
-
-    # Update the path based on your project structure BEFORE running main
-    # Example: If common is in iot_subsystems/src/common
-    # import sys
-    # import os
-    # project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../')) # Adjust as needed
-    # src_path = os.path.join(project_root, 'iot_subsystems/src')
-    # if src_path not in sys.path:
-    #    sys.path.insert(0, src_path)
-
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--real", action="store_true", help="Use real ADC hardware")
     with contextlib.suppress(KeyboardInterrupt):
-        # Pass False to main if --real flag is used
-        main(use_mock=not args.real)
-    print("\n--- Test stopped ---")
+        _main(use_mock=not parser.parse_args().real)
