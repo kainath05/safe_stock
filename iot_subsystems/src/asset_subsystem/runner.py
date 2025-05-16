@@ -4,9 +4,9 @@ import logging
 
 from dotenv import dotenv_values
 
-from asset_subsystem.devices.accelerometer_sensor import MockAccelerometerSensor
+from asset_subsystem.devices.accelerometer_sensor import LIS3DHTRAccelerometer, MockAccelerometerSensor
 from asset_subsystem.devices.buzzer import BuzzerActuator, MockBuzzer, ReterminalBuzzer
-from asset_subsystem.devices.gps_sensor import MockGPSSensor
+from asset_subsystem.devices.gps_sensor import MockGPSSensor, GPSSensor
 from asset_subsystem.interfaces.system_interface import (
     SystemKeyboardInterface,
     SystemReterminalInterface,
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    runtime_environment = dotenv_values(".env")["ENVITRONMENT"]
+    runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
 
     if runtime_environment == "DEVELOPMENT":
         interface = SystemKeyboardInterface()
@@ -37,9 +37,8 @@ def main() -> None:
         buzzer = MockBuzzer()
     elif runtime_environment == "PRODUCTION":
         interface = SystemReterminalInterface()
-        # Replace mocks with real hardware sensors when ready
-        gps = MockGPSSensor()
-        accelerometer = MockAccelerometerSensor()
+        gps = GPSSensor()
+        accelerometer = LIS3DHTRAccelerometer()
         buzzer = ReterminalBuzzer()
     else:
         raise ValueError("ENVIRONMENT must be DEVELOPMENT or PRODUCTION.")
