@@ -40,11 +40,11 @@ class AccelerometerSensor(Sensor):
         self.threshold = threshold
         try:
             import seeed_python_reterminal.core as rt
+
             self.rt = rt
         except ImportError as e:
             logger.error(f"Accelerometer module import failed: {e}")
             self.rt = None
-
 
     def read_sensor(self) -> Reading:
         if not self.rt:

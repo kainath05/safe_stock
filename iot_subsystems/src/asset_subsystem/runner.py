@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    runtime_environment = dotenv_values(".env")["ENVITRONMENT"]
+    runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
 
     if runtime_environment == "DEVELOPMENT":
         interface = SystemKeyboardInterface()
