@@ -35,16 +35,16 @@ class AccelerometerSensor(Sensor):
     Returns True if movement is detected above a threshold.
     """
 
-    def __init__(self, threshold: float = 0.5):
-        super().__init__(Measurement.MOVEMENT)
+    def __init__(self, threshold: float = 1):
+        self.measurement = Measurement.MOVEMENT
         self.threshold = threshold
         try:
             import seeed_python_reterminal.core as rt
-
             self.rt = rt
         except ImportError as e:
             logger.error(f"Accelerometer module import failed: {e}")
             self.rt = None
+
 
     def read_sensor(self) -> Reading:
         if not self.rt:
@@ -53,7 +53,8 @@ class AccelerometerSensor(Sensor):
             logger.info("MOVEMENT %s", reading.value)
             return reading
         try:
-            x, y, z = self.rt.acceleration
+            x, y, z = self.rt.get_accelerometer_data()
+            logger.debug(f"Accel: x={x}, y={y}, z={z}")
             movement_detected = any(abs(v) > self.threshold for v in (x, y, z))
             reading = Reading(str(movement_detected), self.measurement)
             logger.info("MOVEMENT")
@@ -61,8 +62,7 @@ class AccelerometerSensor(Sensor):
             return reading
         except Exception as e:
             logger.warning(f"Failed to read accelerometer data: {e}")
-
-        reading = Reading("False", self.measurement)
-        logger.info("MOVEMENT")
-        logger.info("MOVEMENT %s", reading.value)
-        return reading
+            reading = Reading("False", self.measurement)
+            logger.info("MOVEMENT")
+            logger.info("MOVEMENT %s", reading.value)
+            return reading

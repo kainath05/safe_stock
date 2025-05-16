@@ -4,6 +4,7 @@ import logging
 import random
 
 import serial
+import time
 
 from common.devices.sensor import Measurement, Reading, Sensor
 
@@ -31,6 +32,10 @@ class GPSSensor(Sensor):
 
     def __init__(self, port="/dev/ttyS0", baudrate=9600, timeout=1):
         self.measurement = Measurement.GPS
+        self.last_read_time = 0
+        self.min_interval = 3  # seconds between readings
+        self.last_reading = Reading((0.0, 0.0), self.measurement)
+
         try:
             self.device = serial.Serial(port, baudrate=baudrate, timeout=timeout)
         except serial.SerialException as e:
@@ -38,28 +43,35 @@ class GPSSensor(Sensor):
             self.device = None
 
     def read_sensor(self) -> Reading:
+        now = time.time()
+        if now - self.last_read_time < self.min_interval:
+            return self.last_reading
+
         if not self.device:
-            reading = Reading("GPS sensor unavailable", self.measurement)
-            logger.info("GPS")
-            logger.info("GPS %s", reading.value)
-            return reading
+            logger.warning("GPS device not available.")
+            return self.last_reading
 
         try:
-            line = self.device.readline().decode(errors="ignore")
-            if "$GPGGA" in line:
-                data = line.split(",")
-                lat = self._parse_latitude(data[2], data[3])
-                lon = self._parse_longitude(data[4], data[5])
-                reading = Reading(f"{lat:.6f},{lon:.6f}", self.measurement)
-                logger.info("GPS")
-                logger.info("GPS %s", reading.value)
-                return reading
+            for _ in range(30):
+                if not self.device.in_waiting:
+                    time.sleep(0.1)
+                    continue
+
+                line = self.device.readline().decode(errors="ignore").strip()
+                if "$GNGGA" in line:
+                    data = line.split(",")
+                    if data[2] and data[3] and data[4] and data[5]:
+                        lat = self._parse_latitude(data[2], data[3])
+                        lon = self._parse_longitude(data[4], data[5])
+                        self.last_reading = Reading((lat, lon), self.measurement)
+                        self.last_read_time = now
+                        return self.last_reading
         except Exception as e:
-            logger.warning(f"Failed to read GPS data: {e}")
-        reading = Reading("No valid GPS data", self.measurement)
-        logger.info("GPS")
-        logger.info("GPS %s", reading.value)
-        return reading
+            logger.warning(f"GPS read error: {e}")
+
+        # On failure, return the last good value (may be (0.0, 0.0) initially)
+        self.last_read_time = now
+        return self.last_reading
 
     def _parse_latitude(self, raw, direction):
         degrees = float(raw[:2])
