@@ -5,6 +5,8 @@
 ## **Team Information**
 
 **Team Name:** SafeStock
+
+
 **Team Members:**
 
 | Name            | ID     |
@@ -157,11 +159,11 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 ## **Future Work**
 
 * Allowing user to turn off/on notifications in settings.
-
+* Sends alerts if an asset leaves a geofenced area.
+  
 ---
 
 ## **Bonus Features**
 
 * Auto-fan activation via threshold-based rules (ALREADY IMPLEMENTED)
-* IDK NEED TO PUT IN
 * Camera for intrusion detection (security cameras).
