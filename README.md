@@ -81,7 +81,12 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 
 ### **Snapshots**
 
-*(Insert screenshots with captions like "Dashboard with Real-time Alerts", "Climate Control Screen", etc.)*
+![Dashboard Screenshot](./pictures/dashboard.png)
+![Warehouse Screenshot](./pictures/warehouse.png)
+![Asset Screenshot](./pictures/asset.png)
+![Login Screenshot](./pictures/login.png)
+![Climate Screenshot](./pictures/climate.png)
+![Settings Screenshot](./pictures/settings.png)
 
 ### **UML Diagram**
 
