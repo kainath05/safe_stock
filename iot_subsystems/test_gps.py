@@ -7,4 +7,3 @@ sensor = GPSSensor()
 while True:
     reading = sensor.read_sensor()
     print(f"Latitude,Longitude: {reading.value}")
-    time.sleep(2)
