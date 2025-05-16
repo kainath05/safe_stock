@@ -39,27 +39,26 @@ class GPSSensor(Sensor):
 
     def read_sensor(self) -> Reading:
         if not self.device:
-            reading = Reading("GPS sensor unavailable", self.measurement)
-            logger.info("GPS")
-            logger.info("GPS %s", reading.value)
-            return reading
+            return Reading("GPS sensor unavailable", self.measurement)
 
         try:
-            line = self.device.readline().decode(errors="ignore")
-            if "$GPGGA" in line:
-                data = line.split(",")
-                lat = self._parse_latitude(data[2], data[3])
-                lon = self._parse_longitude(data[4], data[5])
-                reading = Reading(f"{lat:.6f},{lon:.6f}", self.measurement)
-                logger.info("GPS")
-                logger.info("GPS %s", reading.value)
-                return reading
+            for _ in range(20):  # Try reading multiple lines
+                line = self.device.readline()
+                if not line:
+                    continue  # Skip if nothing was read
+                line = line.decode(errors="ignore")
+                if "$GNGGA" in line:
+                    data = line.split(",")
+                    if data[2] and data[4]:  # Ensure lat/lon fields are populated
+                        lat = self._parse_latitude(data[2], data[3])
+                        lon = self._parse_longitude(data[4], data[5])
+                        return Reading(f"{lat:.6f},{lon:.6f}", self.measurement)
         except Exception as e:
             logger.warning(f"Failed to read GPS data: {e}")
-        reading = Reading("No valid GPS data", self.measurement)
-        logger.info("GPS")
-        logger.info("GPS %s", reading.value)
-        return reading
+
+        return Reading("No valid GPS data", self.measurement)
+
+
 
     def _parse_latitude(self, raw, direction):
         degrees = float(raw[:2])
