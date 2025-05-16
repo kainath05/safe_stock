@@ -37,9 +37,9 @@ The SafeStock .NET MAUI mobile app serves as the interface for real-time monitor
 
 | Team Member     | Contribution                                                                |
 | --------------- | --------------------------------------------------------------------------- |
-| Amaan Afzal   | Developed the climate control subsystem.                  |
-| Brayden Andre Fournier     | Implemented asset tracking.                 |
-| Kainath Ahmed | Developed the security subsystem, handled Firebase Authentication setup, app UI design, Azure IoT Hub communication |
+| Amaan Afzal   | Developed the climate control subsystem, app UI design                 |
+| Brayden Andre Fournier     | Implemented asset tracking, handled Firebase Authentication setup.                 |
+| Kainath Ahmed | Developed the security subsystem, Azure IoT Hub communication |
 
 ---
 
@@ -90,7 +90,159 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 
 ### **UML Diagram**
 
-*(Insert UML diagram focusing on models like `Asset`, `TelemetryMessage`, `IoTHubService`, `User`, etc.)*
+```mermaid
+classDiagram
+
+%% Models
+class Asset {
+    int AssetId
+    string AssetName
+    double Latitude
+    double Longitude
+    bool MovementDetected
+    DateTime LastTracked
+    int WarehouseId
+    string Status
+    +OnPropertyChanged()
+}
+class ClimateData {
+    double Temperature
+    double Humidity
+    bool FanStatus
+    bool NoiseDetected
+    DateTime RecordedAt
+    double TemperatureThreshold
+    int WarehouseId
+    +UpdateClimateData()
+}
+class Warehouse {
+    int WarehouseId
+    bool DoorSensorStatus
+    bool MotionSensorStatus
+    bool SecurityAlert
+    DateTime LastUpdated
+    List~Asset~ Assets
+    ClimateData ClimateData
+    +UpdateSecurityStatus()
+    +OnPropertyChanged()
+}
+
+%% Services
+class IoTHubService {
+    +StartListeningAsync()
+    +StopListeningAsync()
+    +InvokeDirectMethodAsync()
+    +GetDeviceTwinAsync()
+    +UpdateDeviceTwinAsync()
+    -InitializeSensorHandlers()
+    -ProcessEventHandler()
+    -ProcessErrorHandler()
+    <<service>>
+}
+class AuthService {
+    Settings _settings
+    FirebaseAuthClient Client
+    UserCredential UserCredential
+    <<service>>
+}
+class FirebaseService {
+    UserData? CurrentUser
+    +GetAssetsAsync()
+    +AddOrUpdateAssetAsync()
+    +GetWarehousesAsync()
+    +GetUserRoleAsync()
+    <<service>>
+}
+class FirebaseService.UserData {
+    string Email
+    string Role
+}
+
+%% Repositories
+class AssetRepositoryService {
+    +GetAssetsAsync()
+    +AddOrUpdateAssetAsync()
+    -FirebaseService _firebaseService
+    <<repository>>
+}
+class WarehouseRepositoryService {
+    +GetWarehousesAsync()
+    -FirebaseService _firebaseService
+    <<repository>>
+}
+
+%% ViewModels
+class AssetViewModel {
+    ObservableCollection~Asset~ Assets
+    Asset SelectedAsset
+    string SelectedAssetStatus
+    +AddNewAssetAsync()
+    -AssetRepositoryService _assetRepositoryService
+    -IoTHubService _iotHubService
+    <<viewmodel>>
+}
+class ClimateViewModel {
+    double Temperature
+    double Humidity
+    bool FanStatus
+    bool NoiseDetected
+    double TemperatureThreshold
+    -IoTHubService _service
+    -ClimateData _climateData
+    <<viewmodel>>
+}
+class WarehouseViewModel {
+    ObservableCollection~Warehouse~ Warehouses
+    -WarehouseRepositoryService _warehouseRepositoryService
+    -IoTHubService _service
+    +StopIoTHubServiceAsync()
+    <<viewmodel>>
+}
+class DashboardViewModel {
+    WarehouseSummary WarehouseSummary
+    -WarehouseViewModel _warehouseViewModel
+    <<viewmodel>>
+}
+class WarehouseSummary {
+    int WarehouseId
+    int AssetCount
+    double Temperature
+    string SecurityStatus
+}
+class LoginViewModel {
+    AuthService _authService
+    FirebaseService FirebaseService
+    string Username
+    string Password
+    bool IsAuthenticated
+    <<viewmodel>>
+}
+class SettingsPageViewModel {
+    bool IsDarkMode
+    <<viewmodel>>
+}
+
+%% Relationships
+Warehouse "1" o-- "*" Asset : contains
+Warehouse "1" o-- "1" ClimateData : has
+AssetViewModel "1" o-- "*" Asset : manages
+WarehouseViewModel "1" o-- "*" Warehouse : manages
+DashboardViewModel "1" o-- "1" WarehouseSummary : summarizes
+ClimateViewModel "1" o-- "1" ClimateData : uses
+AssetViewModel "1" o-- "1" IoTHubService : uses
+WarehouseViewModel "1" o-- "1" IoTHubService : uses
+ClimateViewModel "1" o-- "1" IoTHubService : uses
+AssetViewModel "1" o-- "1" AssetRepositoryService : uses
+WarehouseViewModel "1" o-- "1" WarehouseRepositoryService : uses
+AssetRepositoryService "1" o-- "1" FirebaseService : uses
+WarehouseRepositoryService "1" o-- "1" FirebaseService : uses
+LoginViewModel "1" o-- "1" AuthService : uses
+LoginViewModel "1" o-- "1" FirebaseService : uses
+FirebaseService "1" o-- "*" Asset : manages
+FirebaseService "1" o-- "*" Warehouse : manages
+FirebaseService "1" o-- "1" FirebaseService.UserData : uses
+```
+
 
 ---
 
