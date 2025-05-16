@@ -2,7 +2,7 @@
 
 ## IoT Device Name
 
-**IOT DEVICE:**`lab6-device`
+**IOT DEVICE:**`climate`
 
 ---
 
@@ -25,7 +25,7 @@
 
 ## AHT20 IoT Device
 
-**IOT DEVICE:** `aht20-device`
+**IOT DEVICE:** `climate`
 
 ### Devices Used
 
@@ -46,7 +46,7 @@
 
 ## Sound Detector IoT Device
 
-**IOT DEVICE:** `sound-detector-device`
+**IOT DEVICE:** `climate`
 
 ### Devices Used
 
@@ -59,3 +59,8 @@
 | Device            | Status         | Issue Tracker Link                                                   |
 |-------------------|----------------|----------------------------------------------------------------------|
 | Sound Detector    | ✅ Implemented | https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/59 |
+
+
+### IOT HUB:
+
+https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/67, https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/68, https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/69, https://github.com/420-6A6-6P3-W25/final-project-safestock/issues/70
