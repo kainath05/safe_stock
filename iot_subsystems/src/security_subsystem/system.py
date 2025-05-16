@@ -63,6 +63,11 @@ class System:
         self.interface = interface
         self.iot_device_client = iot_device_client
 
+        self.interface.register_callback("control_actuator", self.device_controller.control_actuator)
+        self.interface.register_callback("end_event_loop", self.end_loop)
+        self.iot_device_client.on_telemetry_interval_updated = self.update_telemetry_interval
+        self.iot_device_client.control_actuator_callback = self.device_controller.control_actuator
+
     def process_command(self, command: Command) -> bool:
         """Process a command.
 
@@ -98,3 +103,7 @@ class System:
                 await self.keep_loop_alive_until_cancelled()
         except asyncio.CancelledError:
             logger.info("Script exiting.")
+
+    def update_telemetry_interval(self, new_interval: int):
+        logger.info(f"System telemetry interval updated to {new_interval}")
+        self.telemetry_interval = new_interval

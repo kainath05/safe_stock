@@ -1,7 +1,6 @@
 import asyncio
 import contextlib
 import logging
-from pathlib import Path
 
 from dotenv import dotenv_values
 
@@ -29,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    runtime_environment = dotenv_values(".env")["ENVIRONMENT"]
+    runtime_environment = dotenv_values(".env")["ENVITRONMENT"]
 
     if runtime_environment == "DEVELOPMENT":
         interface = SystemKeyboardInterface()

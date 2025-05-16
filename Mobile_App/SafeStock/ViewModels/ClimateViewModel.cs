@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using Plugin.LocalNotification;
 using SafeStock.Models;
 using SafeStock.Services;
 
@@ -17,16 +18,92 @@ namespace SafeStock.ViewModels
         //App Dev 3
         //Description: View model for the climate data of the warehouse 
 
-        public event EventHandler<string>? UnknownErrorOccurred;
-
-        private ClimateData _climateData;
-        public double Temperature => _climateData.Temperature;
-        public double Humidity => _climateData.Humidity;
-        public bool FanStatus => _climateData.FanStatus;
-
-        public bool NoiseDetected => _climateData.NoiseDetected;
-
+        private readonly IoTHubService _service;
+        private readonly ClimateData   _climateData;
         private double _temperatureThreshold;
+        private bool   _isManualFanOverride;
+
+        /// <summary>
+        /// Initializes a new instance of the ClimateViewModel class with specified climate data and IoT service.
+        /// </summary>
+        /// <param name="climateData">Climate data model for tracking temperature and humidity.</param>
+        /// <param name="iotHubService">IoT Hub service for receiving real-time climate updates.</param>
+        public ClimateViewModel(ClimateData climateData, IoTHubService iotHubService)
+        {
+
+            _climateData = climateData;
+            _service = iotHubService;
+            _temperatureThreshold = climateData.TemperatureThreshold;
+
+            try
+            {
+                _service.OnClimateUpdate += HandleClimateUpdate;
+                _service.OnLoudnessUpdate+= HandleLoudnessUpdate;
+                _service.StartListeningAsync(CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                UnknownErrorOccurred?.Invoke(this,$"Failed to initialize IoT Hub service: {ex.Message}");
+            }
+        }
+
+        public double Temperature
+        {
+            get => _climateData.Temperature;
+            private set
+            {
+                if (_climateData.Temperature != value)
+                {
+                    _climateData.Temperature = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public double Humidity
+        {
+            get => _climateData.Humidity;
+            private set
+            {
+                if (_climateData.Humidity != value)
+                {
+                    _climateData.Humidity = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool FanStatus
+        {
+            get => _climateData.FanStatus;
+            set
+            {
+                if (_climateData.FanStatus != value)
+                {
+                    // user took control
+                    _isManualFanOverride = true;          
+                    _climateData.FanStatus= value;
+                    OnPropertyChanged();
+                    _ = _service.InvokeDirectMethodAsync(
+                            "climate","control_actuator",
+                            new { action = "FAN-Toggle", value = value ? 1 : 0 });
+                }
+            }
+        }
+
+        public bool NoiseDetected
+        {
+            get => _climateData.NoiseDetected;
+            private set
+            {
+                if (_climateData.NoiseDetected != value)
+                {
+                    _climateData.NoiseDetected = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public double TemperatureThreshold
         {
             get => _temperatureThreshold;
@@ -36,35 +113,31 @@ namespace SafeStock.ViewModels
                 {
                     _temperatureThreshold = value;
                     _climateData.TemperatureThreshold = value;
-                    _climateData.UpdateClimateData(_climateData.Temperature, _climateData.Humidity, _climateData.NoiseDetected);
+                    _isManualFanOverride = false; 
+
+                    // Re-evaluate the current temp against new threshold
+                    EvaluateAutoFan();
                     OnPropertyChanged();
-                    OnPropertyChanged(nameof(FanStatus));
                 }
             }
         }
-
-        public ICommand ShowNoiseAlertCommand { get; }
+        public event EventHandler<string>? UnknownErrorOccurred;
 
         /// <summary>
-        /// Initializes a new instance of the ClimateViewModel class with specified climate data and IoT service.
+        /// Evaluates whether the fan should be automatically turned on or off
+        /// based on the current temperature and the defined temperature threshold.
         /// </summary>
-        /// <param name="climateData">Climate data model for tracking temperature and humidity.</param>
-        /// <param name="iotHubService">IoT Hub service for receiving real-time climate updates.</param>
-        public ClimateViewModel(ClimateData climateData, IoTHubService iotHubService)
+        private void EvaluateAutoFan()
         {
-            _climateData = climateData;
-            _temperatureThreshold = climateData.TemperatureThreshold;
-            ShowNoiseAlertCommand = new Command(ShowNoiseAlert);
-
-            try
+            if (_isManualFanOverride) return;
+            bool shouldRun = _climateData.Temperature > _climateData.TemperatureThreshold;
+            if (_climateData.FanStatus != shouldRun)
             {
-                iotHubService.OnClimateUpdate += HandleClimateUpdate;
-                iotHubService.OnLoudnessUpdate += HandleLoudnessUpdate;
-                iotHubService.StartListeningAsync(CancellationToken.None);
-            }
-            catch (Exception ex)
-            {
-                UnknownErrorOccurred?.Invoke(this, $"Failed to initialize IoT Hub service: {ex.Message}");
+                _climateData.FanStatus = shouldRun;
+                OnPropertyChanged(nameof(FanStatus));
+                _ = _service.InvokeDirectMethodAsync(
+                        "climate", "control_actuator",
+                        new { action = "FAN-Toggle", value = shouldRun ? 1 : 0 });
             }
         }
 
@@ -75,26 +148,13 @@ namespace SafeStock.ViewModels
         /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleClimateUpdate(string measurement, double value)
         {
-            try
+            MainThread.BeginInvokeOnMainThread(() =>
             {
-                if (measurement == "HUMIDITY")
-                {
-                    _climateData.Humidity = value;
-                    OnPropertyChanged(nameof(Humidity));
-                }
-                else if (measurement == "TEMPERATURE")
-                {
-                    _climateData.Temperature = value;
-                    OnPropertyChanged(nameof(Temperature));
-                }
+                if (measurement == "HUMIDITY")   Humidity    = value;
+                else if (measurement == "TEMPERATURE") Temperature = value;
 
-                _climateData.FanStatus = _climateData.Temperature > _climateData.TemperatureThreshold;
-                OnPropertyChanged(nameof(FanStatus));
-            }
-            catch (Exception ex)
-            {
-                UnknownErrorOccurred?.Invoke(this, $"Error handling climate update: {ex.Message}");
-            }
+            });
+                EvaluateAutoFan();
         }
 
         /// <summary>
@@ -104,31 +164,23 @@ namespace SafeStock.ViewModels
         /// <param name="value">Double that holds value of which measurement.</param>
         private void HandleLoudnessUpdate(string measurement, int value)
         {
-            try
+            MainThread.BeginInvokeOnMainThread(() =>
             {
-                bool isNoiseDetected = value > 50;
-                _climateData.NoiseDetected = isNoiseDetected;
-                OnPropertyChanged(nameof(NoiseDetected));
-            }
-            catch (Exception ex)
-            {
-                UnknownErrorOccurred?.Invoke(this, $"Error handling loudness update: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Shows alert for when noise is detected
-        /// </summary>
-        private async void ShowNoiseAlert()
-        {
-            //TODO
-            await Application.Current.MainPage.DisplayAlert("Alert", "Noise detected!", "OK");
+                NoiseDetected = value > 250;
+                var req = new NotificationRequest
+                {
+                    NotificationId = 12345,
+                    Title          = "Noise detected.",
+                    Description    = "Check warehouse.",
+                    BadgeNumber    = 10
+                };
+                LocalNotificationCenter.Current.Show(req);
+            });
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+            PropertyChanged?.Invoke(this,new PropertyChangedEventArgs(name));
     }
 }
+

@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Plugin.LocalNotification;
 using SafeStock.Models;
 using SafeStock.Repos;
 using SafeStock.Services;
@@ -48,10 +49,17 @@ namespace SafeStock.ViewModels
             _iotHubService = iotHubService;
 
             _iotHubService.OnSensorUpdate += HandleSensorUpdate;
-            iotHubService.OnGpsUpdate += HandleGpsUpdate;
+            _iotHubService.OnGpsUpdate += HandleGpsUpdate;
 
             LoadAssets();
             _iotHubService.StartListeningAsync(CancellationToken.None);
+
+
+            if (_iotHubService == null)
+            {
+                StopIoTHubServiceAsync();
+            }
+
         }
 
         /// <summary>
@@ -59,7 +67,7 @@ namespace SafeStock.ViewModels
         /// </summary>
         /// <param name="measurement">Type of measurement received (e.g., "MOVEMENT").</param>
         /// <param name="value">Boolean value representing the sensor state.</param>
-        private void HandleSensorUpdate(string measurement, bool value)
+        private async void HandleSensorUpdate(string measurement, bool value)
         {
             try
             {
@@ -68,6 +76,32 @@ namespace SafeStock.ViewModels
                 if (measurement == "MOVEMENT")
                 {
                     SelectedAsset.MovementDetected = value;
+
+                    if (SelectedAsset.MovementDetected)
+                    {
+                        await _iotHubService.InvokeDirectMethodAsync("asset", "control_actuator", new
+                        {
+                            action = "BUZZER-Toggle",
+                            value = 1
+                        });
+
+                        var request = new NotificationRequest
+                        {
+                            NotificationId = 12345,
+                            Title = $"{SelectedAsset.AssetName}: Movement Detected",
+                            Description = "Asset is moving",
+                            BadgeNumber = 10
+                        };
+                        LocalNotificationCenter.Current.Show(request);
+                    }
+                    else
+                    {
+                        await _iotHubService.InvokeDirectMethodAsync("asset", "control_actuator", new
+                        {
+                            action = "BUZZER-Toggle",
+                            value = 0.0
+                        });
+                    }
                 }
 
                 SelectedAsset.LastTracked = DateTime.Now;
@@ -135,6 +169,11 @@ namespace SafeStock.ViewModels
             {
                 DataLoadFailed?.Invoke(this, "Failed to load asset data. Please check your connection.");
             }
+        }
+
+        public async Task StopIoTHubServiceAsync()
+        {
+            await _iotHubService.StopListeningAsync();
         }
 
         private Asset _selectedAsset;
