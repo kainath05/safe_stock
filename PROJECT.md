@@ -120,7 +120,7 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 4. **Configure Azure IoT Hub**
 
    * Create a Hub and register device(s).
-   * Add connection strings to `appsettings.json` or `Settings.cs`.
+   * Add connection strings to `appsettings.json`.
 
 5. **Run the App**
 
@@ -156,15 +156,12 @@ The SafeStock app is a cross-platform .NET MAUI mobile application that provides
 
 ## **Future Work**
 
-* IDK NEED TO PUT IN
 * Allowing user to turn off/on notifications in settings.
 
 ---
 
 ## **Bonus Features**
 
-* 🌡️ Auto-fan activation via threshold-based rules (configurable via Twin).
+* Auto-fan activation via threshold-based rules (ALREADY IMPLEMENTED)
 * IDK NEED TO PUT IN
 * Camera for intrusion detection (security cameras).
-
-*(Include any relevant snapshots with captions)*
