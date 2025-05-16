@@ -75,9 +75,14 @@ class AzureDeviceClient(IOTDeviceClient):
 
                             cmd_action = Action.FAN_TOGGLE
                             command = Command(cmd_action, value)
-                            self.control_actuator_callback(command)
-                        payload = {"result": "executed"}
-                        status = 200
+                            result = self.control_actuator_callback(command)
+
+                            if result:
+                                payload = {"result": "executed"}
+                                status = 200
+                            else:
+                                payload = {"result": "no state change"}
+                                status = 201
                     else:
                         logger.warning(f"Invalid actuator command or missing value: action={action}, value={value}")
                         payload = {"error": "Invalid command format"}

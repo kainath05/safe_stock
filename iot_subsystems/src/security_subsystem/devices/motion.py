@@ -67,6 +67,7 @@ def main() -> None:
         logger.info(reading)
         sleep(5)
 
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     with contextlib.suppress(KeyboardInterrupt):
