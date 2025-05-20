@@ -86,7 +86,7 @@ namespace SafeStock.Models
         {
             DoorSensorStatus = doorStatus;
             MotionSensorStatus = motionStatus;
-            SecurityAlert = doorStatus || motionStatus;
+            SecurityAlert = !doorStatus || motionStatus;
             LastUpdated = DateTime.Now;
         }
 

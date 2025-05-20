@@ -106,7 +106,7 @@ namespace SafeStock.ViewModels
                     {
                         warehouse.DoorSensorStatus = value;
 
-                        if (warehouse.DoorSensorStatus)
+                        if (!warehouse.DoorSensorStatus)
                         {
                             await _service.InvokeDirectMethodAsync("lab6-device", "control_actuator", new
                             {
