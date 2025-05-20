@@ -35,7 +35,7 @@ class LIS3DHTRAccelerometer(Sensor):
     CTRL_REG1 = 0x20
     OUT_X_L = 0x28 | 0x80
 
-    def __init__(self, i2c_bus=1, movement_threshold=0.02):
+    def __init__(self, i2c_bus=1, movement_threshold=0.5):
         self.measurement = Measurement.MOVEMENT
         self.movement_threshold = movement_threshold
         self.last_values = (0.0, 0.0, 0.0)
