@@ -14,7 +14,8 @@
 - led turns red when motion detected
 - fans turn on automatically on temperature above threshold
 - push notifications on noise detected
-
+- realtime db
+  
 Debt:
 - Setting the Telemetry interval.
 - Push notifications on noise detected.
