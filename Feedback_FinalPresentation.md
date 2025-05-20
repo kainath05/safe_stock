@@ -19,17 +19,20 @@
 
 
 #### Subsystem 1: Inventory Tracking & Security
-- Monitors doors and motion.
-- Triggers buzzer or LED on intrusion.
+- Door sensor
+- Motion sensor
+- _Buzzer_
+- _LED_ 
   
 ####  Subsystem 2: Climate Control
-- Monitors temperature/humidity.
-- Activates fan automatically or via app.
-- Monitors noise.
+- Temperature/humidity sensor
+- _Fans_
+- Noise sensor
   
 #### Subsystem 3: Asset Tracking & Geofencing
-- Tracks GPS and accelerometer data.
-- Triggers buzzer on movement detection.
+- GPS
+- Accelerometer 
+- _Buzzer_
 
 ## Detailed breakdown
 
