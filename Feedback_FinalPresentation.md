@@ -2,7 +2,7 @@
 
 | Team name        | Safe Stock                         |
 | ---------------- | ---------------------------------- |
-| **Grade**        |                                    |
+| **Grade**        | 23.5/25                            |
 | **Team members** | Kainath <br>Brayden <br>Amaan <br> |
 
 ## Comments
@@ -16,11 +16,20 @@
 - push notifications on noise detected
 - realtime db
   
-Debt:
+
+<u>Debt:</u>
+
 - Setting the Telemetry interval.
 - Push notifications on noise detected.
   
-#### IoT Integration
+
+<u>Disconnection handling</u>
+
+- App doesn't provide proper informative error messages. -1
+
+#### Code quality:
+
+
 
 
 
@@ -47,6 +56,7 @@ Debt:
 User 1: Warehouse Manager
 - Has access to all pages
   
+
 User 2: Security Officer
 - Assets
 - Warehouse
@@ -61,13 +71,13 @@ User 2: Security Officer
 | App is functional (no major crashes)                         |  2    | 2         |
 | Clear explanation of design choices                          |  1    | 1         |
 | **Project Documentation**                                    |       | **5%**    |
-| App Overview & future works                                  |       | 1         |
-| App Setup                                                    |       | 2         |
-| UML diagram                                                  |       | 2         |
+| App Overview & future works                                  | 1 | 1         |
+| App Setup -> missing a few steps on the connection strings. | 1.5 | 2         |
+| UML diagram                                                  | 2 | 2         |
 | **App Dev III - App implementation**                         |       | **15%**   |
 | IoT Hub Communication                                        |  5    | 5         |
 | App Advance Views                                            |  3   | 3         |
-| App Robustness<br>App does not crash (Exceptions handled properly)<br>App checks for connectivity <br>App provides proper informative error messages. |       | 3         |
-| Would-like-to-have features <br>Automated rules <br>Severity metrics <br>Alerts <br>Realtime database |       | 1         |
-| User Roles (clear separation of views)                       |       | 1         |
-| Code Quality & Comments                                      |       | 0.75      |
+| App Robustness<br>App does not crash (Exceptions handled properly)<br>App checks for connectivity <br>App provides proper informative error messages. | 2 | 3         |
+| Would-like-to-have features <br>Automated rules <br>Severity metrics <br>Alerts <br>Realtime database | 1 | 1         |
+| User Roles (clear separation of views)                       | 1 | 1         |
+| Code Quality & Comments                                      | 2 | 2      |
