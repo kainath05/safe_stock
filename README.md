@@ -1,326 +1,328 @@
-# SafeStock: Smart Warehouse & Inventory Management System
+# SafeStock — Cloud-Connected IoT Warehouse Management System
 
----
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET_MAUI-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure_IoT_Hub-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=for-the-badge&logo=raspberrypi&logoColor=white)
 
-## **Team Information**
+## Overview
 
-**Team Name:** SafeStock
+SafeStock is a cloud-connected Internet of Things (IoT)
+warehouse management system designed to improve asset
+security, environmental monitoring, and operational
+efficiency.
 
+The platform integrates physical sensors, cloud
+infrastructure, and a cross-platform mobile application
+to provide real-time visibility and remote control of
+warehouse operations.
 
-**Team Members:**
+Built using Microsoft Azure IoT Hub, .NET MAUI,
+Firebase, and Raspberry Pi-based hardware, SafeStock
+demonstrates the integration of cloud computing,
+distributed systems, IoT security, and mobile
+application development.
 
-| Name            | ID     |
-| --------------- | ------ |
-| Kainath Ahmed   | 2268774 |
-| Amaan Afzal    | 2258069 |
-| Brayden Andre Fournier | 6194481 |
+## Key Features
 
----
+### Security and Intrusion Detection
 
-## **Project Description**
+- Real-time motion and door monitoring.
+- Automated intrusion detection.
+- Audible and visual security alerts.
+- Remote monitoring through the mobile application.
+- Role-based access for managers and security personnel.
 
-SafeStock is a smart IoT-based warehouse and inventory management system designed to enhance real-time monitoring, optimize storage conditions, and improve asset security. The project leverages a combination of hardware sensors and a cross-platform mobile app built with .NET MAUI to provide automated tracking, environment control, and alerting mechanisms.
+### Cloud and IoT Integration
 
-### **Used Hardware**
+- Bidirectional communication using Azure IoT Hub.
+- Real-time sensor telemetry processing.
+- Remote actuator control using Azure Direct Methods.
+- Device configuration through Azure Device Twins.
+- Event-driven communication between connected devices
+  and the mobile application.
 
-* **Sensors:** PIR Motion Sensor, Magnetic Door Sensor, AHT20 Temp & Humidity Sensor, Noise Detector, GPS Module, Accelerometer.
-* **Actuators:** Cooling Fan, Red LED Stick, reTerminal Buzzer.
-* **Controller:** Seeed reTerminal (Raspberry Pi CM4).
+### Environmental Monitoring
 
-### **Developed App**
+- Real-time temperature and humidity monitoring.
+- Configurable temperature thresholds.
+- Automatic and manual cooling fan control.
+- Environmental noise detection.
 
-The SafeStock .NET MAUI mobile app serves as the interface for real-time monitoring and control. It displays warehouse status, sensor data, and allows actuator control. Integrated with Azure IoT Hub, it supports live telemetry, direct method calls, and secure role-based access for managers and security personnel.
+### Asset Tracking
 
----
+- GPS-based asset location monitoring.
+- Accelerometer-based movement detection.
+- Alerts triggered by detected asset movement.
+- Centralized warehouse and asset information.
 
-## **Contributions**
+### Mobile Application
 
-| Team Member     | Contribution                                                                |
-| --------------- | --------------------------------------------------------------------------- |
-| Amaan Afzal   | Developed the climate control subsystem, app UI design                 |
-| Brayden Andre Fournier     | Implemented asset tracking, handled Firebase Authentication setup.                 |
-| Kainath Ahmed | Developed the security subsystem, Azure IoT Hub communication |
+- Cross-platform application built with .NET MAUI.
+- Real-time warehouse dashboard.
+- Firebase email and password authentication.
+- Manager and security personnel interfaces.
+- Remote control of connected IoT devices.
 
----
-
-## **Connected Objects Section**
-
-### **Subsystem 1: Inventory Tracking & Security**
-
-* Monitors doors and motion.
-* Triggers buzzer or LED on intrusion.
-
-### **Subsystem 2: Climate Control**
-
-* Monitors temperature/humidity.
-* Activates fan automatically or via app.
-* Monitors noise.
-
-### **Subsystem 3: Asset Tracking & Geofencing**
-
-* Tracks GPS and accelerometer data.
-* Triggers buzzer on movement detection.
-
----
-
-## **Mobile App**
-
-### **App Overview**
-
-The SafeStock app is a cross-platform .NET MAUI mobile application that provides real-time insights and controls over connected IoT devices within a warehouse environment. Designed for both warehouse managers and security officers, the app enables users to monitor environmental data, control actuators, and receive alerts for security violations. The app features role-based login and seamlessly integrates with Azure IoT Hub for bi-directional device communication.
-
-### **Features**
-
-* 🔐 Role-based login (Manager/Security)
-* 🧊 Real-time temperature and humidity monitoring
-* 🚪 Door and motion intrusion detection
-* 📍 GPS-based asset tracking
-* 📢 Actuator control (Fan, Buzzer, LEDs)
-* ⚠️ Instant alerts and visual indicators
-* ☁️ Integrated with Azure IoT Hub
-
-### **Snapshots**
-
-![Dashboard Screenshot](./pictures/dashboard.png)
-![Warehouse Screenshot](./pictures/warehouse.png)
-![Asset Screenshot](./pictures/asset.png)
-![Login Screenshot](./pictures/login.png)
-![Climate Screenshot](./pictures/climate.png)
-![Settings Screenshot](./pictures/settings.png)
-
-### **UML Diagram**
+## System Architecture
 
 ```mermaid
-classDiagram
+flowchart TD
 
-%% Models
-class Asset {
-    int AssetId
-    string AssetName
-    double Latitude
-    double Longitude
-    bool MovementDetected
-    DateTime LastTracked
-    int WarehouseId
-    string Status
-    +OnPropertyChanged()
-}
-class ClimateData {
-    double Temperature
-    double Humidity
-    bool FanStatus
-    bool NoiseDetected
-    DateTime RecordedAt
-    double TemperatureThreshold
-    int WarehouseId
-    +UpdateClimateData()
-}
-class Warehouse {
-    int WarehouseId
-    bool DoorSensorStatus
-    bool MotionSensorStatus
-    bool SecurityAlert
-    DateTime LastUpdated
-    List~Asset~ Assets
-    ClimateData ClimateData
-    +UpdateSecurityStatus()
-    +OnPropertyChanged()
-}
+    subgraph Hardware["IoT Hardware"]
+        Motion["Motion Sensor"]
+        Door["Door Sensor"]
+        Climate["Temperature and Humidity"]
+        GPS["GPS and Accelerometer"]
+        Controller["Seeed reTerminal / Raspberry Pi"]
+        Actuators["Fan, Buzzer and LEDs"]
 
-%% Services
-class IoTHubService {
-    +StartListeningAsync()
-    +StopListeningAsync()
-    +InvokeDirectMethodAsync()
-    +GetDeviceTwinAsync()
-    +UpdateDeviceTwinAsync()
-    -InitializeSensorHandlers()
-    -ProcessEventHandler()
-    -ProcessErrorHandler()
-    <<service>>
-}
-class AuthService {
-    Settings _settings
-    FirebaseAuthClient Client
-    UserCredential UserCredential
-    <<service>>
-}
-class FirebaseService {
-    UserData? CurrentUser
-    +GetAssetsAsync()
-    +AddOrUpdateAssetAsync()
-    +GetWarehousesAsync()
-    +GetUserRoleAsync()
-    <<service>>
-}
-class FirebaseService.UserData {
-    string Email
-    string Role
-}
+        Motion --> Controller
+        Door --> Controller
+        Climate --> Controller
+        GPS --> Controller
+        Controller --> Actuators
+    end
 
-%% Repositories
-class AssetRepositoryService {
-    +GetAssetsAsync()
-    +AddOrUpdateAssetAsync()
-    -FirebaseService _firebaseService
-    <<repository>>
-}
-class WarehouseRepositoryService {
-    +GetWarehousesAsync()
-    -FirebaseService _firebaseService
-    <<repository>>
-}
+    subgraph Cloud["Cloud Infrastructure"]
+        Azure["Microsoft Azure IoT Hub"]
+        Events["Azure Event Hubs"]
+        Auth["Firebase Authentication"]
+        Database["Firebase Realtime Database"]
 
-%% ViewModels
-class AssetViewModel {
-    ObservableCollection~Asset~ Assets
-    Asset SelectedAsset
-    string SelectedAssetStatus
-    +AddNewAssetAsync()
-    -AssetRepositoryService _assetRepositoryService
-    -IoTHubService _iotHubService
-    <<viewmodel>>
-}
-class ClimateViewModel {
-    double Temperature
-    double Humidity
-    bool FanStatus
-    bool NoiseDetected
-    double TemperatureThreshold
-    -IoTHubService _service
-    -ClimateData _climateData
-    <<viewmodel>>
-}
-class WarehouseViewModel {
-    ObservableCollection~Warehouse~ Warehouses
-    -WarehouseRepositoryService _warehouseRepositoryService
-    -IoTHubService _service
-    +StopIoTHubServiceAsync()
-    <<viewmodel>>
-}
-class DashboardViewModel {
-    WarehouseSummary WarehouseSummary
-    -WarehouseViewModel _warehouseViewModel
-    <<viewmodel>>
-}
-class WarehouseSummary {
-    int WarehouseId
-    int AssetCount
-    double Temperature
-    string SecurityStatus
-}
-class LoginViewModel {
-    AuthService _authService
-    FirebaseService FirebaseService
-    string Username
-    string Password
-    bool IsAuthenticated
-    <<viewmodel>>
-}
-class SettingsPageViewModel {
-    bool IsDarkMode
-    <<viewmodel>>
-}
+        Azure --> Events
+    end
 
-%% Relationships
-Warehouse "1" o-- "*" Asset : contains
-Warehouse "1" o-- "1" ClimateData : has
-AssetViewModel "1" o-- "*" Asset : manages
-WarehouseViewModel "1" o-- "*" Warehouse : manages
-DashboardViewModel "1" o-- "1" WarehouseSummary : summarizes
-ClimateViewModel "1" o-- "1" ClimateData : uses
-AssetViewModel "1" o-- "1" IoTHubService : uses
-WarehouseViewModel "1" o-- "1" IoTHubService : uses
-ClimateViewModel "1" o-- "1" IoTHubService : uses
-AssetViewModel "1" o-- "1" AssetRepositoryService : uses
-WarehouseViewModel "1" o-- "1" WarehouseRepositoryService : uses
-AssetRepositoryService "1" o-- "1" FirebaseService : uses
-WarehouseRepositoryService "1" o-- "1" FirebaseService : uses
-LoginViewModel "1" o-- "1" AuthService : uses
-LoginViewModel "1" o-- "1" FirebaseService : uses
-FirebaseService "1" o-- "*" Asset : manages
-FirebaseService "1" o-- "*" Warehouse : manages
-FirebaseService "1" o-- "1" FirebaseService.UserData : uses
+    subgraph Application["Mobile Application"]
+        App[".NET MAUI Application"]
+        Manager["Manager Interface"]
+        Security["Security Interface"]
+
+        App --> Manager
+        App --> Security
+    end
+
+    Controller -->|Sensor Telemetry| Azure
+    Azure -->|Device Commands| Controller
+    Events -->|Live Telemetry| App
+    App -->|Direct Methods| Azure
+    App <-->|Authentication| Auth
+    App <-->|Warehouse and Asset Data| Database
 ```
 
+## Technology Stack
+
+| Category | Technologies |
+| --- | --- |
+| Programming | C#, .NET |
+| Mobile Development | .NET MAUI |
+| Cloud Infrastructure | Microsoft Azure IoT Hub |
+| Event Processing | Azure Event Hubs |
+| Authentication | Firebase Authentication |
+| Database | Firebase Realtime Database |
+| IoT Hardware | Raspberry Pi CM4, Seeed reTerminal |
+| Sensors | PIR, GPS, AHT20, Accelerometer |
+| Architecture | MVVM, Event-Driven Communication |
+| Version Control | Git, GitHub |
+
+## Azure IoT Hub Integration
+
+Azure IoT Hub serves as the communication layer
+between the physical warehouse devices and the
+mobile application.
+
+### Telemetry Processing
+
+Connected devices transmit sensor readings and
+warehouse status information to Azure IoT Hub.
+
+The mobile application processes incoming events
+using Azure.Messaging.EventHubs.Processor, allowing
+users to monitor warehouse conditions in real time.
+
+### Direct Methods
+
+Azure IoT Hub Direct Methods enable remote
+interaction with connected devices.
+
+Supported methods include:
+
+- `control_actuator` — Controls connected actuators.
+- `is_online` — Checks device availability.
+
+### Device Twins
+
+Azure Device Twins are used to manage device
+configuration, including temperature thresholds
+and other configurable settings.
+
+## Security and Authentication
+
+SafeStock integrates Firebase Authentication
+to manage user authentication and application roles.
+
+| Role | Responsibilities |
+| --- | --- |
+| Manager | Warehouse operations, asset and environmental monitoring |
+| Security | Security monitoring and intrusion detection |
+
+The physical security subsystem uses motion and
+door sensors to identify potential intrusions and
+activate local alarms and visual indicators.
+
+This project is an academic prototype and has not
+undergone a formal production security assessment.
+
+## Hardware Components
+
+| Component | Purpose |
+| --- | --- |
+| Seeed reTerminal | Main IoT controller |
+| Raspberry Pi CM4 | Embedded computing platform |
+| PIR Motion Sensor | Movement detection |
+| Magnetic Door Sensor | Door status monitoring |
+| AHT20 Sensor | Temperature and humidity |
+| Noise Detector | Environmental noise monitoring |
+| GPS Module | Asset location tracking |
+| Accelerometer | Asset movement detection |
+| Cooling Fan | Environmental control |
+| Buzzer | Audible security alerts |
+| LED Stick | Visual status indicators |
+
+## Repository Structure
+
+```text
+safe_stock/
+├── Mobile_App/
+│   └── SafeStock/          # .NET MAUI application
+├── iot_subsystems/         # Connected IoT subsystems
+├── docs/                   # Project documentation
+├── pictures/               # Project images
+├── .vscode/                # Development configuration
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Visual Studio with .NET MAUI development support
+- .NET 8 SDK
+- Android or iOS emulator, or compatible device
+- Microsoft Azure account
+- Azure IoT Hub instance
+- Firebase project
+- Compatible IoT hardware for physical testing
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kainath05/safe_stock.git
+cd safe_stock
+```
+
+### 2. Configure Azure IoT Hub
+
+- Create an Azure IoT Hub instance.
+- Register the required IoT devices.
+- Configure device authentication.
+- Configure the application to communicate with
+  your Azure resources.
+
+Use your own development credentials and avoid
+committing connection strings or secrets to
+version control.
+
+### 3. Configure Firebase
+
+- Create a Firebase project.
+- Enable email and password authentication.
+- Enable Firebase Realtime Database.
+- Configure the manager and security user roles.
+- Create development accounts for testing.
+
+### 4. Launch the Application
+
+- Open the .NET MAUI solution in Visual Studio.
+- Restore project dependencies.
+- Configure the required cloud services.
+- Select a compatible target device or emulator.
+- Build and launch the application.
+
+## Development Team
+
+SafeStock was developed as a collaborative Computer
+Science academic project at John Abbott College.
+
+### Kainath Ahmed
+
+**IoT Security and Cloud Integration**
+
+- Developed the IoT security subsystem.
+- Integrated motion and door sensors for intrusion
+  detection.
+- Developed Azure IoT Hub communication.
+- Contributed to cloud-connected monitoring and
+  device communication.
+
+[GitHub Profile](https://github.com/kainath05)
+
+### Amaan Afzal
+
+**Climate Control and User Interface**
+
+- Developed the environmental monitoring and
+  climate control subsystem.
+- Contributed to mobile application UI design.
+
+### Brayden Andre Fournier
+
+**Asset Tracking and Authentication**
+
+- Developed asset tracking functionality.
+- Configured Firebase Authentication.
+- Contributed to user authentication and role
+  management.
+
+## Engineering Concepts
+
+This project demonstrates practical experience in:
+
+- Cloud-connected application development.
+- Internet of Things and embedded systems.
+- Event-driven software architecture.
+- Distributed system communication.
+- Real-time telemetry processing.
+- Authentication and role-based access.
+- Hardware and software integration.
+- Object-oriented programming.
+- Model-View-ViewModel (MVVM) architecture.
+- Collaborative software development.
+
+## Future Improvements
+
+The following are proposed enhancements and are not
+currently claimed as implemented features:
+
+- [ ] Configurable notification preferences.
+- [ ] Automated geofence violation alerts.
+- [ ] Camera-based intrusion detection.
+- [ ] Automated unit and integration testing.
+- [ ] CI/CD pipelines using GitHub Actions.
+- [ ] Automated cloud security configuration checks.
+- [ ] Infrastructure provisioning using Terraform.
+- [ ] Centralized application logging and monitoring.
+- [ ] Improved cloud credential and secret management.
+- [ ] Formal security and reliability assessment.
+
+## Project Status
+
+Completed academic prototype demonstrating cloud
+computing, IoT security, distributed communication,
+and cross-platform software engineering.
 
 ---
 
-## **App Setup**
-
-### **Requirements**
-
-* Visual Studio 2022+
-* .NET 8 SDK
-* Android/iOS emulator or device
-* Azure account
-* Firebase project with Realtime Database and Authentication enabled
-
-### **Steps**
-
-1. **Clone the repo**
-
-   ```bash
-   git clone https://github.com/420-6A6-6P3-W25/final-project-safestock.git
-   ```
-
-2. **Configure Firebase**
-
-   * Configure Firebase Authentication with email/password and a Realtime Database node like:
-
-     ```json
-     users/
-       manager@gmail/
-         role: manager
-       security@gmail/
-         role: security
-     ```
-
-4. **Configure Azure IoT Hub**
-
-   * Create a Hub and register device(s).
-   * Add connection strings to `appsettings.json`.
-
-5. **Run the App**
-
-   * Launch in Visual Studio and test with login:
-
-     ```
-     security@gmail.com / security
-     manager@gmail.com / manager
-     ```
-
----
-
-## **IoT Hub Integration**
-
-* Uses Azure.Messaging.EventHubs.Processor for live telemetry.
-* Supports Direct Methods: `control_actuator`, `is_online`.
-* Twin Properties used for config updates (e.g., temperature thresholds).
-
----
-
-## **Authentication**
-
-* Firebase Authentication: Role-based login using email/password.
-* User roles dictate accessible features (e.g., security vs manager views).
-
----
-
-## **Database**
-
-* Firebase Realtime Database stores user roles, warehouse data and asset data.
-
----
-
-## **Future Work**
-
-* Allowing user to turn off/on notifications in settings.
-* Sends alerts if an asset leaves a geofenced area.
-  
----
-
-## **Bonus Features**
-
-* Auto-fan activation via threshold-based rules (ALREADY IMPLEMENTED)
-* Camera for intrusion detection (security cameras).
+Developed as a Computer Science project at
+John Abbott College.
